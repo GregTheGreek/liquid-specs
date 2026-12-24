@@ -7,3 +7,4 @@ implementations/wild/*/src/
 
 # Example applications install their own dependencies
 examples/*/node_modules/
+implementations/*/wild/*/src/

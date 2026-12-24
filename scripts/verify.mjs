@@ -106,6 +106,7 @@ const appRequire = createRequire(${JSON.stringify(join(implDir, "liquid-resolve.
 
 export default {
   ...base,
+  test: { ...base.test, include: [${JSON.stringify(`contracts/${contract}/tests/**/*.check.ts`)}] },
   plugins: [
     ...(base.plugins ?? []),
     {

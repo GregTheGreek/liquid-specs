@@ -111,6 +111,20 @@ export class Trace {
   }
 
   /**
+   * Runs `action` inside React's act() and adds `description` to the input sequence.
+   * Use it for anything that happens to a mounted tree: calling a returned function,
+   * advancing fake timers, dispatching a browser event.
+   */
+  async act<R>(description: string, action: () => R | Promise<R>): Promise<R> {
+    this.step(description);
+    let result!: R;
+    await act(async () => {
+      result = await action();
+    });
+    return result;
+  }
+
+  /**
    * Renders `render()` inside <StrictMode> in a fresh react-dom client root.
    * Fails as an environment error, never a pass, when React does not double-invoke
    * ref callbacks on mount, because every expected sequence assumes it does.

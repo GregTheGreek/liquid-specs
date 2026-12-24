@@ -11,7 +11,7 @@ contracts/<contract-id>/
   tests/         checks, named <anything>.check.ts
 ```
 
-Nothing else goes in the directory. Implementations, including examples, live outside it (here under `implementations/`).
+Nothing else goes in the directory. Implementations, including examples, live outside it (here under `implementations/<contract-id>/`; public code under `implementations/<contract-id>/wild/`, fetched by `scripts/fetch-wild.mjs`). The verifier runs only the contract named in a tracking record.
 
 **SPEC.md** starts with a `Release: x.y.z` line, which the verifier prints. Then give the purpose, the public operation and its valid inputs, the rules, what you leave open, examples, supported environments and what the checks cover and miss. Write each rule as something a caller can observe. Leave storage, scheduling and internal structure open unless they are the guarantee.
 
@@ -41,6 +41,7 @@ check("MR-2.a", "an object ref is cleared on detach", async (t) => {
 
 - `t.mount` renders in a fresh `react-dom/client` root inside `<StrictMode>` and records the step. It throws an environment error, never a pass, when Strict Mode does not double-invoke refs.
 - Probes (`objectRef`, `cleanupCallback`, `legacyCallback`) record every assignment and call. Add a probe to the harness when a second contract needs it; until then keep contract-specific probes in the contract's tests.
+- `t.act(description, action)` runs an action on a mounted tree inside React's `act()` and records it as a step: calling a returned function, advancing fake timers, dispatching an event.
 - `t.expect(label, expected, observed)` and `t.expectProbe(name, expected)` compare whole sequences. A failure reports the rule, the input sequence, each mismatch and the full observed log.
 - Derive expected values from SPEC.md. Do not copy them from an implementation's output.
 
