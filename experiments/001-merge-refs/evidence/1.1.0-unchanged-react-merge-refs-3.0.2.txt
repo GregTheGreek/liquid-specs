@@ -1,9 +1,9 @@
-Contract:       merge-refs 1.1.0 (da36dc555961)
-Pinned:         1.0.0 (edd36e1bd121)
+Contract:       merge-refs 1.1.0 (a6b6a3bc457b)
+Pinned:         1.0.0 (dbbd5d341d19)
 Implementation: implementations/controls/react-merge-refs-3.0.2/index.ts export mergeRefs
 
 
- RUN  v5.1.2 /home/user/workspace/repo/liquid-react/.liquid/merge-refs@da36dc555961
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/merge-refs@a6b6a3bc457b
 
  ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order 24ms
  ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-2.a an object ref is cleared on detach 3ms
@@ -19,4 +19,4 @@ Implementation: implementations/controls/react-merge-refs-3.0.2/index.ts export 
       Tests  9 passed (9)
 
 
-PASS: merge-refs 1.1.0 (da36dc555961) against implementations/controls/react-merge-refs-3.0.2: 9/9 checks passed.
+PASS: merge-refs 1.1.0 (a6b6a3bc457b) against implementations/controls/react-merge-refs-3.0.2: 9/9 checks passed.

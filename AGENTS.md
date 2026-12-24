@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-This directory holds behaviour contracts (`contracts/`), the shared harness (`harness/`), the verifier (`scripts/verify.mjs`) and demonstration implementations (`implementations/`). CONTRIBUTING.md explains the layout. It is separate from the app in the rest of this repository, has its own `package.json`, and its checks use `*.check.ts` so the app's test run never collects them.
+This directory holds behaviour contracts (`contracts/`), the shared harness (`harness/`), the verifier (`scripts/verify.mjs`) and demonstration implementations (`implementations/`). CONTRIBUTING.md explains the layout. Checks use `*.check.ts` so an application's ordinary test run never collects them.
 
 ## When a developer asks you to adopt a contract
 

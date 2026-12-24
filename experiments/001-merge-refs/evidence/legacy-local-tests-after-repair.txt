@@ -1,5 +1,5 @@
 
- RUN  v5.1.2 /home/user/workspace/repo/liquid-react
+ RUN  v5.1.2 /home/user/workspace/liquid-react
 
 
  Test Files  1 passed (1)

@@ -1,21 +1,21 @@
-diff --git a/liquid-react/implementations/legacy/liquid.json b/liquid-react/implementations/legacy/liquid.json
+diff --git a/implementations/legacy/liquid.json b/implementations/legacy/liquid.json
 index 6846cc1..85c881b 100644
---- a/liquid-react/implementations/legacy/liquid.json
-+++ b/liquid-react/implementations/legacy/liquid.json
+--- a/implementations/legacy/liquid.json
++++ b/implementations/legacy/liquid.json
 @@ -1,7 +1,7 @@
  {
    "contract": "merge-refs",
 -  "release": "1.0.0",
--  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "edd36e1bd121e248e4ef3a37dd865c605e27a3e6" },
+-  "source": { "repository": "local, no remote", "directory": ".", "revision": "dbbd5d341d19117f07bf64649ee8b2ece48725c7" },
 +  "release": "1.1.0",
-+  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "da36dc555961e8e8daad311b91fc45e2a87b414e" },
++  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
    "implementation": { "file": "src/mergeRefs.ts", "export": "mergeRefs", "adapter": null },
    "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true }
  }
-diff --git a/liquid-react/implementations/legacy/src/mergeRefs.ts b/liquid-react/implementations/legacy/src/mergeRefs.ts
+diff --git a/implementations/legacy/src/mergeRefs.ts b/implementations/legacy/src/mergeRefs.ts
 index 8a3ed28..70f216a 100644
---- a/liquid-react/implementations/legacy/src/mergeRefs.ts
-+++ b/liquid-react/implementations/legacy/src/mergeRefs.ts
+--- a/implementations/legacy/src/mergeRefs.ts
++++ b/implementations/legacy/src/mergeRefs.ts
 @@ -1,7 +1,8 @@
  // Team Legacy: copied from react-merge-refs 2.1.1 (MIT, Copyright (c) 2020 Greg Bergé)
  // and changed locally:

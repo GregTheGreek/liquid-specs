@@ -2,7 +2,7 @@
 
 Behaviour contracts for small React utilities. A contract is a readable SPEC.md with stable rule IDs, deterministic checks and a CHANGELOG. Teams keep their own source and run the checks against it, so a new check found by one team can expose a defect in another team's code without overwriting it.
 
-This directory is independent of the app in the rest of the repository and has its own `package.json`.
+This is a standalone, unpublished experiment. It has no remote; decide whether it is worth publishing before adding one.
 
 | Path | Contents |
 | --- | --- |

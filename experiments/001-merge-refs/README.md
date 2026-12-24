@@ -48,13 +48,13 @@ The shortcut of replacing the helper with react-merge-refs 3.0.2 also passes 1.1
 
 ## Reproduce it
 
-From `liquid-react/` after `npm ci`. Commits: 1.0.0 is `edd36e1`, the adoptions are `3e2f819`, 1.1.0 is `da36dc5`, and the repair with both new pins is `9e2ca74`.
+From the repository root after `npm ci`. Commits: 1.0.0 is `dbbd5d3`, the adoptions are `d6bbab0`, 1.1.0 is `a6b6a3b`, and the repair with both new pins is `6e30f1a`.
 
 ```sh
-git diff edd36e1 da36dc5 -- contracts/merge-refs harness           # what the release changed
-git checkout 3e2f819 -- implementations                            # source as it was at 1.0.0
-node scripts/verify.mjs implementations/legacy --revision da36dc5  # FAIL 8/9, the trace above
-node scripts/verify.mjs implementations/fresh --revision da36dc5   # PASS 9/9
+git diff dbbd5d3 a6b6a3b -- contracts/merge-refs harness           # what the release changed
+git checkout d6bbab0 -- implementations                            # source as it was at 1.0.0
+node scripts/verify.mjs implementations/legacy --revision a6b6a3b  # FAIL 8/9, the trace above
+node scripts/verify.mjs implementations/fresh --revision a6b6a3b   # PASS 9/9
 git checkout HEAD -- implementations                               # repaired source and new pins
 node scripts/verify.mjs implementations/legacy                     # PASS 9/9 at the pin
 npm run test:local                                                 # logging tests, 2/2
@@ -69,8 +69,8 @@ npm run test:local                                                 # logging tes
 
 ## What was awkward about the convention
 
-- **Pins are commit SHAs of this repository.** Moving `liquid-react/` to its own repository keeps the pins valid only if the history moves with it (for example with `git subtree split`). The verifier already handles a contract living in a subdirectory, which took one fix.
-- **The verifier uses its own React.** Checks resolve React, Vitest and happy-dom from `liquid-react/node_modules`. That works here because the implementations live beside it. A real application would need the checks to use the application's React, or it could test a different copy from the one it ships. This is the first thing to solve before an outside team adopts a contract.
+- **Pins are commit SHAs, so they break when history is rewritten.** This experiment started inside another repository and was moved out; every pin, commit ID and evidence label had to be remapped to the new commits. Publishing should start from this history, not a rebuilt one. The verifier also handles a contract that lives in a subdirectory of a larger repository.
+- **The verifier uses its own React.** Checks resolve React, Vitest and happy-dom from this repository's `node_modules`. That works here because the implementations live beside it. A real application would need the checks to use the application's React, or it could test a different copy from the one it ships. This is the first thing to solve before an outside team adopts a contract.
 - **Strict Mode doubles every expected sequence.** Each mount and unmount produces four events per ref. The checks build these from small helpers, but a reader has to know Strict Mode's attach, detach, attach pattern to read a failure. The harness refuses to run when Strict Mode does not double-invoke, and a production build fails as an environment error with 0 checks, never a pass.
 - **The release number lives in three places**: the SPEC `Release:` line, the CHANGELOG heading and each tracking record. The revision is the real pin. The verifier prints the record's release next to the contract's but does not check that they match.
 - **An adapter makes the record's `export` field informational.** Team Fresh needed a 3-line adapter because its function is variadic. The verifier reads only the adapter, so nothing confirms that `export` still names the real function.

@@ -1,11 +1,11 @@
 # Counterfactual: implementations/legacy/src/mergeRefs.ts replaced by a wrapper around react-merge-refs 3.0.2
 
 ## Contract 1.1.0
-PASS: merge-refs 1.1.0 (da36dc555961) against implementations/legacy: 9/9 checks passed.
+PASS: merge-refs 1.1.0 (a6b6a3bc457b) against implementations/legacy: 9/9 checks passed.
 
 ## Team Legacy's local tests
 
- RUN  v5.1.2 /home/user/workspace/repo/liquid-react
+ RUN  v5.1.2 /home/user/workspace/liquid-react
 
  ❯ implementations/legacy/tests/logging.local.ts (2 tests | 2 failed) 35ms
    × logs attach and detach for refs that expect null 31ms

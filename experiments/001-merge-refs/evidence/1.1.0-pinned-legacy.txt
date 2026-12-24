@@ -1,9 +1,9 @@
-Contract:       merge-refs 1.1.0 (da36dc555961)
-Pinned:         1.1.0 (da36dc555961)
+Contract:       merge-refs 1.1.0 (a6b6a3bc457b)
+Pinned:         1.1.0 (a6b6a3bc457b)
 Implementation: implementations/legacy/src/mergeRefs.ts export mergeRefs
 
 
- RUN  v5.1.2 /home/user/workspace/repo/liquid-react/.liquid/merge-refs@da36dc555961
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/merge-refs@a6b6a3bc457b
 
 stdout | contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order
 [refs] anonymous attach (3 refs)
@@ -99,4 +99,4 @@ stdout | contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a new merged re
       Tests  9 passed (9)
 
 
-PASS: merge-refs 1.1.0 (da36dc555961) against implementations/legacy: 9/9 checks passed.
+PASS: merge-refs 1.1.0 (a6b6a3bc457b) against implementations/legacy: 9/9 checks passed.

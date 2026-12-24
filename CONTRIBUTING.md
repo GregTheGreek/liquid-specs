@@ -66,7 +66,7 @@ A team commits `liquid.json` next to its implementation:
 {
   "contract": "merge-refs",
   "release": "1.0.0",
-  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "<full commit SHA>" },
+  "source": { "repository": "<contract repository URL>", "directory": ".", "revision": "<full commit SHA>" },
   "implementation": { "file": "src/mergeRefs.ts", "export": "mergeRefs", "adapter": null },
   "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true }
 }

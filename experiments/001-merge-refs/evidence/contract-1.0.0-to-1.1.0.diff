@@ -1,7 +1,7 @@
-diff --git a/liquid-react/contracts/merge-refs/CHANGELOG.md b/liquid-react/contracts/merge-refs/CHANGELOG.md
+diff --git a/contracts/merge-refs/CHANGELOG.md b/contracts/merge-refs/CHANGELOG.md
 index fd431b5..8080036 100644
---- a/liquid-react/contracts/merge-refs/CHANGELOG.md
-+++ b/liquid-react/contracts/merge-refs/CHANGELOG.md
+--- a/contracts/merge-refs/CHANGELOG.md
++++ b/contracts/merge-refs/CHANGELOG.md
 @@ -1,5 +1,13 @@
  # Changelog: mergeRefs
  
@@ -16,10 +16,10 @@ index fd431b5..8080036 100644
  ## 1.0.0
  
  First release.
-diff --git a/liquid-react/contracts/merge-refs/SPEC.md b/liquid-react/contracts/merge-refs/SPEC.md
+diff --git a/contracts/merge-refs/SPEC.md b/contracts/merge-refs/SPEC.md
 index 1eb21cd..7cb19e1 100644
---- a/liquid-react/contracts/merge-refs/SPEC.md
-+++ b/liquid-react/contracts/merge-refs/SPEC.md
+--- a/contracts/merge-refs/SPEC.md
++++ b/contracts/merge-refs/SPEC.md
 @@ -1,6 +1,6 @@
  # mergeRefs
  
@@ -36,10 +36,10 @@ index 1eb21cd..7cb19e1 100644
  | MR-6.a | MR-6 | `null`, object ref, `undefined`, callback returning nothing |
  | MR-7.a | MR-7 | New merged ref each render: object ref and a callback returning nothing |
  | MR-7.b | MR-7 | New merged ref each render: one callback returning a cleanup |
-diff --git a/liquid-react/contracts/merge-refs/tests/merge-refs.check.ts b/liquid-react/contracts/merge-refs/tests/merge-refs.check.ts
+diff --git a/contracts/merge-refs/tests/merge-refs.check.ts b/contracts/merge-refs/tests/merge-refs.check.ts
 index 4946e82..966f4dd 100644
---- a/liquid-react/contracts/merge-refs/tests/merge-refs.check.ts
-+++ b/liquid-react/contracts/merge-refs/tests/merge-refs.check.ts
+--- a/contracts/merge-refs/tests/merge-refs.check.ts
++++ b/contracts/merge-refs/tests/merge-refs.check.ts
 @@ -70,6 +70,16 @@ check("MR-5.a", "an object ref and a callback returning nothing on one element",
    t.expectProbe("B", legacyAfterMountAndUnmount("B"));
  });
