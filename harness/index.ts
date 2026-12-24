@@ -170,7 +170,9 @@ function report(contract: string, checkId: string, title: string, trace: Trace, 
     ...trace.steps.map((step, i) => `  ${i + 1}. ${step}`),
   ];
   if (thrown !== undefined) {
-    lines.push("", "The implementation threw:", `  ${thrown instanceof Error ? `${thrown.name}: ${thrown.message}` : String(thrown)}`);
+    const describe = (e: unknown) => (e instanceof Error ? `${e.name}: ${e.message}` : String(e));
+    const inner = thrown instanceof AggregateError ? thrown.errors.map((e) => `    ${describe(e)}`) : [];
+    lines.push("", "The implementation threw:", `  ${describe(thrown)}`, ...inner);
   }
   for (const f of failed) {
     lines.push(

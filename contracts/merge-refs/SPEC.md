@@ -1,6 +1,6 @@
 # mergeRefs
 
-Release: 1.1.0
+Release: 1.1.1
 
 `mergeRefs` lets one element feed several refs. You pass it a list of refs and put the result on an element's `ref` prop. While the element is mounted, every ref in the list points at it. When React detaches the element, each ref is released the way that kind of ref expects under React 19.
 
@@ -29,7 +29,7 @@ Each rule describes what a caller can observe through its own refs. "Attach" mea
 | MR-4 | On detach, every callback entry that returned nothing when it was attached is called with `null` exactly once. |
 | MR-5 | MR-2, MR-3 and MR-4 apply to each entry on its own. What one entry is, or returns, never changes how another entry in the same list is detached. |
 | MR-6 | `null` and `undefined` entries are ignored. They do not throw and do not change how the other entries behave. |
-| MR-7 | When a render replaces the merged ref with a new one built from the same entries, each entry is detached from the old merged ref under MR-2 to MR-4 before the new one attaches it again. |
+| MR-7 | When a render replaces the merged ref with a new one built from the same entries, each entry is detached from the old merged ref under MR-2 to MR-4 before the new one attaches it again. When a render passes the same merged ref (for example from a memoized hook), the entries stay attached. |
 
 Left open on purpose: the order in which entries are detached, what the merged ref returns to React, whether the result is memoized and how the implementation stores state.
 
@@ -75,5 +75,5 @@ The checks do not cover: refs on class components, the same ref listed twice, a 
 | MR-5.a | MR-5 | Object ref and a callback returning nothing on one element |
 | MR-5.b | MR-5 | Object ref, a callback returning a cleanup and a callback returning nothing on one element |
 | MR-6.a | MR-6 | `null`, object ref, `undefined`, callback returning nothing |
-| MR-7.a | MR-7 | New merged ref each render: object ref and a callback returning nothing |
-| MR-7.b | MR-7 | New merged ref each render: one callback returning a cleanup |
+| MR-7.a | MR-7 | Rerender with the same entries: object ref and a callback returning nothing. Expects a detach and reattach only if the committed merged ref changed |
+| MR-7.b | MR-7 | Rerender with the same entries: one callback returning a cleanup. Expects a cleanup and reattach only if the committed merged ref changed |

@@ -55,6 +55,7 @@ Each release is a commit. Its revision pins the contract and the harness togethe
 | New check for an existing rule, or clearer wording | Minor (1.0.0 → 1.1.0), a **coverage update** | Run it against unchanged source; a failure is a defect the old checks missed |
 | New rule, or a different outcome for a valid input | Major, an **obligation change** | Opt in explicitly |
 | Harness fix that changes no outcome | Patch | Nothing |
+| Check fixed to match SPEC text after a contract conflict | Patch | Rerun; a failure that disappears was a false failure |
 
 If the SPEC text and the checks disagree, that is a contract conflict. Report it; a maintainer resolves it before anyone changes application code to satisfy the disputed check.
 

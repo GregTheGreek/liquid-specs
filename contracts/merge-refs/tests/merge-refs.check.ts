@@ -1,7 +1,7 @@
 // Checks for the mergeRefs contract. Each check ID starts with the rule it covers.
 // Expected sequences come from SPEC.md, not from any implementation.
 
-import type { Ref, RefCallback } from "react";
+import { useLayoutEffect, type Ref, type RefCallback } from "react";
 import { createElement, defineContract, implementation, type Trace } from "../../../harness/index.ts";
 
 type MergeRefs = <T>(refs: ReadonlyArray<Ref<T> | null | undefined>) => RefCallback<T>;
@@ -10,12 +10,36 @@ const check = defineContract("merge-refs");
 
 const NODE = "<div#target>";
 
-// Calls mergeRefs during render with a fresh list, so every render passes a new merged ref.
-function Target({ entries }: { entries: ReadonlyArray<Ref<Element> | null | undefined> }) {
-  return createElement("div", { id: "target", ref: mergeRefs([...entries]) });
+type Entries = ReadonlyArray<Ref<Element> | null | undefined>;
+
+// Calls mergeRefs during every render with a fresh list. onCommit receives the merged
+// ref React committed, so a check can tell whether a rerender replaced it.
+function Target({ entries, onCommit }: { entries: Entries; onCommit?: (ref: unknown) => void }) {
+  const merged = mergeRefs([...entries]);
+  useLayoutEffect(() => {
+    onCommit?.(merged);
+  });
+  return createElement("div", { id: "target", ref: merged });
 }
 
-const render = (entries: ReadonlyArray<Ref<Element> | null | undefined>) => () => createElement(Target, { entries });
+const render = (entries: Entries, onCommit?: (ref: unknown) => void) => () => createElement(Target, { entries, onCommit });
+
+/**
+ * Mounts, rerenders with the same entries and unmounts. Returns whether the rerender
+ * committed a different merged ref. MR-7 applies only when it did; a memoized result
+ * stays attached, which the SPEC allows.
+ */
+async function mountRerenderUnmount(t: Trace, description: string, entries: Entries): Promise<boolean> {
+  const committed: unknown[] = [];
+  const onCommit = (ref: unknown) => committed.push(ref);
+  const mounted = await t.mount(`<div id="target" ref={mergeRefs([${description}])}>`, render(entries, onCommit));
+  const beforeRerender = committed.at(-1);
+  await mounted.rerender("same entries, so mergeRefs runs again", render(entries, onCommit));
+  const replaced = committed.at(-1) !== beforeRerender;
+  t.step(replaced ? "observed: the rerender committed a new merged ref" : "observed: the rerender committed the same merged ref (memoized)");
+  await mounted.unmount();
+  return replaced;
+}
 
 /** Mounts <div ref={mergeRefs(entries)}> under Strict Mode, then unmounts it. */
 async function mountAndUnmount(t: Trace, description: string, entries: ReadonlyArray<Ref<Element> | null | undefined>) {
@@ -88,29 +112,23 @@ check("MR-6.a", "null and undefined entries are ignored", async (t) => {
   t.expectProbe("B", legacyAfterMountAndUnmount("B"));
 });
 
-check("MR-7.a", "a new merged ref each render: object ref and a callback returning nothing", async (t) => {
+check("MR-7.a", "a rerender with the same entries: object ref and a callback returning nothing", async (t) => {
   const object = t.objectRef("object");
   const b = t.legacyCallback("B");
-  const entries = [object, b];
-  const mounted = await t.mount(`<div id="target" ref={mergeRefs([object, B (returns nothing)])}>`, render(entries));
-  await mounted.rerender("same entries, so mergeRefs runs again and returns a new merged ref", render(entries));
-  await mounted.unmount();
-  t.expectProbe("object", [
-    `object.current = ${NODE}`,
-    "object.current = null",
-    `object.current = ${NODE}`,
-    "object.current = null",
-    `object.current = ${NODE}`,
-    "object.current = null",
-  ]);
-  t.expectProbe("B", [`B(${NODE})`, "B(null)", `B(${NODE})`, "B(null)", `B(${NODE})`, "B(null)"]);
+  const replaced = await mountRerenderUnmount(t, "object, B (returns nothing)", [object, b]);
+  // A replaced merged ref adds one detach and one attach between mount and unmount.
+  const extraObject = replaced ? ["object.current = null", `object.current = ${NODE}`] : [];
+  const extraB = replaced ? ["B(null)", `B(${NODE})`] : [];
+  const [o1, o2, o3, o4] = objectAfterMountAndUnmount("object");
+  const [b1, b2, b3, b4] = legacyAfterMountAndUnmount("B");
+  t.expectProbe("object", [o1, o2, o3, ...extraObject, o4]);
+  t.expectProbe("B", [b1, b2, b3, ...extraB, b4]);
 });
 
-check("MR-7.b", "a new merged ref each render: one callback returning a cleanup", async (t) => {
+check("MR-7.b", "a rerender with the same entries: one callback returning a cleanup", async (t) => {
   const a = t.cleanupCallback("A");
-  const entries = [a];
-  const mounted = await t.mount(`<div id="target" ref={mergeRefs([A (returns cleanup)])}>`, render(entries));
-  await mounted.rerender("same entries, so mergeRefs runs again and returns a new merged ref", render(entries));
-  await mounted.unmount();
-  t.expectProbe("A", [`A(${NODE})`, "A cleanup()", `A(${NODE})`, "A cleanup()", `A(${NODE})`, "A cleanup()"]);
+  const replaced = await mountRerenderUnmount(t, "A (returns cleanup)", [a]);
+  const extra = replaced ? ["A cleanup()", `A(${NODE})`] : [];
+  const [a1, a2, a3, a4] = cleanupAfterMountAndUnmount("A");
+  t.expectProbe("A", [a1, a2, a3, ...extra, a4]);
 });

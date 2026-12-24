@@ -1,5 +1,15 @@
 # Changelog: mergeRefs
 
+## 1.1.1
+
+Contract conflict resolved in favour of the SPEC text. No obligation changed.
+
+- **Changed checks MR-7.a and MR-7.b.** The SPEC leaves memoization open, but both checks expected every rerender to replace the merged ref. A memoized hook returns the same ref, React correctly keeps it attached, and the checks reported a failure. They now record which merged ref React committed and expect a detach and reattach only when it changed. MR-7's text now says the same-ref case out loud.
+- **Harness:** a failure report now lists each error inside an `AggregateError`, which React uses when a render throws more than once.
+- **Who is affected:** implementations that memoize their result. Found by running 1.1.0 against floating-ui, Gutenberg, smarthr-ui and Expo UI (experiment 002). Implementations that return a new ref each render see the same expectations as before.
+- **Environments:** unchanged.
+- **Migration:** none. Update the pin; a failure in MR-7 that disappears was a false failure.
+
 ## 1.1.0
 
 Coverage update. No obligation changed.
