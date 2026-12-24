@@ -9,10 +9,15 @@
 // the contract directory and the shared harness exactly as they were at the revision,
 // so later edits to either cannot change what a pin means. It works offline and never
 // writes to the implementation directory.
+//
+// The checks run on the application's own React: the verifier resolves react and
+// react-dom from the implementation directory the way Node would for the app's code,
+// and sends every react and react-dom import, from the harness and the implementation
+// alike, to that one copy. The verifier brings only Vitest and a DOM (happy-dom).
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -63,17 +68,68 @@ if (worktree) {
   revisionLabel = sha.slice(0, 12);
 }
 
+// Resolve React the way the application's own code would, starting at the implementation.
+const appRequire = createRequire(join(implDir, "liquid-resolve.js"));
+const appPackage = (name) => {
+  try {
+    const file = appRequire.resolve(`${name}/package.json`);
+    return { dir: dirname(file), version: JSON.parse(readFileSync(file, "utf8")).version };
+  } catch {
+    return undefined;
+  }
+};
+const appReact = appPackage("react");
+const appReactDom = appPackage("react-dom");
+if (!appReact || !appReactDom) {
+  console.error(
+    `FAIL: environment: ${!appReact ? "react" : "react-dom"} is not installed where ${relative(liquidRoot, implDir) || "."} can import it. ` +
+      "Install the application's dependencies first; the checks run on the application's React and never bring their own.",
+  );
+  process.exit(1);
+}
+
 const spec = readFileSync(join(snapshot, "contracts", contract, "SPEC.md"), "utf8");
 const release = spec.match(/^Release: (\S+)/m)?.[1] ?? "unknown";
 
-const out = mkdtempSync(join(tmpdir(), "liquid-"));
+// A per-run config wraps the pinned harness config, so older pins also run on the app's React.
+// It lives under .liquid/ so its own imports resolve from this repository.
+mkdirSync(join(liquidRoot, ".liquid"), { recursive: true });
+const out = mkdtempSync(join(liquidRoot, ".liquid", "run-"));
 const jsonFile = join(out, "result.json");
+const runConfig = join(out, "vitest.config.mjs");
+writeFileSync(
+  runConfig,
+  `import { createRequire } from "node:module";
+import base from ${JSON.stringify(join(snapshot, "harness", "vitest.config.ts"))};
+
+const appRequire = createRequire(${JSON.stringify(join(implDir, "liquid-resolve.js"))});
+
+export default {
+  ...base,
+  plugins: [
+    ...(base.plugins ?? []),
+    {
+      name: "liquid-app-react",
+      enforce: "pre",
+      resolveId(id) {
+        if (/^react(-dom)?(\\/.*)?$/.test(id)) return appRequire.resolve(id);
+      },
+    },
+  ],
+};
+`,
+);
 const env = { ...process.env, LIQUID_IMPLEMENTATION: target };
 if (!impl.adapter && impl.export) env.LIQUID_EXPORT = impl.export;
 else delete env.LIQUID_EXPORT;
 
 console.log(`Contract:       ${contract} ${release} (${revisionLabel})`);
 console.log(`Pinned:         ${record.release} (${String(record.source.revision).slice(0, 12)})`);
+const recorded = record.environment?.react;
+console.log(
+  `React:          ${appReact.version}, react-dom ${appReactDom.version} (${relative(liquidRoot, appReact.dir)})` +
+    (recorded && recorded !== appReact.version ? `; the record says ${recorded}` : ""),
+);
 console.log(`Implementation: ${relative(liquidRoot, target)}${impl.adapter ? ` (adapter for ${impl.file} ${impl.export})` : ` export ${impl.export}`}`);
 console.log("");
 
@@ -83,7 +139,7 @@ const run = spawnSync(
   [
     "run",
     "--root", snapshot,
-    "--config", join(snapshot, "harness", "vitest.config.ts"),
+    "--config", runConfig,
     "--reporter=verbose",
     "--reporter=json",
     `--outputFile.json=${jsonFile}`,
@@ -97,8 +153,9 @@ try {
 } catch {
   console.error(`\nFAIL: the checks did not produce a result (vitest exit ${run.status}).`);
   process.exit(1);
+} finally {
+  rmSync(out, { recursive: true, force: true });
 }
-rmSync(out, { recursive: true, force: true });
 
 const total = result.numTotalTests;
 const passed = result.numPassedTests;

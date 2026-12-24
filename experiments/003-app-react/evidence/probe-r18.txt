@@ -1,0 +1,30 @@
+Contract:       merge-refs 1.1.1 (35d90329178e)
+Pinned:         1.1.1 (35d90329178e)
+React:          18.3.1, react-dom 18.3.1 (<probe>/r18/node_modules/react); the record says 19.1.2
+Implementation: <probe>/r18/liquid.adapter.ts (adapter for src/useForkRef.ts useForkRef)
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/merge-refs@35d90329178e
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts [ contracts/merge-refs/tests/merge-refs.check.ts ]
+EnvironmentError: This harness supports React 19 only; found React 18.3.1.
+ ❯ defineContract harness/index.ts:205:11
+    203| export function defineContract(contract: string) {
+    204|   if (!version.startsWith("19.")) {
+    205|     throw new EnvironmentError(`This harness supports React 19 only; f…
+       |           ^
+    206|   }
+    207|   if (typeof act !== "function") {
+ ❯ contracts/merge-refs/tests/merge-refs.check.ts:9:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+
+
+FAIL: merge-refs 1.1.1 (35d90329178e) against <probe>/r18: 0/0 checks passed.

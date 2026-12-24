@@ -78,7 +78,7 @@ Paths are relative to the record. Set `adapter` to a file that exports the contr
 ## Running checks
 
 ```sh
-npm ci
+npm ci                                                        # in this repository, once
 node scripts/verify.mjs <implementation-dir>                  # the pinned release
 node scripts/verify.mjs <implementation-dir> --revision <sha> # another release, same source
 node scripts/verify.mjs <implementation-dir> --worktree       # uncommitted contract, for authors
@@ -86,3 +86,5 @@ npm run test:local                                            # implementations'
 ```
 
 The verifier extracts the contract and harness at the revision into `.liquid/` and runs them with Vitest. It works offline and never writes to the implementation. It reports FAIL when any check fails, is skipped or when no checks ran.
+
+`<implementation-dir>` can be anywhere, including another application's checkout. **The checks run on that application's React.** The verifier resolves `react` and `react-dom` from the implementation directory, the way Node would for the application's own code, and sends every React import from the harness and the implementation to that one copy. It prints the version it found, and notes when it differs from the record's `environment.react`. The application needs nothing installed beyond its own dependencies: Vitest and happy-dom come from this repository. If React is not installed, or is older than 19, the run fails as an environment error before any check counts.

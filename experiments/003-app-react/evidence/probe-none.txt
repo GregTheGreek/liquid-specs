@@ -1,0 +1,1 @@
+FAIL: environment: react is not installed where <probe>/none can import it. Install the application's dependencies first; the checks run on the application's React and never bring their own.

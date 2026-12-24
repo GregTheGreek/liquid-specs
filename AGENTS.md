@@ -8,7 +8,8 @@ This directory holds behaviour contracts (`contracts/`), the shared harness (`ha
 2. If they have an implementation, keep its public API. Write a tracking record that points at it, run the verifier and show the result before changing anything. If a check fails, show the smallest failing report first.
 3. If the local names or argument shapes differ, write an adapter that only translates them. It must not add behaviour, catch errors or skip checks.
 4. If they want new code, write it from SPEC.md in their style, then run the verifier.
-5. Report what passed, which environment ran, and anything the checks do not cover that their code relies on.
+5. Report what passed, which environment ran (the verifier prints the application's React version), and anything the checks do not cover that their code relies on.
+6. Install the application's dependencies before verifying. Do not add React, Vitest or a DOM library to the application to make the checks run; the verifier supplies the test tooling and uses the application's React.
 
 ## When a new release is out
 
