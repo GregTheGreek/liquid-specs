@@ -1,0 +1,25 @@
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-5.b an object ref, a callback returning a cleanup and a callback returning nothing on one element
+ContractFailure: Contract merge-refs, rule MR-5, check MR-5.b: an object ref, a callback returning a cleanup and a callback returning nothing on one element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, A (returns cleanup), B (returns nothing)])}>
+  2. unmount the root
+
+Mismatch in object:
+  expected: object.current = <div#target>, object.current = null, object.current = <div#target>, object.current = null
+  observed: object.current = <div#target>, object.current = <div#target>
+
+Mismatch in B:
+  expected: B(<div#target>), B(null), B(<div#target>), B(null)
+  observed: B(<div#target>), B(<div#target>)
+
+Full observed log:
+  1. object.current = <div#target>
+  2. A(<div#target>)
+  3. B(<div#target>)
+  4. A cleanup()
+  5. object.current = <div#target>
+  6. A(<div#target>)
+  7. B(<div#target>)
+  8. A cleanup()

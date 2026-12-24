@@ -1,0 +1,59 @@
+diff --git a/liquid-react/contracts/merge-refs/CHANGELOG.md b/liquid-react/contracts/merge-refs/CHANGELOG.md
+index fd431b5..8080036 100644
+--- a/liquid-react/contracts/merge-refs/CHANGELOG.md
++++ b/liquid-react/contracts/merge-refs/CHANGELOG.md
+@@ -1,5 +1,13 @@
+ # Changelog: mergeRefs
+ 
++## 1.1.0
++
++Coverage update. No obligation changed.
++
++- **New check MR-5.b** for the existing rule MR-5. It puts all three kinds of entry on one element: an object ref, a callback that returns a cleanup and a callback that returns nothing. Each must be detached its own way. 1.0.0 checked cleanup callbacks only on their own, so an implementation could pass by handing React the cleanups and forgetting the other entries.
++- **Environments:** unchanged.
++- **Migration:** run 1.1.0 against unchanged source. A failure in MR-5.b is a defect that 1.0.0 missed, not a new requirement. Typical symptom: after unmount the object ref still points at the element and the callback that returns nothing never receives `null`.
++
+ ## 1.0.0
+ 
+ First release.
+diff --git a/liquid-react/contracts/merge-refs/SPEC.md b/liquid-react/contracts/merge-refs/SPEC.md
+index 1eb21cd..7cb19e1 100644
+--- a/liquid-react/contracts/merge-refs/SPEC.md
++++ b/liquid-react/contracts/merge-refs/SPEC.md
+@@ -1,6 +1,6 @@
+ # mergeRefs
+ 
+-Release: 1.0.0
++Release: 1.1.0
+ 
+ `mergeRefs` lets one element feed several refs. You pass it a list of refs and put the result on an element's `ref` prop. While the element is mounted, every ref in the list points at it. When React detaches the element, each ref is released the way that kind of ref expects under React 19.
+ 
+@@ -73,6 +73,7 @@ The checks do not cover: refs on class components, the same ref listed twice, a
+ | MR-3.a | MR-3 | One callback returning a cleanup |
+ | MR-4.a | MR-4 | One callback returning nothing |
+ | MR-5.a | MR-5 | Object ref and a callback returning nothing on one element |
++| MR-5.b | MR-5 | Object ref, a callback returning a cleanup and a callback returning nothing on one element |
+ | MR-6.a | MR-6 | `null`, object ref, `undefined`, callback returning nothing |
+ | MR-7.a | MR-7 | New merged ref each render: object ref and a callback returning nothing |
+ | MR-7.b | MR-7 | New merged ref each render: one callback returning a cleanup |
+diff --git a/liquid-react/contracts/merge-refs/tests/merge-refs.check.ts b/liquid-react/contracts/merge-refs/tests/merge-refs.check.ts
+index 4946e82..966f4dd 100644
+--- a/liquid-react/contracts/merge-refs/tests/merge-refs.check.ts
++++ b/liquid-react/contracts/merge-refs/tests/merge-refs.check.ts
+@@ -70,6 +70,16 @@ check("MR-5.a", "an object ref and a callback returning nothing on one element",
+   t.expectProbe("B", legacyAfterMountAndUnmount("B"));
+ });
+ 
++check("MR-5.b", "an object ref, a callback returning a cleanup and a callback returning nothing on one element", async (t) => {
++  const object = t.objectRef("object");
++  const a = t.cleanupCallback("A");
++  const b = t.legacyCallback("B");
++  await mountAndUnmount(t, "object, A (returns cleanup), B (returns nothing)", [object, a, b]);
++  t.expectProbe("object", objectAfterMountAndUnmount("object"));
++  t.expectProbe("A", cleanupAfterMountAndUnmount("A"));
++  t.expectProbe("B", legacyAfterMountAndUnmount("B"));
++});
++
+ check("MR-6.a", "null and undefined entries are ignored", async (t) => {
+   const object = t.objectRef("object");
+   const b = t.legacyCallback("B");

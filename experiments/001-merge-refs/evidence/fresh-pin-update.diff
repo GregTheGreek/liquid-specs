@@ -1,0 +1,14 @@
+diff --git a/liquid-react/implementations/fresh/liquid.json b/liquid-react/implementations/fresh/liquid.json
+index 3a29695..6a9c8db 100644
+--- a/liquid-react/implementations/fresh/liquid.json
++++ b/liquid-react/implementations/fresh/liquid.json
+@@ -1,7 +1,7 @@
+ {
+   "contract": "merge-refs",
+-  "release": "1.0.0",
+-  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "edd36e1bd121e248e4ef3a37dd865c605e27a3e6" },
++  "release": "1.1.0",
++  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "da36dc555961e8e8daad311b91fc45e2a87b414e" },
+   "implementation": { "file": "src/composeRefs.ts", "export": "composeRefs", "adapter": "liquid.adapter.ts" },
+   "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true }
+ }

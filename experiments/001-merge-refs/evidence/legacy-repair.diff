@@ -1,0 +1,53 @@
+diff --git a/liquid-react/implementations/legacy/liquid.json b/liquid-react/implementations/legacy/liquid.json
+index 6846cc1..85c881b 100644
+--- a/liquid-react/implementations/legacy/liquid.json
++++ b/liquid-react/implementations/legacy/liquid.json
+@@ -1,7 +1,7 @@
+ {
+   "contract": "merge-refs",
+-  "release": "1.0.0",
+-  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "edd36e1bd121e248e4ef3a37dd865c605e27a3e6" },
++  "release": "1.1.0",
++  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "da36dc555961e8e8daad311b91fc45e2a87b414e" },
+   "implementation": { "file": "src/mergeRefs.ts", "export": "mergeRefs", "adapter": null },
+   "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true }
+ }
+diff --git a/liquid-react/implementations/legacy/src/mergeRefs.ts b/liquid-react/implementations/legacy/src/mergeRefs.ts
+index 8a3ed28..70f216a 100644
+--- a/liquid-react/implementations/legacy/src/mergeRefs.ts
++++ b/liquid-react/implementations/legacy/src/mergeRefs.ts
+@@ -1,7 +1,8 @@
+ // Team Legacy: copied from react-merge-refs 2.1.1 (MIT, Copyright (c) 2020 Greg Bergé)
+ // and changed locally:
+ // - logs attach and detach through refLog, labelled per call site;
+-// - when React 19 arrived, collects cleanups returned by callback refs and hands them to React.
++// - when React 19 arrived, collects cleanups returned by callback refs and hands them to React;
++// - releases every entry through that cleanup, since React then skips the null call (merge-refs 1.1.0, MR-5.b).
+ import type { Ref, RefCallback, RefObject } from "react";
+ import { logRef } from "./refLog.ts";
+ 
+@@ -12,16 +13,17 @@ export function mergeRefs<T>(refs: Array<Ref<T> | undefined | null>, label = "an
+     refs.forEach((ref) => {
+       if (typeof ref === "function") {
+         const cleanup = ref(value);
+-        if (typeof cleanup === "function") cleanups.push(cleanup);
++        cleanups.push(typeof cleanup === "function" ? cleanup : () => ref(null));
+       } else if (ref != null) {
+         (ref as RefObject<T | null>).current = value;
++        cleanups.push(() => {
++          (ref as RefObject<T | null>).current = null;
++        });
+       }
+     });
+-    if (cleanups.length > 0) {
+-      return () => {
+-        logRef(label, "detach", refs.length);
+-        cleanups.forEach((cleanup) => cleanup());
+-      };
+-    }
++    return () => {
++      logRef(label, "detach", refs.length);
++      cleanups.forEach((cleanup) => cleanup());
++    };
+   };
+ }

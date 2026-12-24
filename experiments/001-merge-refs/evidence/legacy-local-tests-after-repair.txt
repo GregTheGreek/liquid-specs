@@ -1,0 +1,7 @@
+
+ RUN  v5.1.2 /home/user/workspace/repo/liquid-react
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+

@@ -1,0 +1,63 @@
+# Counterfactual: implementations/legacy/src/mergeRefs.ts replaced by a wrapper around react-merge-refs 3.0.2
+
+## Contract 1.1.0
+PASS: merge-refs 1.1.0 (da36dc555961) against implementations/legacy: 9/9 checks passed.
+
+## Team Legacy's local tests
+
+ RUN  v5.1.2 /home/user/workspace/repo/liquid-react
+
+ ❯ implementations/legacy/tests/logging.local.ts (2 tests | 2 failed) 35ms
+   × logs attach and detach for refs that expect null 31ms
+   × logs attach and detach for a ref that returns a cleanup 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  implementations/legacy/tests/logging.local.ts > logs attach and detach for refs that expect null
+AssertionError: expected [] to deeply equal [ 'card attach 2', 'card detach 2' ]
+
+- Expected
++ Received
+
+- [
+-   "card attach 2",
+-   "card detach 2",
+- ]
++ []
+
+ ❯ implementations/legacy/tests/logging.local.ts:24:19
+     22| test("logs attach and detach for refs that expect null", async () => {
+     23|   await mountAndUnmount([{ current: null }, () => {}], "card");
+     24|   expect(entries).toEqual(["card attach 2", "card detach 2"]);
+       |                   ^
+     25| });
+     26|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  implementations/legacy/tests/logging.local.ts > logs attach and detach for a ref that returns a cleanup
+AssertionError: expected [] to deeply equal [ 'measure attach 1', …(1) ]
+
+- Expected
++ Received
+
+- [
+-   "measure attach 1",
+-   "measure detach 1",
+- ]
++ []
+
+ ❯ implementations/legacy/tests/logging.local.ts:29:19
+     27| test("logs attach and detach for a ref that returns a cleanup", async …
+     28|   await mountAndUnmount([() => () => {}], "measure");
+     29|   expect(entries).toEqual(["measure attach 1", "measure detach 1"]);
+       |                   ^
+     30| });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+

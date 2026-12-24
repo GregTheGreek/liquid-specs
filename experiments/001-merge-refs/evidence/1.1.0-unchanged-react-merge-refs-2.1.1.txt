@@ -1,0 +1,176 @@
+Contract:       merge-refs 1.1.0 (da36dc555961)
+Pinned:         1.0.0 (edd36e1bd121)
+Implementation: implementations/controls/react-merge-refs-2.1.1/index.ts export mergeRefs
+
+
+ RUN  v5.1.2 /home/user/workspace/repo/liquid-react/.liquid/merge-refs@da36dc555961
+
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order 28ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-2.a an object ref is cleared on detach 3ms
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-3.a a callback's returned cleanup runs once per attachment, without a null call 8ms
+   → Contract merge-refs, rule MR-3, check MR-3.a: a callback's returned cleanup runs once per attachment, without a null call
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+  2. unmount the root
+
+Mismatch in A:
+  expected: A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+  observed: A(<div#target>), A(null), A(<div#target>), A(null)
+
+Full observed log:
+  1. A(<div#target>)
+  2. A(null)
+  3. A(<div#target>)
+  4. A(null)
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-4.a a callback that returns nothing receives null on detach 2ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-5.a an object ref and a callback returning nothing on one element 2ms
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-5.b an object ref, a callback returning a cleanup and a callback returning nothing on one element 2ms
+   → Contract merge-refs, rule MR-5, check MR-5.b: an object ref, a callback returning a cleanup and a callback returning nothing on one element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, A (returns cleanup), B (returns nothing)])}>
+  2. unmount the root
+
+Mismatch in A:
+  expected: A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+  observed: A(<div#target>), A(null), A(<div#target>), A(null)
+
+Full observed log:
+  1. object.current = <div#target>
+  2. A(<div#target>)
+  3. B(<div#target>)
+  4. object.current = null
+  5. A(null)
+  6. B(null)
+  7. object.current = <div#target>
+  8. A(<div#target>)
+  9. B(<div#target>)
+  10. object.current = null
+  11. A(null)
+  12. B(null)
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-6.a null and undefined entries are ignored 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-7.a a new merged ref each render: object ref and a callback returning nothing 3ms
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a new merged ref each render: one callback returning a cleanup 2ms
+   → Contract merge-refs, rule MR-7, check MR-7.b: a new merged ref each render: one callback returning a cleanup
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+  2. rerender: same entries, so mergeRefs runs again and returns a new merged ref
+  3. unmount the root
+
+Mismatch in A:
+  expected: A(<div#target>), A cleanup(), A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+  observed: A(<div#target>), A(null), A(<div#target>), A(null), A(<div#target>), A(null)
+
+Full observed log:
+  1. A(<div#target>)
+  2. A(null)
+  3. A(<div#target>)
+  4. A(null)
+  5. A(<div#target>)
+  6. A(null)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-3.a a callback's returned cleanup runs once per attachment, without a null call
+ContractFailure: Contract merge-refs, rule MR-3, check MR-3.a: a callback's returned cleanup runs once per attachment, without a null call
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+  2. unmount the root
+
+Mismatch in A:
+  expected: A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+  observed: A(<div#target>), A(null), A(<div#target>), A(null)
+
+Full observed log:
+  1. A(<div#target>)
+  2. A(null)
+  3. A(<div#target>)
+  4. A(null)
+ ❯ harness/index.ts:218:36
+    216|       }
+    217|       const failed = trace.failures();
+    218|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    219|     });
+    220|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-5.b an object ref, a callback returning a cleanup and a callback returning nothing on one element
+ContractFailure: Contract merge-refs, rule MR-5, check MR-5.b: an object ref, a callback returning a cleanup and a callback returning nothing on one element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, A (returns cleanup), B (returns nothing)])}>
+  2. unmount the root
+
+Mismatch in A:
+  expected: A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+  observed: A(<div#target>), A(null), A(<div#target>), A(null)
+
+Full observed log:
+  1. object.current = <div#target>
+  2. A(<div#target>)
+  3. B(<div#target>)
+  4. object.current = null
+  5. A(null)
+  6. B(null)
+  7. object.current = <div#target>
+  8. A(<div#target>)
+  9. B(<div#target>)
+  10. object.current = null
+  11. A(null)
+  12. B(null)
+ ❯ harness/index.ts:218:36
+    216|       }
+    217|       const failed = trace.failures();
+    218|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    219|     });
+    220|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a new merged ref each render: one callback returning a cleanup
+ContractFailure: Contract merge-refs, rule MR-7, check MR-7.b: a new merged ref each render: one callback returning a cleanup
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+  2. rerender: same entries, so mergeRefs runs again and returns a new merged ref
+  3. unmount the root
+
+Mismatch in A:
+  expected: A(<div#target>), A cleanup(), A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+  observed: A(<div#target>), A(null), A(<div#target>), A(null), A(<div#target>), A(null)
+
+Full observed log:
+  1. A(<div#target>)
+  2. A(null)
+  3. A(<div#target>)
+  4. A(null)
+  5. A(<div#target>)
+  6. A(null)
+ ❯ harness/index.ts:218:36
+    216|       }
+    217|       const failed = trace.failures();
+    218|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    219|     });
+    220|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 passed (9)
+
+
+FAIL: merge-refs 1.1.0 (da36dc555961) against implementations/controls/react-merge-refs-2.1.1: 6/9 checks passed.

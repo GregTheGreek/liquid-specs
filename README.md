@@ -1,0 +1,19 @@
+# Liquid React
+
+Behaviour contracts for small React utilities. A contract is a readable SPEC.md with stable rule IDs, deterministic checks and a CHANGELOG. Teams keep their own source and run the checks against it, so a new check found by one team can expose a defect in another team's code without overwriting it.
+
+This directory is independent of the app in the rest of the repository and has its own `package.json`.
+
+| Path | Contents |
+| --- | --- |
+| `contracts/merge-refs/` | The first contract: composing refs under React 19 callback ref cleanups |
+| `harness/` | Shared test harness: Strict Mode roots, recording probes, failure reports |
+| `scripts/verify.mjs` | Runs a pinned contract against a local implementation |
+| `implementations/` | Demonstration implementations and upstream controls, outside every contract |
+| `experiments/001-merge-refs/` | [Results of the first experiment](experiments/001-merge-refs/README.md) |
+| `CONTRIBUTING.md`, `AGENTS.md` | The contract convention and plain instructions for coding agents |
+
+```sh
+npm ci
+node scripts/verify.mjs implementations/fresh
+```
