@@ -1,0 +1,7 @@
+{
+  "contract": "merge-refs",
+  "release": "1.0.0",
+  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "edd36e1bd121e248e4ef3a37dd865c605e27a3e6" },
+  "implementation": { "file": "src/composeRefs.ts", "export": "composeRefs", "adapter": "liquid.adapter.ts" },
+  "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true }
+}

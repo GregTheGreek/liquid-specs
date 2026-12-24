@@ -11,7 +11,7 @@
 // writes to the implementation directory.
 
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -49,10 +49,16 @@ if (worktree) {
   const prefix = git("rev-parse", "--show-prefix").replace(/\/$/, "");
   snapshot = join(liquidRoot, ".liquid", `${contract}@${sha.slice(0, 12)}`);
   if (!existsSync(snapshot)) {
-    mkdirSync(snapshot, { recursive: true });
+    // Extract beside the final path, then rename, so a failed extraction leaves nothing to reuse.
+    const partial = `${snapshot}.partial`;
+    rmSync(partial, { recursive: true, force: true });
+    mkdirSync(partial, { recursive: true });
     const tree = prefix ? `${sha}:${prefix}` : sha;
-    const tar = execFileSync("git", ["archive", tree, "harness", `contracts/${contract}`], { cwd: liquidRoot });
-    execFileSync("tar", ["-x", "-C", snapshot], { input: tar });
+    const tar = execFileSync("git", ["archive", tree, "harness", `contracts/${contract}`], {
+      cwd: git("rev-parse", "--show-toplevel"),
+    });
+    execFileSync("tar", ["-x", "-C", partial], { input: tar });
+    renameSync(partial, snapshot);
   }
   revisionLabel = sha.slice(0, 12);
 }
