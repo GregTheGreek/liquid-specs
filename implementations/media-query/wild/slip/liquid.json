@@ -1,0 +1,26 @@
+{
+  "contract": "media-query",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useMediaQuery.ts",
+    "export": "useMediaQuery",
+    "adapter": null
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/Laginho/Slip",
+    "path": "src/useMediaQuery.ts",
+    "commit": "22b3724ef1d936b5df8197fdf7f1e29e6ed132fb",
+    "license": "MIT",
+    "stars": 1,
+    "patches": []
+  }
+}

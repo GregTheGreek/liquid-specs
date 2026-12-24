@@ -1,6 +1,6 @@
 # mediaQuery
 
-Release: 1.0.0
+Release: 1.1.0
 
 `useMediaQuery(query)` returns whether a CSS media query string currently matches, and rerenders the component when that changes. Any number of components can use the same query.
 
@@ -44,3 +44,4 @@ Every check replaces `window.matchMedia` with a fake whose matches the check set
 | MQ-3.a | MQ-3 | Mount A and B on one query; change; unmount A; change; unmount B |
 | MQ-4.a | MQ-4 | Mount and unmount one component |
 | MQ-5.a | MQ-5 | Mount on query 1, rerender on query 2, change each query |
+| MQ-5.b | MQ-5 | Query 2 already matches; mount on query 1, rerender on query 2 with no change event, then query 2 stops matching |

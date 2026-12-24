@@ -1,0 +1,26 @@
+{
+  "contract": "media-query",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/html-hooks.ts",
+    "export": "useMediaQuery",
+    "adapter": null
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/iTwin/react-hooks",
+    "path": "src/html-hooks.ts",
+    "commit": "00e2fc8387bfd6e92c2b2a141a848468f6e5e7df",
+    "license": "MIT",
+    "stars": 5,
+    "patches": []
+  }
+}

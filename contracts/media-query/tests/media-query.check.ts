@@ -150,3 +150,18 @@ check(
     await mounted.unmount();
   }),
 );
+
+check(
+  "MQ-5.b",
+  "switching to a query that already matches reads true without a change event",
+  withMedia(async (t, media) => {
+    media.set(Q2, true);
+    t.step(`${Q2} matches before mount; ${Q1} does not`);
+    const mounted = await t.mount(`<Consumer query="${Q1}">`, tree(t, [{ name: "A", query: Q1 }]));
+    await mounted.rerender(`query="${Q2}"`, tree(t, [{ name: "A", query: Q2 }]));
+    t.expect("A's last committed value after switching", ["A: true"], t.of("A").slice(-1));
+    await change(t, media, Q2, false);
+    t.expect("A's last committed value after the new query stops matching", ["A: false"], t.of("A").slice(-1));
+    await mounted.unmount();
+  }),
+);
