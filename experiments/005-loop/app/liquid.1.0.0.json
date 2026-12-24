@@ -1,0 +1,21 @@
+{
+  "contract": "media-query",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "../../src/web/hooks/useMediaQuery.ts",
+    "export": "useMediaQuery",
+    "adapter": null
+  },
+  "environment": {
+    "react": "19.2.3",
+    "strictMode": true
+  },
+  "runner": {
+    "vitestConfig": "../../vitest.config.ts"
+  }
+}

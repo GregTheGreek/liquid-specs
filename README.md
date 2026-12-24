@@ -15,6 +15,7 @@ This is a standalone, unpublished experiment. It has no remote; decide whether i
 | `examples/app-react-19.1/` | A stand-in application on React 19.1.2 with its own `liquid.json` |
 | `experiments/003-app-react/` | [Checks now run on the application's own React](experiments/003-app-react/README.md) |
 | `experiments/004-more-utilities/` | [Three more contracts: latest callback, debounced callback, media query](experiments/004-more-utilities/README.md) |
+| `experiments/005-loop/` | [The full loop on a real app: githuman adopts media-query, then takes 1.1.0 from a defect found in iTwin and Slip](experiments/005-loop/README.md) |
 | `CONTRIBUTING.md`, `AGENTS.md` | The contract convention and plain instructions for coding agents |
 
 ```sh

@@ -1,0 +1,69 @@
+repository	path	result_1.1.0	failing_checks
+239573049/Astra-Gate	web/src/lib/hooks.ts	7/7	
+AahPlexX/Zipped	useMediaQuery.ts	7/7	
+AdaptationAtlas/website_adaptation-insights	lib/hooks.ts	2/7	MQ-1.a MQ-2.a MQ-3.a MQ-5.a MQ-5.b
+AkshayKashyap18/portfolio	lib/useMediaQuery.ts	7/7	
+CarsonGodwin/on-record	src/lib/hooks.ts	7/7	
+CyberSecurity91/redforge	src/lib/hooks.ts	7/7	
+DoungChan/portfolio-v2	lib/useMediaQuery.ts	7/7	
+DrHazemAli/CoreX	src/lib/hooks.ts	7/7	
+FapaKslapa/UniApplication	lib/useMediaQuery.ts	7/7	
+FilipStefanovski1/Personal-ToDo	lib/useMediaQuery.ts	7/7	
+Hityy/style-sheet-component	index.ts	2/7	MQ-1.a MQ-2.a MQ-3.a MQ-5.a MQ-5.b
+JENW1N/ohmlet	src/ui/kit/hooks.ts	7/7	
+Laginho/Slip	src/useMediaQuery.ts	6/7	MQ-5.b
+LoicViennois/ksp-deltav-planner	src/lib/media.ts	7/7	
+MattLnt/ecos	lib/useMediaQuery.ts	7/7	
+MobinX/leaf	lib/useMediaQuery.ts	7/7	
+OsoCordobes/diputracker	lib/useMediaQuery.ts	7/7	
+ParsaBordbar/Daftar	src/lib/media.ts	7/7	
+SebiShepherd/wavingui	src/useMediaQuery.ts	7/7	
+Sina-Majd/LightCRM	src/lib/hooks.ts	7/7	
+SujithKumar01/Portfolio	lib/useMediaQuery.ts	7/7	
+Surbee001/sable	lib/useMediaQuery.ts	7/7	
+U1F30C/plumeto	src/useMediaQuery.ts	7/7	
+UMAprotocol/website	utils/hooks.ts	3/7	MQ-2.a MQ-3.a MQ-5.a MQ-5.b
+XGHeaven/homebox	web/src/hooks.ts	7/7	
+adityamitter15/dkk-site	lib/useMediaQuery.ts	7/7	
+amdqeis/WebPortofolio	lib/useMediaQuery.ts	7/7	
+artyhoo/shadcn-glass-ui-library	src/lib/hooks.ts	7/7	
+cameronjamesrogers2003-crypto/cameron-running	lib/useMediaQuery.ts	7/7	
+chanjoongx/atlas	src/lib/media.ts	7/7	
+dementa/tereco	lib/useMediaQuery.ts	7/7	
+developmentseed/stac-collection-discovery	src/utils/hooks.ts	7/7	
+ebibibi/presentations-web	src/useMediaQuery.ts	7/7	
+elpwc/simticket	src/utils/hooks.ts	7/7	
+free4fun/alma-natura	lib/useMediaQuery.ts	7/7	
+fullylucid/agent-console-kit	src/useMediaQuery.ts	7/7	
+gilbarbara/react-spotify-web-playback	src/modules/hooks.ts	7/7	
+girish8791/nestauradecor	src/useMediaQuery.ts	7/7	
+gollazyum/web	lib/useMediaQuery.ts	7/7	
+gubo97000/aniCheck	src/lib/Hooks.ts	3/7	MQ-2.a MQ-3.a MQ-5.a MQ-5.b
+hkjeldsberg/palabras	lib/useMediaQuery.ts	7/7	
+huynhson0809/react-hookz-kit	src/useMediaQuery.ts	7/7	
+iTwin/react-hooks	src/html-hooks.ts	6/7	MQ-5.b
+improvemindshorts-creator/ssc-je-backend	useMediaQuery.ts	7/7	
+johndoe6345789/hooks	useMediaQuery.ts	3/7	MQ-2.a MQ-3.a MQ-5.a MQ-5.b
+khizarrm/my-portfolio	lib/useMediaQuery.ts	7/7	
+marait123/quantum-element-3d	lib/useMediaQuery.ts	7/7	
+markerikson/diffloupe	src/web/lib/media.ts	7/7	
+mathaes33/Arcane-Archive_Digital-Library	useMediaQuery.ts	7/7	
+momtaz-group/coverup-website	useMediaQuery.ts	7/7	
+mrclay/piano-record	src/useMediaQuery.ts	3/7	MQ-2.a MQ-3.a MQ-5.a MQ-5.b
+muhammaddwicahyawinantio/mosh_madness	lib/useMediaQuery.ts	7/7	
+niconett18/nicoPortfolio	lib/useMediaQuery.ts	0/0	
+nottherealalanturing/portfolio	src/lib/hooks.ts	7/7	
+pillarwallet/x	src/utils/media.ts	4/7	MQ-3.a MQ-4.a MQ-5.a
+prescod/memory-mapper-game	src/useMediaQuery.ts	7/7	
+princeampofo/princeampofo.github.io	lib/useMediaQuery.ts	4/7	MQ-2.a MQ-3.a MQ-5.a
+raymond-UI/r3-chat	src/useMediaQuery.ts	7/7	
+reemus-dev/ghostty-designer	ui/lib/media.ts	7/7	
+rinnein/your-szu-life	src/responsive.ts	7/7	
+sahaya-savari/sahaya-savari-blog	src/hooks/index.ts	7/7	
+sanjayamirthraj/local-notes	lib/useMediaQuery.ts	7/7	
+softjapan/shadcn-canvas	lib/useMediaQuery.ts	7/7	
+thebuggeddev/jets	src/lib/hooks.ts	7/7	
+tranbaocuongwp-wq/co-tuong	src/useMediaQuery.ts	7/7	
+vincenzo-afk/KingstonConnect	src/hooks/index.ts	6/7	MQ-5.b
+wolszewski/poker-tracker	src/useMediaQuery.ts	7/7	
+youamar/apu-campus-graph	src/useMediaQuery.ts	7/7	

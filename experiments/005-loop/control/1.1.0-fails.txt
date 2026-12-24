@@ -1,0 +1,69 @@
+Contract:       media-query 1.1.0 (5ad873c2bff2)
+Pinned:         1.0.0 (855d131ca383)
+React:          19.2.3, react-dom 19.2.3 (../loop/githuman/node_modules/react)
+Implementation: ../loop/githuman/src/web/hooks/useMediaQuery.ts export useMediaQuery
+
+Runner:         the application's Vitest 4.0.17 with ../loop/githuman/vitest.config.ts
+
+
+ RUN  v4.0.17 liquid-react/.liquid/media-query@5ad873c2bff2
+
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.a a query that matches before mount reads true 19ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.b a query that does not match before mount reads false 3ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-2.a the component rerenders when the match changes 4ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-3.a unmounting one consumer does not stop another 4ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-4.a no listener remains after unmount 2ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-5.a a new query string replaces the old one 2ms
+ × contracts/media-query/tests/media-query.check.ts > MQ-5.b switching to a query that already matches reads true without a change event 5ms
+   → Contract media-query, rule MQ-5, check MQ-5.b: switching to a query that already matches reads true without a change event
+Environment: React 19.2.3, react-dom/client createRoot, <StrictMode>, development build, jsdom DOM in Node 26.15.1
+
+Input sequence:
+  1. (prefers-color-scheme: dark) matches before mount; (min-width: 768px) does not
+  2. mount in <StrictMode>: <Consumer query="(min-width: 768px)">
+  3. rerender: query="(prefers-color-scheme: dark)"
+  4. (prefers-color-scheme: dark) changes to not matching
+  5. unmount the root
+
+Mismatch in A's last committed value after switching:
+  expected: A: true
+  observed: A: false
+
+Full observed log:
+  1. A: false
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/media-query/tests/media-query.check.ts > MQ-5.b switching to a query that already matches reads true without a change event
+ContractFailure: Contract media-query, rule MQ-5, check MQ-5.b: switching to a query that already matches reads true without a change event
+Environment: React 19.2.3, react-dom/client createRoot, <StrictMode>, development build, jsdom DOM in Node 26.15.1
+
+Input sequence:
+  1. (prefers-color-scheme: dark) matches before mount; (min-width: 768px) does not
+  2. mount in <StrictMode>: <Consumer query="(min-width: 768px)">
+  3. rerender: query="(prefers-color-scheme: dark)"
+  4. (prefers-color-scheme: dark) changes to not matching
+  5. unmount the root
+
+Mismatch in A's last committed value after switching:
+  expected: A: true
+  observed: A: false
+
+Full observed log:
+  1. A: false
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+
+
+FAIL: media-query 1.1.0 (5ad873c2bff2) against ../loop/githuman/liquid/media-query: 6/7 checks passed.

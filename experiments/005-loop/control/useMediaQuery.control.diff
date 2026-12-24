@@ -1,0 +1,12 @@
+diff --git a/src/web/hooks/useMediaQuery.ts b/src/web/hooks/useMediaQuery.ts
+index ab41fce..c0f415d 100644
+--- a/src/web/hooks/useMediaQuery.ts
++++ b/src/web/hooks/useMediaQuery.ts
+@@ -21,7 +21,6 @@ export function useMediaQuery (query: string): boolean {
+     }
+ 
+     const mediaQuery = window.matchMedia(query)
+-    setMatches(mediaQuery.matches)
+ 
+     const handler = (event: MediaQueryListEvent) => {
+       setMatches(event.matches)
