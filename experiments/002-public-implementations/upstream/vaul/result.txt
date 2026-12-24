@@ -1,0 +1,4 @@
+   × vaul Drawer.Content forwards a cleanup ref (React 19.3.1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'ref(<div>)', 'ref(null)' ] to deeply equal [ 'ref(<div>)', 'cleanup()' ]
+      Tests  1 failed (1)

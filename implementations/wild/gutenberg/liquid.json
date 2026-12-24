@@ -1,7 +1,7 @@
 {
   "contract": "merge-refs",
-  "release": "1.1.0",
-  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "release": "1.1.1",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "35d90329178ede008b85875f13dfb5aeab872671" },
   "implementation": { "file": "src/index.ts", "export": "default", "adapter": "liquid.adapter.ts" },
   "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
   "origin": { "repository": "https://github.com/WordPress/gutenberg", "path": "packages/compose/src/hooks/use-merge-refs/index.ts", "commit": "aa0bc40f8478d03d7bbd615d0193419b042ba747", "license": "NOASSERTION", "stars": 11809, "patches": [{ "from": "from '@wordpress/element'", "to": "from 'react'", "why": "@wordpress/element re-exports React; the harness has no copy of it" }] }

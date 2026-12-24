@@ -1,7 +1,7 @@
 {
   "contract": "merge-refs",
-  "release": "1.1.0",
-  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "release": "1.1.1",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "35d90329178ede008b85875f13dfb5aeab872671" },
   "implementation": { "file": "src/mergeRefs.ts", "export": "mergeRefs", "adapter": "liquid.adapter.ts" },
   "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
   "origin": { "repository": "https://github.com/coinbase/cds", "path": "packages/common/src/utils/mergeRefs.ts", "commit": "02e17bad3ac8e3d2be46a8819a6ca00c9092ff99", "license": "NOASSERTION", "stars": 514, "patches": [] }

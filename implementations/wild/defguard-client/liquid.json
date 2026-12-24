@@ -1,7 +1,7 @@
 {
   "contract": "merge-refs",
-  "release": "1.1.0",
-  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "release": "1.1.1",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "35d90329178ede008b85875f13dfb5aeab872671" },
   "implementation": { "file": "src/mergeRefs.ts", "export": "mergeRefs", "adapter": "liquid.adapter.ts" },
   "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
   "origin": { "repository": "https://github.com/DefGuard/client", "path": "new-ui/src/shared/utils/mergeRefs.ts", "commit": "6eba57a57c427c683601a85f84100bd360ddecce", "license": "NOASSERTION", "stars": 372, "patches": [] }

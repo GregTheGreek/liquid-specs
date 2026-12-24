@@ -1,7 +1,7 @@
 {
   "contract": "merge-refs",
-  "release": "1.1.0",
-  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "release": "1.1.1",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "35d90329178ede008b85875f13dfb5aeab872671" },
   "implementation": { "file": "src/compose-refs.ts", "export": "composeRefs", "adapter": "liquid.adapter.ts" },
   "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
   "origin": { "repository": "https://github.com/Infisical/infisical", "path": "frontend/src/components/v3/generic/DataGrid/compose-refs.ts", "commit": "063d82619da70025bb0c2d9f65a488d22d7d889a", "license": "NOASSERTION", "stars": 34453, "patches": [] }

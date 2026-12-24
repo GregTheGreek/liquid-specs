@@ -1,0 +1,6 @@
+   × @coinbase/cds-web Link forwards a cleanup ref (React 19.1.2)
+   × @coinbase/cds-web TextInput forwards a cleanup ref (React 19.1.2)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'ref(<a>)', 'ref(null)' ] to deeply equal [ 'ref(<a>)', 'cleanup()' ]
+AssertionError: expected [ 'ref(<input>)', 'ref(null)' ] to deeply equal [ 'ref(<input>)', 'cleanup()' ]
+      Tests  2 failed | 1 passed (3)

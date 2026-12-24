@@ -1,0 +1,22 @@
+Contract:       merge-refs 1.1.1 (35d90329178e)
+Pinned:         1.1.1 (35d90329178e)
+Implementation: implementations/wild/omnigent/liquid.adapter.ts (adapter for src/composeRefs.ts composeRefs)
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/merge-refs@35d90329178e
+
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order 27ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-2.a an object ref is cleared on detach 2ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-3.a a callback's returned cleanup runs once per attachment, without a null call 2ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-4.a a callback that returns nothing receives null on detach 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-5.a an object ref and a callback returning nothing on one element 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-5.b an object ref, a callback returning a cleanup and a callback returning nothing on one element 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-6.a null and undefined entries are ignored 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-7.a a rerender with the same entries: object ref and a callback returning nothing 2ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a rerender with the same entries: one callback returning a cleanup 1ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+
+PASS: merge-refs 1.1.1 (35d90329178e) against implementations/wild/omnigent: 9/9 checks passed.
