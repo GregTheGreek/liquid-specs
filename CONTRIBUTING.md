@@ -86,11 +86,12 @@ Paths are relative to the record. Add `"runner": { "vitestConfig": "<path to the
 npm ci                                                        # in this repository, once
 node scripts/verify.mjs <implementation-dir>                  # the pinned release
 node scripts/verify.mjs <implementation-dir> --revision <sha> # another release, same source
+node scripts/verify.mjs <implementation-dir> --latest         # newest coverage update or fix on the pinned major
 node scripts/verify.mjs <implementation-dir> --worktree       # uncommitted contract, for authors
 npm run test:local                                            # implementations' own tests
 ```
 
-The verifier extracts the contract and harness at the revision into `.liquid/` and runs them with Vitest. It works offline and never writes to the implementation. It reports FAIL when any check fails, is skipped or when no checks ran.
+The verifier extracts the contract and harness at the revision into `.liquid/` and runs them with Vitest. It works offline and never writes to the implementation. It reports FAIL when any check fails, is skipped or when no checks ran. `--latest` looks through every branch of this repository for the newest release with the same major as the pin and runs it. A release's revision is the first commit whose SPEC.md carries its `Release:` line. On a pass with a newer release, it prints the two record fields to change. It never edits the record.
 
 `<implementation-dir>` can be anywhere, including another application's checkout. **The checks run on that application's React.** The verifier resolves `react` and `react-dom` from the implementation directory, the way Node would for the application's own code, and sends every React import from the harness and the implementation to that one copy. It prints the version it found, and notes when it differs from the record's `environment.react`. The application needs nothing installed beyond its own dependencies: Vitest and happy-dom come from this repository. If React is not installed, or is older than 19, the run fails as an environment error before any check counts.
 

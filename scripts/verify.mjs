@@ -3,6 +3,7 @@
 //
 //   node scripts/verify.mjs <implementation-dir>                  checks at the pinned revision
 //   node scripts/verify.mjs <implementation-dir> --revision <rev>  a different release, same source
+//   node scripts/verify.mjs <implementation-dir> --latest          the newest release on the pinned major
 //   node scripts/verify.mjs <implementation-dir> --worktree        the uncommitted contract (authors only)
 //
 // <implementation-dir> holds liquid.json, the tracking record. The verifier extracts
@@ -29,9 +30,11 @@ const flag = (name) => {
   return i === -1 ? undefined : args[i + 1] ?? usage();
 };
 const worktree = args.includes("--worktree");
+const latest = args.includes("--latest");
+if ([worktree, latest, args.includes("--revision")].filter(Boolean).length > 1) usage();
 
 function usage() {
-  console.error("usage: node scripts/verify.mjs <implementation-dir> [--revision <rev> | --worktree]");
+  console.error("usage: node scripts/verify.mjs <implementation-dir> [--revision <rev> | --latest | --worktree]");
   process.exit(2);
 }
 
@@ -43,13 +46,39 @@ const impl = record.implementation;
 const target = resolve(implDir, impl.adapter ?? impl.file);
 if (!existsSync(target)) throw new Error(`Implementation not found: ${target}`);
 
+// Teams pull coverage updates and conflict fixes and ignore majors (CONTRIBUTING.md,
+// Releases). --latest finds the newest release with the pin's major in any branch of
+// the contract history; a release's revision is the first commit whose SPEC.md
+// carries that Release line.
+const parseVersion = (v) => v.split(".").map(Number);
+const newer = (a, b) => {
+  const [x, y] = [parseVersion(a), parseVersion(b)];
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+  return false;
+};
+let latestRelease;
+if (latest) {
+  const major = parseVersion(record.release)[0];
+  const specPath = `contracts/${contract}/SPEC.md`;
+  const commits = git("log", "--all", "--reverse", "--format=%H", "--", specPath).split("\n").filter(Boolean);
+  for (const sha of commits) {
+    const release = git("show", `${sha}:./${specPath}`).match(/^Release: (\S+)/m)?.[1];
+    if (!release || parseVersion(release)[0] !== major) continue;
+    if (!latestRelease || newer(release, latestRelease.release)) latestRelease = { release, sha };
+  }
+  if (!latestRelease) {
+    console.error(`FAIL: no ${major}.x release of ${contract} in the contract history.`);
+    process.exit(1);
+  }
+}
+
 let snapshot;
 let revisionLabel;
 if (worktree) {
   snapshot = liquidRoot;
   revisionLabel = "working tree";
 } else {
-  const rev = flag("--revision") ?? record.source.revision;
+  const rev = latestRelease?.sha ?? flag("--revision") ?? record.source.revision;
   const sha = git("rev-parse", "--verify", `${rev}^{commit}`);
   const prefix = git("rev-parse", "--show-prefix").replace(/\/$/, "");
   snapshot = join(liquidRoot, ".liquid", `${contract}@${sha.slice(0, 12)}`);
@@ -184,6 +213,13 @@ else delete env.LIQUID_EXPORT;
 
 console.log(`Contract:       ${contract} ${release} (${revisionLabel})`);
 console.log(`Pinned:         ${record.release} (${String(record.source.revision).slice(0, 12)})`);
+if (latestRelease) {
+  const major = parseVersion(record.release)[0];
+  console.log(
+    `Latest:         ${latestRelease.release} is the newest ${major}.x release` +
+      (newer(latestRelease.release, record.release) ? "" : `; the pin is already current`),
+  );
+}
 const recorded = record.environment?.react;
 console.log(
   `React:          ${appReact.version}, react-dom ${appReactDom.version} (${relative(liquidRoot, appReact.dir)})` +
@@ -235,4 +271,7 @@ console.log(
   `\n${ok ? "PASS" : "FAIL"}: ${contract} ${release} (${revisionLabel}) against ${relative(liquidRoot, implDir)}: ` +
     `${passed}/${total} checks passed${notRun ? `, ${notRun} not run` : ""}.`,
 );
+if (ok && latestRelease && newer(latestRelease.release, record.release)) {
+  console.log(`To take it, set "release": "${latestRelease.release}" and "source.revision": "${latestRelease.sha}" in liquid.json.`);
+}
 process.exit(ok ? 0 : 1);
