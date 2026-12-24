@@ -1,0 +1,8 @@
+{
+  "contract": "merge-refs",
+  "release": "1.1.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "implementation": { "file": "src/useMergeRefs.ts", "export": "useMergeRefs", "adapter": "liquid.adapter.ts" },
+  "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
+  "origin": { "repository": "https://github.com/kufu/smarthr-ui", "path": "packages/smarthr-ui/src/hooks/client/useMergeRefs/useMergeRefs.ts", "commit": "e8d9747646b94657119be2c56da29821545972a3", "license": "MIT", "stars": 983, "patches": [] }
+}

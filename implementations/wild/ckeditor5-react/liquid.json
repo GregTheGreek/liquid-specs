@@ -1,0 +1,8 @@
+{
+  "contract": "merge-refs",
+  "release": "1.1.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "implementation": { "file": "src/mergeRefs.ts", "export": "mergeRefs", "adapter": "liquid.adapter.ts" },
+  "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
+  "origin": { "repository": "https://github.com/ckeditor/ckeditor5-react", "path": "src/utils/mergeRefs.ts", "commit": "e52fc528315b1744298c2156b75d2029b74be668", "license": "NOASSERTION", "stars": 468, "patches": [] }
+}

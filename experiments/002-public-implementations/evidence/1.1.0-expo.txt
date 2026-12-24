@@ -1,0 +1,131 @@
+Contract:       merge-refs 1.1.0 (a6b6a3bc457b)
+Pinned:         1.1.0 (a6b6a3bc457b)
+Implementation: implementations/wild/expo/liquid.adapter.ts (adapter for src/useMergeRefs.ts useMergeRefs)
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/merge-refs@a6b6a3bc457b
+
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order 18ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-2.a an object ref is cleared on detach 2ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-3.a a callback's returned cleanup runs once per attachment, without a null call 2ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-4.a a callback that returns nothing receives null on detach 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-5.a an object ref and a callback returning nothing on one element 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-5.b an object ref, a callback returning a cleanup and a callback returning nothing on one element 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-6.a null and undefined entries are ignored 1ms
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-7.a a new merged ref each render: object ref and a callback returning nothing 5ms
+   → Contract merge-refs, rule MR-7, check MR-7.a: a new merged ref each render: object ref and a callback returning nothing
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, B (returns nothing)])}>
+  2. rerender: same entries, so mergeRefs runs again and returns a new merged ref
+  3. unmount the root
+
+Mismatch in object:
+  expected: object.current = <div#target>, object.current = null, object.current = <div#target>, object.current = null, object.current = <div#target>, object.current = null
+  observed: object.current = <div#target>, object.current = null, object.current = <div#target>, object.current = null
+
+Mismatch in B:
+  expected: B(<div#target>), B(null), B(<div#target>), B(null), B(<div#target>), B(null)
+  observed: B(<div#target>), B(null), B(<div#target>), B(null)
+
+Full observed log:
+  1. object.current = <div#target>
+  2. B(<div#target>)
+  3. object.current = null
+  4. B(null)
+  5. object.current = <div#target>
+  6. B(<div#target>)
+  7. object.current = null
+  8. B(null)
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a new merged ref each render: one callback returning a cleanup 2ms
+   → Contract merge-refs, rule MR-7, check MR-7.b: a new merged ref each render: one callback returning a cleanup
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+  2. rerender: same entries, so mergeRefs runs again and returns a new merged ref
+  3. unmount the root
+
+Mismatch in A:
+  expected: A(<div#target>), A cleanup(), A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+  observed: A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+
+Full observed log:
+  1. A(<div#target>)
+  2. A cleanup()
+  3. A(<div#target>)
+  4. A cleanup()
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-7.a a new merged ref each render: object ref and a callback returning nothing
+ContractFailure: Contract merge-refs, rule MR-7, check MR-7.a: a new merged ref each render: object ref and a callback returning nothing
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, B (returns nothing)])}>
+  2. rerender: same entries, so mergeRefs runs again and returns a new merged ref
+  3. unmount the root
+
+Mismatch in object:
+  expected: object.current = <div#target>, object.current = null, object.current = <div#target>, object.current = null, object.current = <div#target>, object.current = null
+  observed: object.current = <div#target>, object.current = null, object.current = <div#target>, object.current = null
+
+Mismatch in B:
+  expected: B(<div#target>), B(null), B(<div#target>), B(null), B(<div#target>), B(null)
+  observed: B(<div#target>), B(null), B(<div#target>), B(null)
+
+Full observed log:
+  1. object.current = <div#target>
+  2. B(<div#target>)
+  3. object.current = null
+  4. B(null)
+  5. object.current = <div#target>
+  6. B(<div#target>)
+  7. object.current = null
+  8. B(null)
+ ❯ harness/index.ts:218:36
+    216|       }
+    217|       const failed = trace.failures();
+    218|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    219|     });
+    220|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a new merged ref each render: one callback returning a cleanup
+ContractFailure: Contract merge-refs, rule MR-7, check MR-7.b: a new merged ref each render: one callback returning a cleanup
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+  2. rerender: same entries, so mergeRefs runs again and returns a new merged ref
+  3. unmount the root
+
+Mismatch in A:
+  expected: A(<div#target>), A cleanup(), A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+  observed: A(<div#target>), A cleanup(), A(<div#target>), A cleanup()
+
+Full observed log:
+  1. A(<div#target>)
+  2. A cleanup()
+  3. A(<div#target>)
+  4. A cleanup()
+ ❯ harness/index.ts:218:36
+    216|       }
+    217|       const failed = trace.failures();
+    218|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    219|     });
+    220|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+
+
+FAIL: merge-refs 1.1.0 (a6b6a3bc457b) against implementations/wild/expo: 7/9 checks passed.

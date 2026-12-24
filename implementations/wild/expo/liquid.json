@@ -1,0 +1,8 @@
+{
+  "contract": "merge-refs",
+  "release": "1.1.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "implementation": { "file": "src/useMergeRefs.ts", "export": "useMergeRefs", "adapter": "liquid.adapter.ts" },
+  "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
+  "origin": { "repository": "https://github.com/expo/expo", "path": "packages/expo-ui/src/utils/useMergeRefs.ts", "commit": "c63d6e96bf5b82b9a09591294b29f1fa6b14dd41", "license": "MIT", "stars": 54270, "patches": [] }
+}

@@ -1,0 +1,49 @@
+reading	repository	path	commit	stars
+honours returned cleanups	DefGuard/client	new-ui/src/shared/utils/mergeRefs.ts	6eba57a57c427c683601a85f84100bd360ddecce	372
+honours returned cleanups	DylanVann/react-native-fast-image	src/composeRefs.ts	93623d57e6d6ceaa243c996548433ebe1d94cf99	8416
+honours returned cleanups	Gamote/lottie-react	src/utils/mergeRefs.ts	4205a49678c91540a5ef7e803bf11d3c724752b1	971
+honours returned cleanups	Infisical/infisical	frontend/src/components/v3/generic/DataGrid/compose-refs.ts	063d82619da70025bb0c2d9f65a488d22d7d889a	34453
+honours returned cleanups	JetBrains/ring-ui	src/global/compose-refs.ts	432522ff7969551cf2f073abc039749cdebce0d9	3798
+honours returned cleanups	TanStack/table	examples/react/kitchen-sink-shadcn-base/src/lib/composition.ts	db2f7bde8377c5aadd02e3003b704c345ecbfcb4	28751
+honours returned cleanups	TanStack/table	examples/react/kitchen-sink-shadcn-radix/src/lib/composition.ts	db2f7bde8377c5aadd02e3003b704c345ecbfcb4	28751
+honours returned cleanups	WordPress/gutenberg	packages/compose/src/hooks/use-merge-refs/index.ts	aa0bc40f8478d03d7bbd615d0193419b042ba747	11809
+honours returned cleanups	aymericzip/intlayer	packages/@intlayer/design-system/src/utils/composeRefs.ts	914ff487414723f7be973e74ed8666b321137332	879
+honours returned cleanups	bestofjs/bestofjs	apps/admin/src/lib/compose-refs.ts	3538eacbe02ae3ceaa773daca1fa63ce57da0e18	3140
+honours returned cleanups	expo/expo	packages/expo-ui/src/utils/useMergeRefs.ts	c63d6e96bf5b82b9a09591294b29f1fa6b14dd41	54270
+honours returned cleanups	floating-ui/floating-ui	packages/react/src/hooks/useMergeRefs.ts	799dfa3c01a50f6e777ea5bf543e5d9865f4cc9c	32985
+honours returned cleanups	kufu/smarthr-ui	packages/rich-text-editor/src/hooks/client/useMergeRefs.ts	e8d9747646b94657119be2c56da29821545972a3	983
+honours returned cleanups	kufu/smarthr-ui	packages/smarthr-ui/src/hooks/client/useMergeRefs/useMergeRefs.ts	e8d9747646b94657119be2c56da29821545972a3	983
+honours returned cleanups	microsoft/fluentui-react-native	packages/agentic/components/src/common/composeRefs.ts	640d77d7ccab90364b6e2606f77c192afd26385e	1455
+honours returned cleanups	motiondivision/motion	packages/framer-motion/src/utils/use-composed-ref.ts	95c12c662dafdc03a923567d930a132b33e585f4	37294
+honours returned cleanups	octanejs/octane	packages/floating-ui/src/useMergeRefs.ts	83245c8e8f1098dc059bb90da618fe2770e72522	1526
+honours returned cleanups	octanejs/octane	packages/floating-ui/upstream/packages/react/src/hooks/useMergeRefs.ts	83245c8e8f1098dc059bb90da618fe2770e72522	1526
+honours returned cleanups	omnigent-ai/omnigent	web/src/lib/composeRefs.ts	190253d33462431f2039fcc45d4e52c2d8175445	11918
+honours returned cleanups	tutti-os/tutti	packages/ui/system/src/lib/compose-refs.ts	8d117dc617baeee3d8bacff160667d321059cade	4009
+ignores returned cleanups	AudiusProject/apps	packages/mobile/src/utils/mergeRefs.ts	15c64ca5d6187fd3525bb5d25616e8471193fc90	624
+ignores returned cleanups	Danmaku-Anywhere/danmaku-anywhere	packages/danmaku-anywhere/src/common/hooks/useMergeRefs.ts	1ce31b582e30d1eb63ac1c92b59920fde402ca51	557
+ignores returned cleanups	Tencent/tdesign-react	packages/components/_util/ref.ts	2f507f49b51c738063f34ae216852818ded72eb7	993
+ignores returned cleanups	TypeCellOS/BlockNote	packages/react/src/util/mergeRefs.ts	c231f3c1d5d1e096ccf954f2af9bb2fb633722c0	10458
+ignores returned cleanups	ZhongAnTech/zarm	packages/zarm/src/utils/mergeRefs.ts	593f50f9c416e677641aa887358ed4cab90b2fd4	1724
+ignores returned cleanups	activepieces/activepieces	packages/web/src/lib/compose-refs.ts	bb8d528ecc4dfe7b078e015fe1030b7fbd88cc79	26272
+ignores returned cleanups	bem/yandex-ui	src/lib/mergeRefs.ts	70f228bf2de057d74e935162bcc23a6506ddcc85	357
+ignores returned cleanups	campsite/campsite	apps/web/hooks/useMergeRefs.ts	cc14551df7264c4adfdf6d0f6a549c713e0da7a8	4821
+ignores returned cleanups	ckeditor/ckeditor5-react	src/utils/mergeRefs.ts	e52fc528315b1744298c2156b75d2029b74be668	468
+ignores returned cleanups	clerk/javascript	packages/ui/src/utils/mergeRefs.ts	ad8fe238e84487a8b5bcb99fe7193b988b546996	1794
+ignores returned cleanups	coinbase/cds	packages/common/src/utils/mergeRefs.ts	02e17bad3ac8e3d2be46a8819a6ca00c9092ff99	514
+ignores returned cleanups	dbeaver/cloudbeaver	webapp/packages/core-blocks/src/useMergeRefs.ts	69ba35173744345132931fc70d42989bbbdfffab	5278
+ignores returned cleanups	emilkowalski/vaul	src/use-composed-refs.ts	3e97aac6a38e4481bade71d7233ed6002e80f9b0	8891
+ignores returned cleanups	fluxerapp/fluxer	fluxer_app/src/features/app/hooks/useMergeRefs.ts	dceea4e28fec4e0d38b37080374666520ed8e85d	11848
+ignores returned cleanups	hmans/miniplex	packages/react/src/lib/mergeRefs.ts	7d1ff8fd499a465225e45fbd896a746dcd18ffb0	1074
+ignores returned cleanups	imbhargav5/rooks	packages/rooks/src/hooks/useMergeRefs.ts	b0576083129d8134719f795a43cab63d2ff232d4	3444
+ignores returned cleanups	lio-mengxiang/mx-design	packages/mx-design-hooks/src/useMergeRefs.ts	6a832075eeb89c7ea75d2c0aeb8742197fd4fbbb	865
+ignores returned cleanups	nandorojo/react-native-anchors	src/index.js	d6d00bea20985c34dd08e9b6b5c51c0cadc4b1bf	347
+ignores returned cleanups	openstatusHQ/openstatus	packages/ui/src/lib/compose-refs.ts	705729fb6278f25c3e3d457abef384975a259e70	9330
+ignores returned cleanups	radzionc/radzionkit	lib/ui/utils/mergeRefs.ts	a90f7114ca7b0de509ea537dabbd5eb1c8ba0a8e	363
+ignores returned cleanups	razorpay/blade	packages/blade/src/utils/useMergeRefs.ts	8403b01ce540a9f3cc9585780b5458e4a99f711d	668
+ignores returned cleanups	smithersai/smithers	packages/smithers/ui/src/internal/composeRefs.ts	d4860144a048f507fc6ce44b414d43295d060a73	472
+ignores returned cleanups	strapi/design-system	packages/design-system/src/hooks/useComposeRefs.ts	7f1c5eee8fe333fa9cda31751bd5de6aeaf64885	542
+ignores returned cleanups	twilio-labs/paste	packages/paste-utils/src/hooks/useMergeRefs.ts	080ab853ecbe94008f8337c68d917d4e1f637d85	487
+not React (Solid)	chakra-ui/ark	packages/solid/src/utils/compose-refs.ts	724d2a62bf76de1991a3d8f82fa6653690a73679	5525
+not a ref helper	YunYouJun/cook	scripts/lib/cook-delivery-sync.mjs	07057b1a06e53d390dbb9e3cba675dd2105403ec	6574
+not a ref helper	json-editor/json-editor	src/schemaloader.js	0dd259456c428e60207e4e0a055cc71ec4f0f041	4902
+wrapper (react-native-web, not read)	react/react-native-web	packages/react-native-web/src/modules/useMergeRefs/index.ts	6d65b1bc163a75a9e8a9f8d4daa682c6aba7e901	22198

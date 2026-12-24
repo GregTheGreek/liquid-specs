@@ -1,0 +1,8 @@
+{
+  "contract": "merge-refs",
+  "release": "1.1.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "implementation": { "file": "src/composeRefs.ts", "export": "composeRefs", "adapter": "liquid.adapter.ts" },
+  "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
+  "origin": { "repository": "https://github.com/microsoft/fluentui-react-native", "path": "packages/agentic/components/src/common/composeRefs.ts", "commit": "640d77d7ccab90364b6e2606f77c192afd26385e", "license": "MIT", "stars": 1455, "patches": [] }
+}

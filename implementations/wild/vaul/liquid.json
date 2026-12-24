@@ -1,0 +1,8 @@
+{
+  "contract": "merge-refs",
+  "release": "1.1.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "a6b6a3bc457b7c2be42e170330bff9af9d265e36" },
+  "implementation": { "file": "src/use-composed-refs.ts", "export": "composeRefs", "adapter": "liquid.adapter.ts" },
+  "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true },
+  "origin": { "repository": "https://github.com/emilkowalski/vaul", "path": "src/use-composed-refs.ts", "commit": "3e97aac6a38e4481bade71d7233ed6002e80f9b0", "license": "MIT", "stars": 8891, "patches": [] }
+}

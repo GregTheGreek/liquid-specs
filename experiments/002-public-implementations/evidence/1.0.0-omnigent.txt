@@ -1,0 +1,21 @@
+Contract:       merge-refs 1.0.0 (dbbd5d341d19)
+Pinned:         1.1.0 (a6b6a3bc457b)
+Implementation: implementations/wild/omnigent/liquid.adapter.ts (adapter for src/composeRefs.ts composeRefs)
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/merge-refs@dbbd5d341d19
+
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order 21ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-2.a an object ref is cleared on detach 2ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-3.a a callback's returned cleanup runs once per attachment, without a null call 3ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-4.a a callback that returns nothing receives null on detach 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-5.a an object ref and a callback returning nothing on one element 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-6.a null and undefined entries are ignored 1ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-7.a a new merged ref each render: object ref and a callback returning nothing 2ms
+ ✓ contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a new merged ref each render: one callback returning a cleanup 1ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+
+
+PASS: merge-refs 1.0.0 (dbbd5d341d19) against implementations/wild/omnigent: 8/8 checks passed.

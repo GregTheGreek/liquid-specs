@@ -9,8 +9,9 @@ This is a standalone, unpublished experiment. It has no remote; decide whether i
 | `contracts/merge-refs/` | The first contract: composing refs under React 19 callback ref cleanups |
 | `harness/` | Shared test harness: Strict Mode roots, recording probes, failure reports |
 | `scripts/verify.mjs` | Runs a pinned contract against a local implementation |
-| `implementations/` | Demonstration implementations and upstream controls, outside every contract |
+| `implementations/` | Demonstration implementations, upstream controls and public code (`wild/`, fetched by `scripts/fetch-wild.mjs`), outside every contract |
 | `experiments/001-merge-refs/` | [Results of the first experiment](experiments/001-merge-refs/README.md) |
+| `experiments/002-public-implementations/` | [The contract run against 16 public implementations](experiments/002-public-implementations/README.md) |
 | `CONTRIBUTING.md`, `AGENTS.md` | The contract convention and plain instructions for coding agents |
 
 ```sh
