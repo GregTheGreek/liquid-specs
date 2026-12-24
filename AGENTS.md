@@ -14,9 +14,11 @@ This directory holds behaviour contracts (`contracts/`), the shared harness (`ha
 
 ## When a new release is out
 
+Pull coverage updates (minor) and conflict fixes (patch) for the contract's current major. Ignore a new major: it changes obligations, so do not propose it unless the developer asks for the new behaviour, and then treat it as adopting a new contract.
+
 1. Run the current pin and the local tests first. Record failures that already existed.
 2. Show what the release changed: CHANGELOG, SPEC rules and check code (`git diff <old> <new> -- contracts/<id> harness`).
-3. Run the new release against the unchanged source with `--revision`. Say whether a failure is a missed defect, a changed requirement or a missing environment.
+3. Run the new release against the unchanged source with `--revision`. Say whether a failure is a missed defect or a missing environment. A failure that needs new behaviour means the release was misclassified; report it as a contract conflict instead of repairing.
 4. Propose the smallest repair that keeps the public API, local tests and local customizations such as logging. If they conflict with the new release, say so and keep the old pin.
 5. Change the pin in `liquid.json` only after the new checks and the local tests pass and the developer accepts the diff. Commit the repair and the pin together.
 

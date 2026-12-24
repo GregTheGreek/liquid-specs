@@ -89,7 +89,7 @@ The 68-copy run also surfaced problems in the contract itself. They do not affec
 ## What an outside developer still cannot do alone
 
 - **Get the contract.** It lives in a local repository with no remote. The record's `test:contracts` script assumes a sibling checkout at `../../liquid-react`. A published repository URL, or a package that ships `verify.mjs`, the harness and the contracts, is needed first.
-- **Learn about a new release.** Nothing tells githuman that 1.1.0 exists. Someone has to look at the CHANGELOG.
+- **Learn about a coverage update.** Nothing tells githuman that 1.1.0 exists; someone has to read the CHANGELOG. Only coverage updates and conflict fixes matter here, since teams ignore majors (CONTRIBUTING.md, Releases), so a check that runs the newest ones on the pinned major unattended would be safe.
 - **Run it in CI without a second checkout.** The verifier extracts pins with `git archive`, so it needs the contract repository's history locally.
 - **Trust the trace without reading the check.** The failure report is clear, but `Consumer`, `t.of` and the fake `matchMedia` live in the check file, so understanding why "A: false" is wrong takes reading 30 lines of test code.
 - **Use another test runner.** The runner option covers Vitest only. Jest apps, such as Youtarr, still run on Liquid's Vitest and happy-dom.

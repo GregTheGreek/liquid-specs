@@ -51,12 +51,16 @@ Show that a plausible broken implementation fails for the intended reason, and t
 
 Each release is a commit. Its revision pins the contract and the harness together.
 
-| Change | Version | Teams must |
+A team adopts a contract for the behaviour it wanted at the time, and that does not change unless the team decides it should. **Pull coverage updates and conflict fixes; ignore majors.** Neither of the first two can ask for new behaviour: a coverage update only checks rules the team already adopted more closely, and a conflict fix only removes false failures. A major changes what correct code does, so it is a new contract in practice, not an update.
+
+| Change | Version | Teams |
 | --- | --- | --- |
-| New check for an existing rule, or clearer wording | Minor (1.0.0 → 1.1.0), a **coverage update** | Run it against unchanged source; a failure is a defect the old checks missed |
-| New rule, or a different outcome for a valid input | Major, an **obligation change** | Opt in explicitly |
-| Harness fix that changes no outcome | Patch | Nothing |
-| Check fixed to match SPEC text after a contract conflict | Patch | Rerun; a failure that disappears was a false failure |
+| New check for an existing rule, or clearer wording | Minor (1.0.0 → 1.1.0), a **coverage update** | Pull it. Run it against unchanged source; a failure is a defect the old checks missed |
+| Check fixed to match SPEC text after a contract conflict | Patch | Pull it. Rerun; a failure that disappears was a false failure |
+| Harness fix that changes no outcome | Patch | Pull it when convenient; nothing to do |
+| New rule, or a different outcome for a valid input | Major, an **obligation change** | Ignore it. Adopt it only as a deliberate choice, like a new contract |
+
+Because teams stay on their major, a coverage update or conflict fix for a rule that an older major still has ships on that major's line too.
 
 If the SPEC text and the checks disagree, that is a contract conflict. Report it; a maintainer resolves it before anyone changes application code to satisfy the disputed check.
 
