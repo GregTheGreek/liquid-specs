@@ -1,0 +1,87 @@
+# Contributing a contract
+
+A contract describes what callers of a small React utility can observe and ships the checks that prove it. Teams keep their own source and run the checks against it. This guide covers the layout every contract uses, the shared harness, how releases work and how teams record what they track.
+
+## One directory per contract
+
+```
+contracts/<contract-id>/
+  SPEC.md        what a caller observes, with stable rule IDs
+  CHANGELOG.md   what each release changed
+  tests/         checks, named <anything>.check.ts
+```
+
+Nothing else goes in the directory. Implementations, including examples, live outside it (here under `implementations/`).
+
+**SPEC.md** starts with a `Release: x.y.z` line, which the verifier prints. Then give the purpose, the public operation and its valid inputs, the rules, what you leave open, examples, supported environments and what the checks cover and miss. Write each rule as something a caller can observe. Leave storage, scheduling and internal structure open unless they are the guarantee.
+
+**Rule IDs** are a short contract prefix and a number, such as `MR-3`. Never reuse or renumber an ID. A retired rule keeps its row and says it is retired.
+
+**Check IDs** are the rule ID plus a letter, such as `MR-3.a`. Every rule needs at least one check. The SPEC lists every check, its rule and its input.
+
+**CHANGELOG.md** has one section per release listing changed obligations, new checks, affected environments and migration notes.
+
+## Writing checks with the harness
+
+`harness/index.ts` is shared by every contract. A check file looks like this:
+
+```ts
+import { defineContract, implementation, createElement } from "../../../harness/index.ts"
+
+const mergeRefs = implementation<MergeRefs>("mergeRefs")   // the export under test
+const check = defineContract("merge-refs")
+
+check("MR-2.a", "an object ref is cleared on detach", async (t) => {
+  const object = t.objectRef("object")                      // probes record what happens to them
+  const mounted = await t.mount("<div ref=...>", () => createElement(Target, { entries: [object] }))
+  await mounted.unmount()
+  t.expectProbe("object", ["object.current = <div#target>", ...])
+})
+```
+
+- `t.mount` renders in a fresh `react-dom/client` root inside `<StrictMode>` and records the step. It throws an environment error, never a pass, when Strict Mode does not double-invoke refs.
+- Probes (`objectRef`, `cleanupCallback`, `legacyCallback`) record every assignment and call. Add a probe to the harness when a second contract needs it; until then keep contract-specific probes in the contract's tests.
+- `t.expect(label, expected, observed)` and `t.expectProbe(name, expected)` compare whole sequences. A failure reports the rule, the input sequence, each mismatch and the full observed log.
+- Derive expected values from SPEC.md. Do not copy them from an implementation's output.
+
+Show that a plausible broken implementation fails for the intended reason, and that two independently written implementations pass.
+
+## Releases
+
+Each release is a commit. Its revision pins the contract and the harness together.
+
+| Change | Version | Teams must |
+| --- | --- | --- |
+| New check for an existing rule, or clearer wording | Minor (1.0.0 → 1.1.0), a **coverage update** | Run it against unchanged source; a failure is a defect the old checks missed |
+| New rule, or a different outcome for a valid input | Major, an **obligation change** | Opt in explicitly |
+| Harness fix that changes no outcome | Patch | Nothing |
+
+If the SPEC text and the checks disagree, that is a contract conflict. Report it; a maintainer resolves it before anyone changes application code to satisfy the disputed check.
+
+## Tracking record
+
+A team commits `liquid.json` next to its implementation:
+
+```json
+{
+  "contract": "merge-refs",
+  "release": "1.0.0",
+  "source": { "repository": "https://github.com/GregTheGreek/writer", "directory": "liquid-react", "revision": "<full commit SHA>" },
+  "implementation": { "file": "src/mergeRefs.ts", "export": "mergeRefs", "adapter": null },
+  "environment": { "react": "19.3.1", "dom": "happy-dom 21.0.4", "strictMode": true }
+}
+```
+
+Paths are relative to the record. Set `adapter` to a file that exports the contract's operation when the local code uses another name or argument shape. An adapter only translates names and arguments. It cannot add behaviour, catch errors or skip checks.
+
+## Running checks
+
+```sh
+npm ci
+node scripts/verify.mjs <implementation-dir>                  # the pinned release
+node scripts/verify.mjs <implementation-dir> --revision <sha> # another release, same source
+node scripts/verify.mjs <implementation-dir> --worktree       # uncommitted contract, for authors
+npm run test:local                                            # implementations' own tests
+```
+
+The verifier extracts the contract and harness at the revision into `.liquid/` and runs them with Vitest. It works offline and never writes to the implementation. It reports FAIL when any check fails, is skipped or when no checks ran.

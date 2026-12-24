@@ -1,0 +1,3 @@
+node_modules/
+# Pinned contract snapshots extracted by scripts/verify.mjs
+.liquid/
