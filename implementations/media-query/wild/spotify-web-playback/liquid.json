@@ -1,0 +1,26 @@
+{
+  "contract": "media-query",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/hooks.ts",
+    "export": "useMediaQuery",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/gilbarbara/react-spotify-web-playback",
+    "path": "src/modules/hooks.ts",
+    "commit": "a900bebf2c984442fb2420057e70894b832fb79e",
+    "license": "MIT",
+    "stars": 344,
+    "patches": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "contract": "debounced-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useDebounceCallback.ts",
+    "export": "useDebounceCallback",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/VictoriaMetrics/VictoriaLogs",
+    "path": "app/vmui/packages/vmui/src/hooks/useDebounceCallback.ts",
+    "commit": "b3b047aba68bf4c816431f220751545969813615",
+    "license": "Apache-2.0",
+    "stars": 2673,
+    "patches": [
+      {
+        "from": "import { useMemo, useRef } from \"preact/compat\";",
+        "to": "import { useEffect, useMemo, useRef } from \"react\";",
+        "why": "preact/compat stands in for React in this app"
+      },
+      {
+        "from": "import { useUnmount } from \"./useUnmount\";",
+        "to": "function useUnmount(fn: () => void) {\n  const fnRef = useRef(fn);\n  useEffect(() => {\n    fnRef.current = fn;\n  }, [fn]);\n  useEffect(() => {\n    return () => {\n      fnRef.current();\n    };\n  }, []);\n}",
+        "why": "VictoriaLogs' useUnmount from the same commit, inlined"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+Contract:       debounced-callback 1.0.0 (855d131ca383)
+Pinned:         1.0.0 (855d131ca383)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/debounced-callback/wild/victorialogs/liquid.adapter.ts (adapter for src/useDebounceCallback.ts useDebounceCallback)
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/debounced-callback@855d131ca383
+
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-1.a a burst calls fn once, wait ms after the last call, with its arguments 35ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-1.b rerendering during a burst still gives one call 7ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-2.a calls more than wait apart each call fn 3ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-3.a the pending call runs the latest committed fn 3ms
+ × contracts/debounced-callback/tests/debounced-callback.check.ts > DB-3.b a render that suspends does not change which fn runs 13ms
+   → Contract debounced-callback, rule DB-3, check DB-3.b: a render that suspends does not change which fn runs
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host fn={A}>
+  2. call the debounced function with "a" at 0 ms
+  3. advance timers by 50 ms
+  4. rerender: fn={B}, and the render suspends (never commits)
+  5. advance timers by 100 ms
+  6. unmount the root
+
+Mismatch in calls:
+  expected: A(a) at 100 ms
+  observed: B(a) at 100 ms
+
+Full observed log:
+  1. B(a) at 100 ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-4.a cancel discards the pending call 3ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-5.a unmounting discards the pending call 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/debounced-callback/tests/debounced-callback.check.ts > DB-3.b a render that suspends does not change which fn runs
+ContractFailure: Contract debounced-callback, rule DB-3, check DB-3.b: a render that suspends does not change which fn runs
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host fn={A}>
+  2. call the debounced function with "a" at 0 ms
+  3. advance timers by 50 ms
+  4. rerender: fn={B}, and the render suspends (never commits)
+  5. advance timers by 100 ms
+  6. unmount the root
+
+Mismatch in calls:
+  expected: A(a) at 100 ms
+  observed: B(a) at 100 ms
+
+Full observed log:
+  1. B(a) at 100 ms
+ ❯ harness/index.ts:234:36
+    232|       }
+    233|       const failed = trace.failures();
+    234|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    235|     });
+    236|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+
+
+FAIL: debounced-callback 1.0.0 (855d131ca383) against implementations/debounced-callback/wild/victorialogs: 6/7 checks passed.

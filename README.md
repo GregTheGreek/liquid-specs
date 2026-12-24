@@ -6,7 +6,7 @@ This is a standalone, unpublished experiment. It has no remote; decide whether i
 
 | Path | Contents |
 | --- | --- |
-| `contracts/merge-refs/` | The first contract: composing refs under React 19 callback ref cleanups |
+| `contracts/` | Four contracts: `merge-refs`, `latest-callback`, `debounced-callback`, `media-query` |
 | `harness/` | Shared test harness: Strict Mode roots, recording probes, failure reports |
 | `scripts/verify.mjs` | Runs a pinned contract against a local implementation, on that application's React |
 | `implementations/` | Demonstration implementations, upstream controls and public code (`wild/`, fetched by `scripts/fetch-wild.mjs`), outside every contract |
@@ -14,6 +14,7 @@ This is a standalone, unpublished experiment. It has no remote; decide whether i
 | `experiments/002-public-implementations/` | [The contract run against 16 public implementations](experiments/002-public-implementations/README.md) |
 | `examples/app-react-19.1/` | A stand-in application on React 19.1.2 with its own `liquid.json` |
 | `experiments/003-app-react/` | [Checks now run on the application's own React](experiments/003-app-react/README.md) |
+| `experiments/004-more-utilities/` | [Three more contracts: latest callback, debounced callback, media query](experiments/004-more-utilities/README.md) |
 | `CONTRIBUTING.md`, `AGENTS.md` | The contract convention and plain instructions for coding agents |
 
 ```sh

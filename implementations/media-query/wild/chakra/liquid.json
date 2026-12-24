@@ -1,0 +1,32 @@
+{
+  "contract": "media-query",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/use-media-query.ts",
+    "export": "useMediaQuery",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/chakra-ui/chakra-ui",
+    "path": "packages/react/src/hooks/use-media-query.ts",
+    "commit": "da2c1080b6d69427045446517d6a9490983b7d91",
+    "license": "MIT",
+    "stars": 40837,
+    "patches": [
+      {
+        "from": "import { useCallbackRef } from \"./use-callback-ref\"",
+        "to": "import { useCallback, useInsertionEffect, useRef } from \"react\"\nfunction useCallbackRef<Args extends unknown[], Return>(\n  callback: ((...args: Args) => Return) | undefined,\n  deps: React.DependencyList = [],\n) {\n  const callbackRef = useRef<typeof callback>(() => {\n    throw new Error(\"Cannot call an event handler while rendering.\")\n  })\n  useInsertionEffect(() => {\n    callbackRef.current = callback\n  })\n  return useCallback((...args: Args) => callbackRef.current?.(...args), deps)\n}",
+        "why": "Chakra's useCallbackRef from the same commit, inlined"
+      }
+    ]
+  }
+}

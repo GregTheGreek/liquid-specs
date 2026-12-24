@@ -1,0 +1,19 @@
+Contract:       latest-callback 1.0.0 (855d131ca383)
+Pinned:         1.0.0 (855d131ca383)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/latest-callback/use-latest-callback-0.3.5/index.ts export useLatestCallback
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/latest-callback@855d131ca383
+
+ ✓ contracts/latest-callback/tests/latest-callback.check.ts > LC-1.a the identity stays the same across committed renders 36ms
+ ✓ contracts/latest-callback/tests/latest-callback.check.ts > LC-2.a a call after a commit runs that render's fn 4ms
+ ✓ contracts/latest-callback/tests/latest-callback.check.ts > LC-2.b a call from the same commit's useEffect runs that render's fn 3ms
+ ✓ contracts/latest-callback/tests/latest-callback.check.ts > LC-3.a arguments and the return value pass through 2ms
+ ✓ contracts/latest-callback/tests/latest-callback.check.ts > LC-4.a a render that suspends does not change which fn runs 8ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+
+
+PASS: latest-callback 1.0.0 (855d131ca383) against implementations/latest-callback/use-latest-callback-0.3.5: 5/5 checks passed.

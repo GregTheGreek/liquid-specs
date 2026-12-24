@@ -1,0 +1,26 @@
+{
+  "contract": "media-query",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useMediaMatch.ts",
+    "export": "useMediaMatch",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/imbhargav5/rooks",
+    "path": "packages/rooks/src/hooks/useMediaMatch.ts",
+    "commit": "b0576083129d8134719f795a43cab63d2ff232d4",
+    "license": "MIT",
+    "stars": 3445,
+    "patches": []
+  }
+}

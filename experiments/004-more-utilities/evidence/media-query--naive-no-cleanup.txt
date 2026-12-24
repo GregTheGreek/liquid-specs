@@ -1,0 +1,158 @@
+Contract:       media-query 1.0.0 (855d131ca383)
+Pinned:         1.0.0 (855d131ca383)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/media-query/naive-no-cleanup/index.ts export useMediaQuery
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/media-query@855d131ca383
+
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.a a query that matches before mount reads true 27ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.b a query that does not match before mount reads false 3ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-2.a the component rerenders when the match changes 3ms
+ × contracts/media-query/tests/media-query.check.ts > MQ-3.a unmounting one consumer does not stop another 8ms
+   → Contract media-query, rule MQ-3, check MQ-3.a: unmounting one consumer does not stop another
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Consumer name="A" query="(min-width: 768px)"> and <Consumer name="B" query="(min-width: 768px)">
+  2. (min-width: 768px) changes to matching
+  3. rerender: remove A
+  4. (min-width: 768px) changes to not matching
+  5. rerender: remove B
+  6. unmount the root
+
+Mismatch in listeners left after both unmounted:
+  expected: 0
+  observed: 4
+
+Full observed log:
+  1. A: false
+  2. B: false
+  3. A: true
+  4. B: true
+  5. B: false
+ × contracts/media-query/tests/media-query.check.ts > MQ-4.a no listener remains after unmount 2ms
+   → Contract media-query, rule MQ-4, check MQ-4.a: no listener remains after unmount
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Consumer query="(min-width: 768px)">
+  2. unmount the root
+
+Mismatch in listeners left after unmount:
+  expected: 0
+  observed: 2
+
+Full observed log:
+  1. A: false
+ × contracts/media-query/tests/media-query.check.ts > MQ-5.a a new query string replaces the old one 2ms
+   → Contract media-query, rule MQ-5, check MQ-5.a: a new query string replaces the old one
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Consumer query="(min-width: 768px)">
+  2. rerender: query="(prefers-color-scheme: dark)"
+  3. (min-width: 768px) changes to matching
+  4. (prefers-color-scheme: dark) changes to matching
+  5. unmount the root
+
+Mismatch in listeners on (min-width: 768px) after switching:
+  expected: 0
+  observed: 2
+
+Full observed log:
+  1. A: false
+  2. A: true
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/media-query/tests/media-query.check.ts > MQ-3.a unmounting one consumer does not stop another
+ContractFailure: Contract media-query, rule MQ-3, check MQ-3.a: unmounting one consumer does not stop another
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Consumer name="A" query="(min-width: 768px)"> and <Consumer name="B" query="(min-width: 768px)">
+  2. (min-width: 768px) changes to matching
+  3. rerender: remove A
+  4. (min-width: 768px) changes to not matching
+  5. rerender: remove B
+  6. unmount the root
+
+Mismatch in listeners left after both unmounted:
+  expected: 0
+  observed: 4
+
+Full observed log:
+  1. A: false
+  2. B: false
+  3. A: true
+  4. B: true
+  5. B: false
+ ❯ harness/index.ts:234:36
+    232|       }
+    233|       const failed = trace.failures();
+    234|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    235|     });
+    236|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  contracts/media-query/tests/media-query.check.ts > MQ-4.a no listener remains after unmount
+ContractFailure: Contract media-query, rule MQ-4, check MQ-4.a: no listener remains after unmount
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Consumer query="(min-width: 768px)">
+  2. unmount the root
+
+Mismatch in listeners left after unmount:
+  expected: 0
+  observed: 2
+
+Full observed log:
+  1. A: false
+ ❯ harness/index.ts:234:36
+    232|       }
+    233|       const failed = trace.failures();
+    234|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    235|     });
+    236|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  contracts/media-query/tests/media-query.check.ts > MQ-5.a a new query string replaces the old one
+ContractFailure: Contract media-query, rule MQ-5, check MQ-5.a: a new query string replaces the old one
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Consumer query="(min-width: 768px)">
+  2. rerender: query="(prefers-color-scheme: dark)"
+  3. (min-width: 768px) changes to matching
+  4. (prefers-color-scheme: dark) changes to matching
+  5. unmount the root
+
+Mismatch in listeners on (min-width: 768px) after switching:
+  expected: 0
+  observed: 2
+
+Full observed log:
+  1. A: false
+  2. A: true
+ ❯ harness/index.ts:234:36
+    232|       }
+    233|       const failed = trace.failures();
+    234|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    235|     });
+    236|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+
+
+FAIL: media-query 1.0.0 (855d131ca383) against implementations/media-query/naive-no-cleanup: 3/6 checks passed.

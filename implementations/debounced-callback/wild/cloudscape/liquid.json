@@ -1,0 +1,32 @@
+{
+  "contract": "debounced-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/index.ts",
+    "export": "useDebounceCallback",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/cloudscape-design/components",
+    "path": "src/internal/hooks/use-debounce-callback/index.ts",
+    "commit": "e564e9e0d7bb0306b5fea2091571c9b576a29029",
+    "license": "Apache-2.0",
+    "stars": 2712,
+    "patches": [
+      {
+        "from": "import debounce from '../../debounce';",
+        "to": "type DebouncedFunction<CallbackType> = CallbackType & { cancel(): void };\nfunction debounce<CallbackType extends (...args: any[]) => void>(\n  func: CallbackType,\n  delay: number = 200\n): DebouncedFunction<CallbackType> {\n  let timeout: ReturnType<typeof setTimeout> | null;\n  const debounced = function (...args: any[]) {\n    if (timeout) {\n      clearTimeout(timeout);\n    }\n    timeout = setTimeout(() => {\n      timeout = null;\n      func(...args);\n    }, delay);\n  } as DebouncedFunction<CallbackType>;\n  debounced.cancel = () => {\n    if (timeout) {\n      clearTimeout(timeout);\n      timeout = null;\n    }\n  };\n  return debounced;\n}",
+        "why": "Cloudscape's internal debounce from the same commit, inlined"
+      }
+    ]
+  }
+}

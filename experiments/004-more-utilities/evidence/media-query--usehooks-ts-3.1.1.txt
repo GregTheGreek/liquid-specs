@@ -1,0 +1,20 @@
+Contract:       media-query 1.0.0 (855d131ca383)
+Pinned:         1.0.0 (855d131ca383)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/media-query/usehooks-ts-3.1.1/index.ts export useMediaQuery
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/media-query@855d131ca383
+
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.a a query that matches before mount reads true 31ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.b a query that does not match before mount reads false 4ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-2.a the component rerenders when the match changes 5ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-3.a unmounting one consumer does not stop another 5ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-4.a no listener remains after unmount 2ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-5.a a new query string replaces the old one 2ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+
+PASS: media-query 1.0.0 (855d131ca383) against implementations/media-query/usehooks-ts-3.1.1: 6/6 checks passed.

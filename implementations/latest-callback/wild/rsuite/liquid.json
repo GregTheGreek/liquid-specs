@@ -1,0 +1,32 @@
+{
+  "contract": "latest-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useEventCallback.ts",
+    "export": "useEventCallback",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/rsuite/rsuite",
+    "path": "src/internals/hooks/useEventCallback.ts",
+    "commit": "278ba737132c042f245fc9cd83e2217f32b49740",
+    "license": "MIT",
+    "stars": 8701,
+    "patches": [
+      {
+        "from": "import useIsomorphicLayoutEffect from './useIsomorphicLayoutEffect';",
+        "to": "import { useLayoutEffect as useIsomorphicLayoutEffect } from 'react';",
+        "why": "rsuite's useIsomorphicLayoutEffect is useLayoutEffect in the browser"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "contract": "media-query",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useMedia.ts",
+    "export": "default",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/streamich/react-use",
+    "path": "src/useMedia.ts",
+    "commit": "fbe99c6327e6af94df03bc8bd6ecc5e3ff04fbcc",
+    "license": "Unlicense",
+    "stars": 43961,
+    "patches": [
+      {
+        "from": "import { isBrowser } from './misc/util';",
+        "to": "const isBrowser = typeof window !== 'undefined';",
+        "why": "react-use's isBrowser, inlined"
+      }
+    ]
+  }
+}

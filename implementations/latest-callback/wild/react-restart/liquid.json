@@ -1,0 +1,32 @@
+{
+  "contract": "latest-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useEventCallback.ts",
+    "export": "default",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/react-restart/hooks",
+    "path": "src/useEventCallback.ts",
+    "commit": "4de925b3a65a9dc0fc81708cc176c9baacfd666e",
+    "license": "MIT",
+    "stars": 235,
+    "patches": [
+      {
+        "from": "import useCommittedRef from './useCommittedRef.js'",
+        "to": "function useCommittedRef<TValue>(value: TValue): React.MutableRefObject<TValue> {\n  const ref = useRef(value)\n  useEffect(() => {\n    ref.current = value\n  }, [value])\n  return ref\n}",
+        "why": "react-restart's useCommittedRef from the same commit, inlined"
+      }
+    ]
+  }
+}

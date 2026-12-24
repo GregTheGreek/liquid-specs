@@ -1,0 +1,32 @@
+{
+  "contract": "latest-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/use-callback-ref.tsx",
+    "export": "useCallbackRef",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/radix-ui/primitives",
+    "path": "packages/react/use-callback-ref/src/use-callback-ref.tsx",
+    "commit": "ab3a9f7f84b76c524150f8fc307d2c08b7ce526d",
+    "license": "MIT",
+    "stars": 19868,
+    "patches": [
+      {
+        "from": "import { useLayoutEffect } from '@radix-ui/react-use-layout-effect';",
+        "to": "import { useLayoutEffect } from 'react';",
+        "why": "@radix-ui/react-use-layout-effect re-exports React's useLayoutEffect in the browser"
+      }
+    ]
+  }
+}

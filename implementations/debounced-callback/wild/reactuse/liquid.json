@@ -1,0 +1,26 @@
+{
+  "contract": "debounced-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useDebounceCallback.ts",
+    "export": "useDebounceCallback",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/siberiacancode/reactuse",
+    "path": "packages/core/src/hooks/useDebounceCallback/useDebounceCallback.ts",
+    "commit": "ad1c14876691cf308e10bbb6d0c7be2ea8bd9705",
+    "license": "MIT",
+    "stars": 583,
+    "patches": []
+  }
+}

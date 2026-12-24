@@ -1,0 +1,26 @@
+{
+  "contract": "latest-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/use-event-callback.ts",
+    "export": "useEventCallback",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/appwrite/appwrite",
+    "path": "apps/console/src/hooks/use-event-callback.ts",
+    "commit": "136764987343aa349f66582dbc0e24b7dab179c0",
+    "license": "BSD-3-Clause",
+    "stars": 59348,
+    "patches": []
+  }
+}

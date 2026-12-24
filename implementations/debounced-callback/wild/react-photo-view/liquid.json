@@ -1,0 +1,26 @@
+{
+  "contract": "debounced-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useDebounceCallback.ts",
+    "export": "default",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/MinJieLiu/react-photo-view",
+    "path": "packages/react-photo-view/src/hooks/useDebounceCallback.ts",
+    "commit": "e5c91c00e4b0ae59174b65e5a1b100321b8f19d6",
+    "license": "Apache-2.0",
+    "stars": 1897,
+    "patches": []
+  }
+}

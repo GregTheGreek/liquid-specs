@@ -1,0 +1,32 @@
+{
+  "contract": "debounced-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/use-debounced-callback.ts",
+    "export": "useDebouncedCallback",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/mantinedev/mantine",
+    "path": "packages/@mantine/hooks/src/use-debounced-callback/use-debounced-callback.ts",
+    "commit": "25622f303f15f04abc2a9a26f1fcb9dcd6e622ec",
+    "license": "MIT",
+    "stars": 32149,
+    "patches": [
+      {
+        "from": "import { useCallbackRef } from '../utils';",
+        "to": "function useCallbackRef<T extends (...args: any[]) => any>(callback: T | undefined): T {\n  const callbackRef = useRef(callback);\n  useEffect(() => {\n    callbackRef.current = callback;\n  });\n  return useMemo(() => ((...args) => callbackRef.current?.(...args)) as T, []);\n}",
+        "why": "Mantine's useCallbackRef from the same commit, inlined"
+      }
+    ]
+  }
+}
