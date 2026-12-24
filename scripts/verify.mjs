@@ -97,7 +97,65 @@ mkdirSync(join(liquidRoot, ".liquid"), { recursive: true });
 const out = mkdtempSync(join(liquidRoot, ".liquid", "run-"));
 const jsonFile = join(out, "result.json");
 const runConfig = join(out, "vitest.config.mjs");
-writeFileSync(
+const appConfig = record.runner?.vitestConfig && resolve(implDir, record.runner.vitestConfig);
+if (appConfig) {
+  // The application's own runner: its Vitest, its config (plugins, path aliases, DOM
+  // environment, setup files), with only the root, the included files and the
+  // implementation alias replaced. Bare imports from the contract and harness, such as
+  // react and vitest, resolve as if the application had imported them.
+  if (!existsSync(appConfig)) throw new Error(`Vitest config not found: ${appConfig}`);
+  writeFileSync(
+    runConfig,
+    `import { createRequire } from "node:module";
+import { isAbsolute, resolve } from "node:path";
+import loaded from ${JSON.stringify(appConfig)};
+
+const appDir = ${JSON.stringify(dirname(appConfig))};
+const appImporter = ${JSON.stringify(join(implDir, "liquid-resolve.js"))};
+const appRequire = createRequire(appImporter);
+const app = typeof loaded === "function" ? await loaded({ command: "serve", mode: "test" }) : await loaded;
+const appTest = app.test ?? {};
+const aliases = Array.isArray(app.resolve?.alias)
+  ? app.resolve.alias
+  : Object.entries(app.resolve?.alias ?? {}).map(([find, replacement]) => ({ find, replacement }));
+const setupFiles = [appTest.setupFiles ?? []].flat().map((f) => (isAbsolute(f) ? f : resolve(appTest.root ?? appDir, f)));
+
+export default {
+  ...app,
+  root: ${JSON.stringify(snapshot)},
+  server: { ...app.server, fs: { ...app.server?.fs, allow: [...(app.server?.fs?.allow ?? []), ${JSON.stringify(snapshot)}, appDir, ${JSON.stringify(implDir)}] } },
+  resolve: {
+    ...app.resolve,
+    alias: [{ find: "liquid:implementation", replacement: ${JSON.stringify(target)} }, ...aliases],
+  },
+  plugins: [
+    ...(app.plugins ?? []),
+    {
+      name: "liquid-app-imports",
+      enforce: "pre",
+      async resolveId(id, importer) {
+        if (!/^(react|react-dom|vitest)(\\/.*)?$/.test(id)) return;
+        if (importer && !importer.startsWith(${JSON.stringify(snapshot + "/")})) return;
+        // Not this.resolve for react: the app's React plugin dedupes it from the root, which is the contract snapshot here.
+        if (!id.startsWith("vitest")) return appRequire.resolve(id);
+        return this.resolve(id, appImporter, { skipSelf: true });
+      },
+    },
+  ],
+  test: {
+    ...appTest,
+    root: ${JSON.stringify(snapshot)},
+    include: [${JSON.stringify(`contracts/${contract}/tests/**/*.check.ts`)}],
+    exclude: [],
+    setupFiles: [...setupFiles, ${JSON.stringify(join(snapshot, "harness", "setup.ts"))}],
+    coverage: { enabled: false },
+    passWithNoTests: false,
+    allowOnly: false,
+  },
+};
+`,
+  );
+} else writeFileSync(
   runConfig,
   `import { createRequire } from "node:module";
 import base from ${JSON.stringify(join(snapshot, "harness", "vitest.config.ts"))};
@@ -134,10 +192,21 @@ console.log(
 console.log(`Implementation: ${relative(liquidRoot, target)}${impl.adapter ? ` (adapter for ${impl.file} ${impl.export})` : ` export ${impl.export}`}`);
 console.log("");
 
-const vitest = join(liquidRoot, "node_modules", ".bin", "vitest");
+let runner = [join(liquidRoot, "node_modules", ".bin", "vitest")];
+if (appConfig) {
+  const appVitest = appPackage("vitest");
+  if (!appVitest) {
+    console.error("FAIL: environment: the record names the application's Vitest config, but vitest is not installed where the implementation can import it.");
+    process.exit(1);
+  }
+  const bin = JSON.parse(readFileSync(join(appVitest.dir, "package.json"), "utf8")).bin;
+  runner = [process.execPath, join(appVitest.dir, typeof bin === "string" ? bin : bin.vitest)];
+  console.log(`Runner:         the application's Vitest ${appVitest.version} with ${relative(liquidRoot, appConfig)}\n`);
+}
 const run = spawnSync(
-  vitest,
+  runner[0],
   [
+    ...runner.slice(1),
     "run",
     "--root", snapshot,
     "--config", runConfig,

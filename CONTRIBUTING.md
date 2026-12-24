@@ -74,7 +74,7 @@ A team commits `liquid.json` next to its implementation:
 }
 ```
 
-Paths are relative to the record. Set `adapter` to a file that exports the contract's operation when the local code uses another name or argument shape. An adapter only translates names and arguments. It cannot add behaviour, catch errors or skip checks.
+Paths are relative to the record. Add `"runner": { "vitestConfig": "<path to the app's vitest config>" }` to run the checks with the application's own Vitest and config instead of this repository's (see below). Set `adapter` to a file that exports the contract's operation when the local code uses another name or argument shape. An adapter only translates names and arguments. It cannot add behaviour, catch errors or skip checks.
 
 ## Running checks
 
@@ -89,3 +89,5 @@ npm run test:local                                            # implementations'
 The verifier extracts the contract and harness at the revision into `.liquid/` and runs them with Vitest. It works offline and never writes to the implementation. It reports FAIL when any check fails, is skipped or when no checks ran.
 
 `<implementation-dir>` can be anywhere, including another application's checkout. **The checks run on that application's React.** The verifier resolves `react` and `react-dom` from the implementation directory, the way Node would for the application's own code, and sends every React import from the harness and the implementation to that one copy. It prints the version it found, and notes when it differs from the record's `environment.react`. The application needs nothing installed beyond its own dependencies: Vitest and happy-dom come from this repository. If React is not installed, or is older than 19, the run fails as an environment error before any check counts.
+
+**With `runner.vitestConfig`, the checks also run on the application's test tooling.** The verifier starts the application's own Vitest with the application's config: its plugins, `resolve.alias` path aliases such as `@/`, its DOM environment (jsdom or happy-dom) and its setup files. It replaces only the root, the included files and the implementation alias, and sends React and Vitest imports from the harness to the application's copies. Use it when the implementation imports through a path alias or relies on the application's test setup. Failure reports name the DOM that ran. Aliases written as relative paths in the application's config are not rewritten; use absolute ones (`resolve(__dirname, ...)`), as Vite recommends.

@@ -171,7 +171,9 @@ export class ContractFailure extends Error {
 
 /** The environment line printed in every report. */
 export function environment(): string {
-  return `React ${version}, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node ${process.versions.node}`;
+  const agent = typeof navigator === "undefined" ? "" : navigator.userAgent;
+  const dom = /jsdom/i.test(agent) ? "jsdom" : /happydom/i.test(agent) ? "happy-dom" : "unknown";
+  return `React ${version}, react-dom/client createRoot, <StrictMode>, development build, ${dom} DOM in Node ${process.versions.node}`;
 }
 
 function report(contract: string, checkId: string, title: string, trace: Trace, failed: Expectation[], thrown?: unknown): string {
