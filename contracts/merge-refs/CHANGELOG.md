@@ -1,5 +1,13 @@
 # Changelog: mergeRefs
 
+## 1.1.0
+
+Coverage update. No obligation changed.
+
+- **New check MR-5.b** for the existing rule MR-5. It puts all three kinds of entry on one element: an object ref, a callback that returns a cleanup and a callback that returns nothing. Each must be detached its own way. 1.0.0 checked cleanup callbacks only on their own, so an implementation could pass by handing React the cleanups and forgetting the other entries.
+- **Environments:** unchanged.
+- **Migration:** run 1.1.0 against unchanged source. A failure in MR-5.b is a defect that 1.0.0 missed, not a new requirement. Typical symptom: after unmount the object ref still points at the element and the callback that returns nothing never receives `null`.
+
 ## 1.0.0
 
 First release.

@@ -1,6 +1,6 @@
 # mergeRefs
 
-Release: 1.0.0
+Release: 1.1.0
 
 `mergeRefs` lets one element feed several refs. You pass it a list of refs and put the result on an element's `ref` prop. While the element is mounted, every ref in the list points at it. When React detaches the element, each ref is released the way that kind of ref expects under React 19.
 
@@ -73,6 +73,7 @@ The checks do not cover: refs on class components, the same ref listed twice, a 
 | MR-3.a | MR-3 | One callback returning a cleanup |
 | MR-4.a | MR-4 | One callback returning nothing |
 | MR-5.a | MR-5 | Object ref and a callback returning nothing on one element |
+| MR-5.b | MR-5 | Object ref, a callback returning a cleanup and a callback returning nothing on one element |
 | MR-6.a | MR-6 | `null`, object ref, `undefined`, callback returning nothing |
 | MR-7.a | MR-7 | New merged ref each render: object ref and a callback returning nothing |
 | MR-7.b | MR-7 | New merged ref each render: one callback returning a cleanup |

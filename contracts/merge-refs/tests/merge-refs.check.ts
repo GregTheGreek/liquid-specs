@@ -70,6 +70,16 @@ check("MR-5.a", "an object ref and a callback returning nothing on one element",
   t.expectProbe("B", legacyAfterMountAndUnmount("B"));
 });
 
+check("MR-5.b", "an object ref, a callback returning a cleanup and a callback returning nothing on one element", async (t) => {
+  const object = t.objectRef("object");
+  const a = t.cleanupCallback("A");
+  const b = t.legacyCallback("B");
+  await mountAndUnmount(t, "object, A (returns cleanup), B (returns nothing)", [object, a, b]);
+  t.expectProbe("object", objectAfterMountAndUnmount("object"));
+  t.expectProbe("A", cleanupAfterMountAndUnmount("A"));
+  t.expectProbe("B", legacyAfterMountAndUnmount("B"));
+});
+
 check("MR-6.a", "null and undefined entries are ignored", async (t) => {
   const object = t.objectRef("object");
   const b = t.legacyCallback("B");
