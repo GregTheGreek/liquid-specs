@@ -1,0 +1,412 @@
+Contract:       merge-refs 1.1.1 (35d90329178e)
+Pinned:         1.1.1 (35d90329178e)
+Implementation: examples/app-react-19.1/liquid.adapter.ts (adapter for src/useForkRef.ts useForkRef)
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-react/.liquid/merge-refs@35d90329178e
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-2.a an object ref is cleared on detach
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-3.a a callback's returned cleanup runs once per attachment, without a null call
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-4.a a callback that returns nothing receives null on detach
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-5.a an object ref and a callback returning nothing on one element
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-5.b an object ref, a callback returning a cleanup and a callback returning nothing on one element
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-6.a null and undefined entries are ignored
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-7.a a rerender with the same entries: object ref and a callback returning nothing
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a rerender with the same entries: one callback returning a cleanup
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order 22ms
+   → Contract merge-refs, rule MR-1, check MR-1.a: entries receive the element in list order
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, B (returns nothing), C (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-2.a an object ref is cleared on detach 2ms
+   → Contract merge-refs, rule MR-2, check MR-2.a: an object ref is cleared on detach
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-3.a a callback's returned cleanup runs once per attachment, without a null call 2ms
+   → Contract merge-refs, rule MR-3, check MR-3.a: a callback's returned cleanup runs once per attachment, without a null call
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-4.a a callback that returns nothing receives null on detach 2ms
+   → Contract merge-refs, rule MR-4, check MR-4.a: a callback that returns nothing receives null on detach
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-5.a an object ref and a callback returning nothing on one element 2ms
+   → Contract merge-refs, rule MR-5, check MR-5.a: an object ref and a callback returning nothing on one element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-5.b an object ref, a callback returning a cleanup and a callback returning nothing on one element 2ms
+   → Contract merge-refs, rule MR-5, check MR-5.b: an object ref, a callback returning a cleanup and a callback returning nothing on one element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, A (returns cleanup), B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-6.a null and undefined entries are ignored 1ms
+   → Contract merge-refs, rule MR-6, check MR-6.a: null and undefined entries are ignored
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([null, object, undefined, B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-7.a a rerender with the same entries: object ref and a callback returning nothing 1ms
+   → Contract merge-refs, rule MR-7, check MR-7.a: a rerender with the same entries: object ref and a callback returning nothing
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ × contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a rerender with the same entries: one callback returning a cleanup 2ms
+   → Contract merge-refs, rule MR-7, check MR-7.b: a rerender with the same entries: one callback returning a cleanup
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-1.a entries receive the element in list order
+ContractFailure: Contract merge-refs, rule MR-1, check MR-1.a: entries receive the element in list order
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, B (returns nothing), C (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-2.a an object ref is cleared on detach
+ContractFailure: Contract merge-refs, rule MR-2, check MR-2.a: an object ref is cleared on detach
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-3.a a callback's returned cleanup runs once per attachment, without a null call
+ContractFailure: Contract merge-refs, rule MR-3, check MR-3.a: a callback's returned cleanup runs once per attachment, without a null call
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-4.a a callback that returns nothing receives null on detach
+ContractFailure: Contract merge-refs, rule MR-4, check MR-4.a: a callback that returns nothing receives null on detach
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-5.a an object ref and a callback returning nothing on one element
+ContractFailure: Contract merge-refs, rule MR-5, check MR-5.a: an object ref and a callback returning nothing on one element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-5.b an object ref, a callback returning a cleanup and a callback returning nothing on one element
+ContractFailure: Contract merge-refs, rule MR-5, check MR-5.b: an object ref, a callback returning a cleanup and a callback returning nothing on one element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, A (returns cleanup), B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-6.a null and undefined entries are ignored
+ContractFailure: Contract merge-refs, rule MR-6, check MR-6.a: null and undefined entries are ignored
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([null, object, undefined, B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-7.a a rerender with the same entries: object ref and a callback returning nothing
+ContractFailure: Contract merge-refs, rule MR-7, check MR-7.a: a rerender with the same entries: object ref and a callback returning nothing
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([object, B (returns nothing)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  contracts/merge-refs/tests/merge-refs.check.ts > MR-7.b a rerender with the same entries: one callback returning a cleanup
+ContractFailure: Contract merge-refs, rule MR-7, check MR-7.b: a rerender with the same entries: one callback returning a cleanup
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <div id="target" ref={mergeRefs([A (returns cleanup)])}>
+
+The implementation threw:
+  TypeError: Cannot read properties of null (reading 'useMemo')
+
+Full observed log:
+ ❯ harness/index.ts:217:15
+    215|       } catch (error) {
+    216|         if (error instanceof EnvironmentError) throw error;
+    217|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    218|       }
+    219|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+
+
+FAIL: merge-refs 1.1.1 (35d90329178e) against examples/app-react-19.1: 0/9 checks passed.

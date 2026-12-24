@@ -1,0 +1,10 @@
+{
+  "name": "example-app-react-19-1",
+  "private": true,
+  "type": "module",
+  "description": "A stand-in application for experiment 003. It installs only React and react-dom; the verifier brings everything else.",
+  "dependencies": {
+    "react": "19.1.2",
+    "react-dom": "19.1.2"
+  }
+}

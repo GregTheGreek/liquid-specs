@@ -1,0 +1,7 @@
+{
+  "contract": "merge-refs",
+  "release": "1.1.1",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "35d90329178ede008b85875f13dfb5aeab872671" },
+  "implementation": { "file": "src/useForkRef.ts", "export": "useForkRef", "adapter": "liquid.adapter.ts" },
+  "environment": { "react": "19.1.2", "strictMode": true }
+}

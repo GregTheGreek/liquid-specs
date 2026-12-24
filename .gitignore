@@ -4,3 +4,6 @@ node_modules/
 
 # Third-party sources fetched by scripts/fetch-wild.mjs
 implementations/wild/*/src/
+
+# Example applications install their own dependencies
+examples/*/node_modules/
