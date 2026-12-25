@@ -1,0 +1,26 @@
+{
+  "contract": "interval",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "2d8626411dec80fac34e4b6cdaba129c68518b49"
+  },
+  "implementation": {
+    "file": "src/useInterval.ts",
+    "export": "useInterval",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/Uniswap/interface",
+    "path": "apps/web/src/lib/hooks/useInterval.ts",
+    "commit": "675b2c959406a7b92ba025888fe19bd09c9b7dfe",
+    "license": "GPL-3.0",
+    "stars": 5539,
+    "patches": []
+  }
+}

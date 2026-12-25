@@ -1,0 +1,22 @@
+Contract:       interval 1.0.0 (2d8626411dec)
+Pinned:         1.0.0 (2d8626411dec)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/interval/wild/metamask-mobile/liquid.adapter.ts (adapter for src/useInterval.ts default)
+
+
+ RUN  v5.1.2 liquid-react/.liquid/interval@2d8626411dec
+
+ ✓ contracts/interval/tests/interval.check.ts > IV-1.a calls repeat once per delay 20ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-2.a calls after a new callback commits use the new callback 4ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-3.a a null delay stops the calls 3ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-3.b a null delay stops the calls even when a slow call settles afterwards 2ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-4.a unmounting stops the calls 2ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-4.b unmounting stops the calls even when a slow call settles afterwards 1ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-5.a a new delay restarts the interval at the new delay 1ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-5.b a new delay leaves one interval even when a slow call settles afterwards 1ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+
+
+PASS: interval 1.0.0 (2d8626411dec) against implementations/interval/wild/metamask-mobile: 8/8 checks passed.

@@ -1,0 +1,26 @@
+{
+  "contract": "latest-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/hooks.ts",
+    "export": "useEvent",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/Uniswap/interface",
+    "path": "packages/utilities/src/react/hooks.ts",
+    "commit": "675b2c959406a7b92ba025888fe19bd09c9b7dfe",
+    "license": "GPL-3.0",
+    "stars": 5539,
+    "patches": []
+  }
+}

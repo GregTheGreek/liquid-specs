@@ -1,0 +1,16 @@
+repository	stars	small npm dependencies that fit	vendored helpers that fit	tested here
+wevm/wagmi	6770	use-sync-external-store (React's own shim, redundant on React 19)	none (data hooks over @wagmi/core)	none
+rainbow-me/rainbowkit	2838	none (react-remove-scroll is larger; clsx, ua-parser-js and cuer are not React hooks)	useIsMounted, useWindowSize with its own debounce	none: no contract fits yet
+family/connectkit	1077	react-use-measure ^2.1.1, react-transition-state ^1.1.4	useIsMounted, usePrevious, useWindowSize, useLockBodyScroll	react-use-measure 2.1.7 (element-size)
+anza-xyz/wallet-adapter	2037	none	useLocalStorage, exported from @solana/wallet-adapter-react	useLocalStorage (local-storage-state)
+Uniswap/web3-react	5670	none (zustand)	none	none
+reown-com/appkit	5458	none (Lit web components, not React)	none in React	appkit-react-native useDebounceCallback (debounced-callback)
+Uniswap/interface	5539	use-resize-observer 9.1.0	two useInterval copies, composeRefs, useEvent, useMatchMedia, useOnClickOutside, usePrevious, useIsMounted	use-resize-observer, both useIntervals, composeRefs, useEvent, useMatchMedia
+MetaMask/metamask-mobile	3100		useInterval	useInterval
+safe-global/safe-wallet-monorepo	605		useMediaQuery	useMediaQuery
+aave/interface	540		useLocalStorageState (a copy of use-local-storage-state)	useLocalStorageState
+thirdweb-dev/js	644		dashboard useLocalStorage	useLocalStorage
+cowprotocol/cowswap	194		useInterval, useLocalStorageState	both
+base/onchainsummer.xyz	134		useInterval	useInterval
+lidofinance/reef-knot	20		useLocalStorage	useLocalStorage
+sushiswap/sushi-partner-portal	5		useInterval	useInterval

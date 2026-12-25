@@ -1,0 +1,26 @@
+{
+  "contract": "merge-refs",
+  "release": "1.1.1",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "35d90329178ede008b85875f13dfb5aeab872671"
+  },
+  "implementation": {
+    "file": "src/composeRefs.ts",
+    "export": "composeRefs",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/Uniswap/interface",
+    "path": "packages/utilities/src/react/composeRefs.ts",
+    "commit": "675b2c959406a7b92ba025888fe19bd09c9b7dfe",
+    "license": "GPL-3.0",
+    "stars": 5539,
+    "patches": []
+  }
+}

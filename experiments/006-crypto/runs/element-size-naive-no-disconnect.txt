@@ -1,0 +1,113 @@
+Contract:       element-size 1.0.0 (2d8626411dec)
+Pinned:         1.0.0 (2d8626411dec)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/element-size/naive-no-disconnect/index.ts export useElementSize
+
+
+ RUN  v5.1.2 liquid-react/.liquid/element-size@2d8626411dec
+
+ ✓ contracts/element-size/tests/element-size.check.ts > ES-1.a the reported size is returned 26ms
+ ✓ contracts/element-size/tests/element-size.check.ts > ES-2.a a later size replaces the earlier one 5ms
+ × contracts/element-size/tests/element-size.check.ts > ES-3.a the size follows the ref to a new element 10ms
+   → Contract element-size, rule ES-3, check ES-3.a: the size follows the ref to a new element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host id="a">
+  2. the browser reports #a at 120×40
+  3. rerender: <Host id="b">, a new element
+  4. the browser reports #b at 300×50
+  5. the browser reports #a at 999×999
+  6. unmount the root
+
+Mismatch in last committed size after the old element resizes:
+  expected: 300×50
+  observed: 999×999
+
+Full observed log:
+  1. ?×?
+  2. 120×40
+  3. 300×50
+  4. 999×999
+ × contracts/element-size/tests/element-size.check.ts > ES-4.a nothing stays observed after unmount 2ms
+   → Contract element-size, rule ES-4, check ES-4.a: nothing stays observed after unmount
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host id="a">
+  2. the browser reports #a at 120×40
+  3. unmount the root
+
+Mismatch in elements still observed:
+  expected: none
+  observed: #a, #a
+
+Full observed log:
+  1. ?×?
+  2. 120×40
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/element-size/tests/element-size.check.ts > ES-3.a the size follows the ref to a new element
+ContractFailure: Contract element-size, rule ES-3, check ES-3.a: the size follows the ref to a new element
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host id="a">
+  2. the browser reports #a at 120×40
+  3. rerender: <Host id="b">, a new element
+  4. the browser reports #b at 300×50
+  5. the browser reports #a at 999×999
+  6. unmount the root
+
+Mismatch in last committed size after the old element resizes:
+  expected: 300×50
+  observed: 999×999
+
+Full observed log:
+  1. ?×?
+  2. 120×40
+  3. 300×50
+  4. 999×999
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  contracts/element-size/tests/element-size.check.ts > ES-4.a nothing stays observed after unmount
+ContractFailure: Contract element-size, rule ES-4, check ES-4.a: nothing stays observed after unmount
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host id="a">
+  2. the browser reports #a at 120×40
+  3. unmount the root
+
+Mismatch in elements still observed:
+  expected: none
+  observed: #a, #a
+
+Full observed log:
+  1. ?×?
+  2. 120×40
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+
+
+FAIL: element-size 1.0.0 (2d8626411dec) against implementations/element-size/naive-no-disconnect: 2/4 checks passed.

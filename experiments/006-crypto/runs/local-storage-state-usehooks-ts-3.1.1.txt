@@ -1,0 +1,20 @@
+Contract:       local-storage-state 1.0.0 (2d8626411dec)
+Pinned:         1.0.0 (2d8626411dec)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/local-storage-state/usehooks-ts-3.1.1/index.ts export useLocalStorage
+
+
+ RUN  v5.1.2 liquid-react/.liquid/local-storage-state@2d8626411dec
+
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-1.a a stored value is read on mount 19ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-1.b an empty key reads the initial value 2ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-2.a setting a value rerenders and stores it 3ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-3.a two updaters in one event both apply 2ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-4.a a new key reads its own stored value and leaves both keys unchanged 3ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-4.b a new empty key reads the initial value and does not receive the old value 1ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+
+PASS: local-storage-state 1.0.0 (2d8626411dec) against implementations/local-storage-state/usehooks-ts-3.1.1: 6/6 checks passed.

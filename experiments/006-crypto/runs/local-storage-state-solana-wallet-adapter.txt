@@ -1,0 +1,123 @@
+Contract:       local-storage-state 1.0.0 (2d8626411dec)
+Pinned:         1.0.0 (2d8626411dec)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/local-storage-state/wild/solana-wallet-adapter/src/useLocalStorage.ts export useLocalStorage
+
+
+ RUN  v5.1.2 liquid-react/.liquid/local-storage-state@2d8626411dec
+
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-1.a a stored value is read on mount 17ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-1.b an empty key reads the initial value 2ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-2.a setting a value rerenders and stores it 3ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-3.a two updaters in one event both apply 2ms
+ × contracts/local-storage-state/tests/local-storage-state.check.ts > LS-4.a a new key reads its own stored value and leaves both keys unchanged 6ms
+   → Contract local-storage-state, rule LS-4, check LS-4.a: a new key reads its own stored value and leaves both keys unchanged
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. wallet-name:mainnet holds "phantom" before mount
+  2. wallet-name:devnet holds "solflare" before mount
+  3. mount in <StrictMode>: <Host key="wallet-name:mainnet">
+  4. rerender: key="wallet-name:devnet"
+  5. unmount the root
+
+Mismatch in last committed value after the key change:
+  expected: value: solflare
+  observed: value: phantom
+
+Mismatch in storage after the key change:
+  expected: wallet-name:mainnet holds "phantom", wallet-name:devnet holds "solflare"
+  observed: wallet-name:mainnet holds "phantom", wallet-name:devnet holds "phantom"
+
+Full observed log:
+  1. value: phantom
+ × contracts/local-storage-state/tests/local-storage-state.check.ts > LS-4.b a new empty key reads the initial value and does not receive the old value 2ms
+   → Contract local-storage-state, rule LS-4, check LS-4.b: a new empty key reads the initial value and does not receive the old value
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. wallet-name:mainnet holds "phantom" before mount
+  2. mount in <StrictMode>: <Host key="wallet-name:mainnet">
+  3. rerender: key="wallet-name:devnet"
+  4. unmount the root
+
+Mismatch in last committed value after the key change:
+  expected: value: none
+  observed: value: phantom
+
+Mismatch in storage after the key change:
+  expected: wallet-name:mainnet holds "phantom", wallet-name:devnet holds nothing or "none"
+  observed: wallet-name:mainnet holds "phantom", wallet-name:devnet holds "phantom"
+
+Full observed log:
+  1. value: phantom
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/local-storage-state/tests/local-storage-state.check.ts > LS-4.a a new key reads its own stored value and leaves both keys unchanged
+ContractFailure: Contract local-storage-state, rule LS-4, check LS-4.a: a new key reads its own stored value and leaves both keys unchanged
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. wallet-name:mainnet holds "phantom" before mount
+  2. wallet-name:devnet holds "solflare" before mount
+  3. mount in <StrictMode>: <Host key="wallet-name:mainnet">
+  4. rerender: key="wallet-name:devnet"
+  5. unmount the root
+
+Mismatch in last committed value after the key change:
+  expected: value: solflare
+  observed: value: phantom
+
+Mismatch in storage after the key change:
+  expected: wallet-name:mainnet holds "phantom", wallet-name:devnet holds "solflare"
+  observed: wallet-name:mainnet holds "phantom", wallet-name:devnet holds "phantom"
+
+Full observed log:
+  1. value: phantom
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  contracts/local-storage-state/tests/local-storage-state.check.ts > LS-4.b a new empty key reads the initial value and does not receive the old value
+ContractFailure: Contract local-storage-state, rule LS-4, check LS-4.b: a new empty key reads the initial value and does not receive the old value
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. wallet-name:mainnet holds "phantom" before mount
+  2. mount in <StrictMode>: <Host key="wallet-name:mainnet">
+  3. rerender: key="wallet-name:devnet"
+  4. unmount the root
+
+Mismatch in last committed value after the key change:
+  expected: value: none
+  observed: value: phantom
+
+Mismatch in storage after the key change:
+  expected: wallet-name:mainnet holds "phantom", wallet-name:devnet holds nothing or "none"
+  observed: wallet-name:mainnet holds "phantom", wallet-name:devnet holds "phantom"
+
+Full observed log:
+  1. value: phantom
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+
+
+FAIL: local-storage-state 1.0.0 (2d8626411dec) against implementations/local-storage-state/wild/solana-wallet-adapter: 4/6 checks passed.

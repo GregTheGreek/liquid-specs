@@ -1,0 +1,35 @@
+{
+  "contract": "local-storage-state",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "2d8626411dec80fac34e4b6cdaba129c68518b49"
+  },
+  "implementation": {
+    "file": "src/useLocalStorageState.ts",
+    "export": "useLocalStorageState",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/cowprotocol/cowswap",
+    "path": "libs/common-hooks/src/useLocalStorageState.ts",
+    "commit": "aae4c0b5114be2df99f12d30fa5be207cfaee546",
+    "license": "GPL-3.0",
+    "stars": 194,
+    "patches": [
+      {
+        "from": "import { setJsonToLocalStorage } from '@cowprotocol/common-utils'",
+        "to": "// Patched for Liquid: the body of setJsonToLocalStorage in libs/common-utils/src/localStorage.ts at the same commit.\nconst setJsonToLocalStorage = (key: string, value: unknown): void => localStorage.setItem(key, JSON.stringify(value))"
+      },
+      {
+        "from": "import { useDebounce } from './useDebounce'",
+        "to": "// Patched for Liquid: only used when delayMs > 0, which the adapter never passes.\nconst useDebounce = <T,>(value: T, _delay: number): T => value"
+      }
+    ]
+  }
+}

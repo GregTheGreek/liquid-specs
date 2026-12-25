@@ -1,0 +1,26 @@
+{
+  "contract": "local-storage-state",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "2d8626411dec80fac34e4b6cdaba129c68518b49"
+  },
+  "implementation": {
+    "file": "src/useLocalStorage.ts",
+    "export": "useLocalStorage",
+    "adapter": null
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/anza-xyz/wallet-adapter",
+    "path": "packages/core/react/src/useLocalStorage.ts",
+    "commit": "3663416165b9a1af734c451e588b40cacd7091c1",
+    "license": "Apache-2.0",
+    "stars": 2037,
+    "patches": []
+  }
+}

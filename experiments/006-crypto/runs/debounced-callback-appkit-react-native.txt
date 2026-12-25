@@ -1,0 +1,21 @@
+Contract:       debounced-callback 1.0.0 (855d131ca383)
+Pinned:         1.0.0 (855d131ca383)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/debounced-callback/wild/appkit-react-native/liquid.adapter.ts (adapter for src/useDebounceCallback.ts useDebounceCallback)
+
+
+ RUN  v5.1.2 liquid-react/.liquid/debounced-callback@855d131ca383
+
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-1.a a burst calls fn once, wait ms after the last call, with its arguments 23ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-1.b rerendering during a burst still gives one call 5ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-2.a calls more than wait apart each call fn 2ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-3.a the pending call runs the latest committed fn 2ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-3.b a render that suspends does not change which fn runs 5ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-4.a cancel discards the pending call 2ms
+ ✓ contracts/debounced-callback/tests/debounced-callback.check.ts > DB-5.a unmounting discards the pending call 1ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+
+PASS: debounced-callback 1.0.0 (855d131ca383) against implementations/debounced-callback/wild/appkit-react-native: 7/7 checks passed.

@@ -1,0 +1,26 @@
+{
+  "contract": "debounced-callback",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "855d131ca3834ceef074257240e84d6ef9adbe6e"
+  },
+  "implementation": {
+    "file": "src/useDebounceCallback.ts",
+    "export": "useDebounceCallback",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/reown-com/appkit-react-native",
+    "path": "packages/appkit/src/hooks/useDebounceCallback.ts",
+    "commit": "a78d2833b8b71f1d990bb688c66382cb55440564",
+    "license": "NOASSERTION",
+    "stars": 127,
+    "patches": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "contract": "element-size",
+  "release": "1.0.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "2d8626411dec80fac34e4b6cdaba129c68518b49" },
+  "implementation": { "file": "index.ts", "export": "useElementSize", "adapter": null },
+  "environment": { "react": "19.3.1", "strictMode": true }
+}

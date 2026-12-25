@@ -1,0 +1,68 @@
+Contract:       local-storage-state 1.0.0 (2d8626411dec)
+Pinned:         1.0.0 (2d8626411dec)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/local-storage-state/wild/thirdweb-dashboard/src/useLocalStorage.ts export useLocalStorage
+
+
+ RUN  v5.1.2 liquid-react/.liquid/local-storage-state@2d8626411dec
+
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-1.a a stored value is read on mount 19ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-1.b an empty key reads the initial value 2ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-2.a setting a value rerenders and stores it 2ms
+ × contracts/local-storage-state/tests/local-storage-state.check.ts > LS-3.a two updaters in one event both apply 5ms
+   → Contract local-storage-state, rule LS-3, check LS-3.a: two updaters in one event both apply
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. wallet-name:mainnet holds "phantom" before mount
+  2. mount in <StrictMode>: <Host key="wallet-name:mainnet">
+  3. call the setter twice with (previous) => previous + "!"
+  4. unmount the root
+
+Mismatch in storage:
+  expected: wallet-name:mainnet holds "phantom!!"
+  observed: wallet-name:mainnet holds undefined
+
+Full observed log:
+  1. value: none
+  2. value: phantom
+  3. value: phantom!!
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-4.a a new key reads its own stored value and leaves both keys unchanged 2ms
+ ✓ contracts/local-storage-state/tests/local-storage-state.check.ts > LS-4.b a new empty key reads the initial value and does not receive the old value 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/local-storage-state/tests/local-storage-state.check.ts > LS-3.a two updaters in one event both apply
+ContractFailure: Contract local-storage-state, rule LS-3, check LS-3.a: two updaters in one event both apply
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. wallet-name:mainnet holds "phantom" before mount
+  2. mount in <StrictMode>: <Host key="wallet-name:mainnet">
+  3. call the setter twice with (previous) => previous + "!"
+  4. unmount the root
+
+Mismatch in storage:
+  expected: wallet-name:mainnet holds "phantom!!"
+  observed: wallet-name:mainnet holds undefined
+
+Full observed log:
+  1. value: none
+  2. value: phantom
+  3. value: phantom!!
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+
+
+FAIL: local-storage-state 1.0.0 (2d8626411dec) against implementations/local-storage-state/wild/thirdweb-dashboard: 5/6 checks passed.

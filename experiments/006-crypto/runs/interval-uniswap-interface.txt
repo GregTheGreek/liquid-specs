@@ -1,0 +1,212 @@
+Contract:       interval 1.0.0 (2d8626411dec)
+Pinned:         1.0.0 (2d8626411dec)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/interval/wild/uniswap-interface/liquid.adapter.ts (adapter for src/useInterval.ts useInterval)
+
+
+ RUN  v5.1.2 liquid-react/.liquid/interval@2d8626411dec
+
+ ✓ contracts/interval/tests/interval.check.ts > IV-1.a calls repeat once per delay 24ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-2.a calls after a new callback commits use the new callback 4ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-3.a a null delay stops the calls 7ms
+ × contracts/interval/tests/interval.check.ts > IV-3.b a null delay stops the calls even when a slow call settles afterwards 7ms
+   → Contract interval, rule IV-3, check IV-3.b: a null delay stops the calls even when a slow call settles afterwards
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host callback=A delay=100>
+  2. advance timers to 150 ms
+  3. rerender: <Host callback=A delay=null>
+  4. advance timers to 200 ms
+  5. the first call's promise settles at 200 ms
+  6. advance timers to 1000 ms
+  7. unmount the root
+
+Mismatch in calls:
+  expected: A at 100 ms
+  observed: A at 100 ms, A at 300 ms, A at 400 ms, A at 500 ms, A at 600 ms, A at 700 ms, A at 800 ms, A at 900 ms, A at 1000 ms
+
+Full observed log:
+  1. A at 100 ms
+  2. A at 300 ms
+  3. A at 400 ms
+  4. A at 500 ms
+  5. A at 600 ms
+  6. A at 700 ms
+  7. A at 800 ms
+  8. A at 900 ms
+  9. A at 1000 ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-4.a unmounting stops the calls 2ms
+ × contracts/interval/tests/interval.check.ts > IV-4.b unmounting stops the calls even when a slow call settles afterwards 2ms
+   → Contract interval, rule IV-4, check IV-4.b: unmounting stops the calls even when a slow call settles afterwards
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host callback=A delay=100>
+  2. advance timers to 150 ms
+  3. unmount the root
+  4. advance timers to 200 ms
+  5. the first call's promise settles at 200 ms
+  6. advance timers to 1000 ms
+
+Mismatch in calls:
+  expected: A at 100 ms
+  observed: A at 100 ms, A at 300 ms, A at 400 ms, A at 500 ms, A at 600 ms, A at 700 ms, A at 800 ms, A at 900 ms, A at 1000 ms
+
+Full observed log:
+  1. A at 100 ms
+  2. A at 300 ms
+  3. A at 400 ms
+  4. A at 500 ms
+  5. A at 600 ms
+  6. A at 700 ms
+  7. A at 800 ms
+  8. A at 900 ms
+  9. A at 1000 ms
+ ✓ contracts/interval/tests/interval.check.ts > IV-5.a a new delay restarts the interval at the new delay 1ms
+ × contracts/interval/tests/interval.check.ts > IV-5.b a new delay leaves one interval even when a slow call settles afterwards 2ms
+   → Contract interval, rule IV-5, check IV-5.b: a new delay leaves one interval even when a slow call settles afterwards
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host callback=A delay=100>
+  2. advance timers to 150 ms
+  3. rerender: <Host callback=A delay=300>
+  4. advance timers to 200 ms
+  5. the first call's promise settles at 200 ms
+  6. advance timers to 800 ms
+  7. unmount the root
+
+Mismatch in calls:
+  expected: A at 100 ms, A at 450 ms, A at 750 ms
+  observed: A at 100 ms, A at 300 ms, A at 400 ms, A at 450 ms, A at 500 ms, A at 600 ms, A at 700 ms, A at 750 ms, A at 800 ms
+
+Full observed log:
+  1. A at 100 ms
+  2. A at 300 ms
+  3. A at 400 ms
+  4. A at 450 ms
+  5. A at 500 ms
+  6. A at 600 ms
+  7. A at 700 ms
+  8. A at 750 ms
+  9. A at 800 ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/interval/tests/interval.check.ts > IV-3.b a null delay stops the calls even when a slow call settles afterwards
+ContractFailure: Contract interval, rule IV-3, check IV-3.b: a null delay stops the calls even when a slow call settles afterwards
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host callback=A delay=100>
+  2. advance timers to 150 ms
+  3. rerender: <Host callback=A delay=null>
+  4. advance timers to 200 ms
+  5. the first call's promise settles at 200 ms
+  6. advance timers to 1000 ms
+  7. unmount the root
+
+Mismatch in calls:
+  expected: A at 100 ms
+  observed: A at 100 ms, A at 300 ms, A at 400 ms, A at 500 ms, A at 600 ms, A at 700 ms, A at 800 ms, A at 900 ms, A at 1000 ms
+
+Full observed log:
+  1. A at 100 ms
+  2. A at 300 ms
+  3. A at 400 ms
+  4. A at 500 ms
+  5. A at 600 ms
+  6. A at 700 ms
+  7. A at 800 ms
+  8. A at 900 ms
+  9. A at 1000 ms
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  contracts/interval/tests/interval.check.ts > IV-4.b unmounting stops the calls even when a slow call settles afterwards
+ContractFailure: Contract interval, rule IV-4, check IV-4.b: unmounting stops the calls even when a slow call settles afterwards
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host callback=A delay=100>
+  2. advance timers to 150 ms
+  3. unmount the root
+  4. advance timers to 200 ms
+  5. the first call's promise settles at 200 ms
+  6. advance timers to 1000 ms
+
+Mismatch in calls:
+  expected: A at 100 ms
+  observed: A at 100 ms, A at 300 ms, A at 400 ms, A at 500 ms, A at 600 ms, A at 700 ms, A at 800 ms, A at 900 ms, A at 1000 ms
+
+Full observed log:
+  1. A at 100 ms
+  2. A at 300 ms
+  3. A at 400 ms
+  4. A at 500 ms
+  5. A at 600 ms
+  6. A at 700 ms
+  7. A at 800 ms
+  8. A at 900 ms
+  9. A at 1000 ms
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  contracts/interval/tests/interval.check.ts > IV-5.b a new delay leaves one interval even when a slow call settles afterwards
+ContractFailure: Contract interval, rule IV-5, check IV-5.b: a new delay leaves one interval even when a slow call settles afterwards
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host callback=A delay=100>
+  2. advance timers to 150 ms
+  3. rerender: <Host callback=A delay=300>
+  4. advance timers to 200 ms
+  5. the first call's promise settles at 200 ms
+  6. advance timers to 800 ms
+  7. unmount the root
+
+Mismatch in calls:
+  expected: A at 100 ms, A at 450 ms, A at 750 ms
+  observed: A at 100 ms, A at 300 ms, A at 400 ms, A at 450 ms, A at 500 ms, A at 600 ms, A at 700 ms, A at 750 ms, A at 800 ms
+
+Full observed log:
+  1. A at 100 ms
+  2. A at 300 ms
+  3. A at 400 ms
+  4. A at 450 ms
+  5. A at 500 ms
+  6. A at 600 ms
+  7. A at 700 ms
+  8. A at 750 ms
+  9. A at 800 ms
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+
+
+FAIL: interval 1.0.0 (2d8626411dec) against implementations/interval/wild/uniswap-interface: 5/8 checks passed.

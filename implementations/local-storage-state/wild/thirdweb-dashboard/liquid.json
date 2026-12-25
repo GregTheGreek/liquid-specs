@@ -1,0 +1,31 @@
+{
+  "contract": "local-storage-state",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "2d8626411dec80fac34e4b6cdaba129c68518b49"
+  },
+  "implementation": {
+    "file": "src/useLocalStorage.ts",
+    "export": "useLocalStorage",
+    "adapter": null
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/thirdweb-dev/js",
+    "path": "apps/dashboard/src/@/hooks/useLocalStorage.ts",
+    "commit": "0bbee7b27e5d651a821755866b5bf1efd7e0b7c4",
+    "license": "Apache-2.0",
+    "stars": 644,
+    "patches": [
+      {
+        "from": "import { isBrowser } from \"@/utils/isBrowser\";",
+        "to": "// Patched for Liquid: isBrowser inlined.\nconst isBrowser = () => typeof window !== \"undefined\";"
+      }
+    ]
+  }
+}

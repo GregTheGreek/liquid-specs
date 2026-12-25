@@ -1,0 +1,26 @@
+{
+  "contract": "interval",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "2d8626411dec80fac34e4b6cdaba129c68518b49"
+  },
+  "implementation": {
+    "file": "src/useInterval.ts",
+    "export": "default",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/MetaMask/metamask-mobile",
+    "path": "app/components/hooks/useInterval.ts",
+    "commit": "f2b2ad28312eaa2076b13f7a6cd120bdf9cebdfa",
+    "license": "NOASSERTION",
+    "stars": 3100,
+    "patches": []
+  }
+}

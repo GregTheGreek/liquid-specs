@@ -1,0 +1,11 @@
+ticks while hidden for 600 ms: 4
+ ✓ uniswap-heartbeat.test.ts > hiding the tab during a refresh does not stop polling
+ticks after unmount in 600 ms: 4
+ ✓ uniswap-heartbeat.test.ts > unmounting during a refresh leaves a polling loop behind
+ticks per second after 3 hide/show cycles: 30.8 (one loop: 7.7)
+ ✓ uniswap-heartbeat.test.ts > each hide-during-refresh and show adds another loop
+repaired: ticks while hidden 0, after unmount 0
+ ✓ uniswap-heartbeat.test.ts > control: the repaired copy stops while hidden and after unmount
+rendered: Phantom, Phantom; devnet now holds "Phantom"
+ ✓ wallet-adapter-key-change.test.ts > switching the key copies the old wallet name over the new key's
+      Tests  5 passed (5)

@@ -1,0 +1,26 @@
+{
+  "contract": "media-query",
+  "release": "1.1.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "5ad873c2bff2830c5def280f07b0fa5f64a9e29e"
+  },
+  "implementation": {
+    "file": "src/useMatchMedia.ts",
+    "export": "useMatchMedia",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/Uniswap/interface",
+    "path": "packages/mycelium/src/compat/useMatchMedia.ts",
+    "commit": "675b2c959406a7b92ba025888fe19bd09c9b7dfe",
+    "license": "GPL-3.0",
+    "stars": 5539,
+    "patches": []
+  }
+}

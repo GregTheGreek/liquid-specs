@@ -1,0 +1,26 @@
+{
+  "contract": "local-storage-state",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "2d8626411dec80fac34e4b6cdaba129c68518b49"
+  },
+  "implementation": {
+    "file": "src/useLocalStorageState.ts",
+    "export": "useLocalStorageState",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/aave/interface",
+    "path": "src/hooks/compliance/useLocalStorageState.ts",
+    "commit": "cf2627e5bb2e93913cce693cabf048dfbb23d3a4",
+    "license": "NOASSERTION",
+    "stars": 540,
+    "patches": []
+  }
+}

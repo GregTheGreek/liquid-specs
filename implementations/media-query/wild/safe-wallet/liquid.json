@@ -1,0 +1,26 @@
+{
+  "contract": "media-query",
+  "release": "1.1.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "5ad873c2bff2830c5def280f07b0fa5f64a9e29e"
+  },
+  "implementation": {
+    "file": "src/useMediaQuery.ts",
+    "export": "useMediaQuery",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/safe-global/safe-wallet-monorepo",
+    "path": "apps/web/src/hooks/useMediaQuery.ts",
+    "commit": "e5ca31b738f75b8d5e65521cccad4d88975d8faa",
+    "license": "GPL-3.0",
+    "stars": 605,
+    "patches": []
+  }
+}
