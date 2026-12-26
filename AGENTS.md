@@ -31,4 +31,12 @@ Pull coverage updates (minor) and conflict fixes (patch) for the contract's curr
 
 ## When authoring a contract here
 
-Follow the steps in NEW-CONTRACT.md and the convention in CONTRIBUTING.md. Derive expected values from SPEC.md, not from an implementation. Run `npm run typecheck` and the verifier with `--worktree` against at least one passing implementation and one plausible broken one before committing a release.
+NEW-CONTRACT.md has the full step-by-step guide and CONTRIBUTING.md the convention. Even when asked only to "spec X", these rules always apply:
+
+1. **Prove every check fails for the right reason.** Write a plausible broken version a real developer could write, and confirm its failure report names the rule it actually breaks. Two independently written implementations must pass every check.
+2. **Derive expected values from SPEC.md,** never from running an implementation. If the same name means different things in other code, pick one meaning and list the others under "Not this contract".
+3. **Sort every failure in public code** into a real defect (reproduced outside the harness, without Strict Mode, with a note on whether any real caller reaches it), a different meaning of the same name, or a contract conflict (the check expects what SPEC.md leaves open, or the two disagree). Fix a conflict in the contract as a patch release.
+4. **Never loosen a check, an adapter or a local test to get a pass,** and never edit the harness to make a contract pass. Adapters only translate names and arguments.
+5. **Never commit third-party source.** Public copies are pinned in `liquid.json` and downloaded by `scripts/fetch-wild.mjs`.
+
+Before committing a release, run `npm run typecheck` and the verifier with `--worktree` against the passing and the broken implementations.
