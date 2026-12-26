@@ -1,6 +1,6 @@
 # Contributing a contract
 
-A contract describes what callers of a small React utility can observe and ships the checks that prove it. Teams keep their own source and run the checks against it. This guide covers the layout every contract uses, the shared harness, how releases work and how teams record what they track.
+A contract describes what callers of a small utility, React or plain JavaScript, can observe and ships the checks that prove it. Teams keep their own source and run the checks against it. This guide covers the layout every contract uses, the shared harness, how releases work and how teams record what they track.
 
 ## One directory per contract
 
@@ -13,7 +13,7 @@ contracts/<contract-id>/
 
 Nothing else goes in the directory. Implementations, including examples, live outside it (here under `implementations/<contract-id>/`; public code under `implementations/<contract-id>/wild/`, fetched by `scripts/fetch-wild.mjs`). The verifier runs only the contract named in a tracking record.
 
-**SPEC.md** starts with a `Release: x.y.z` line, which the verifier prints. Then give the purpose, the public operation and its valid inputs, the rules, what you leave open, examples, supported environments and what the checks cover and miss. Write each rule as something a caller can observe. Leave storage, scheduling and internal structure open unless they are the guarantee.
+**SPEC.md** starts with a `Release: x.y.z` line, which the verifier prints, and may add a `Requires:` line naming the packages the application must supply, such as `Requires: nothing` for plain JavaScript. Without that line the contract requires `react, react-dom`. Then give the purpose, the public operation and its valid inputs, the rules, what you leave open, examples, supported environments and what the checks cover and miss. Write each rule as something a caller can observe. Leave storage, scheduling and internal structure open unless they are the guarantee.
 
 **Rule IDs** are a short contract prefix and a number, such as `MR-3`. Never reuse or renumber an ID. A retired rule keeps its row and says it is retired.
 
@@ -45,6 +45,8 @@ check("MR-2.a", "an object ref is cleared on detach", async (t) => {
 - `t.act(description, action)` runs an action on a mounted tree inside React's `act()` and records it as a step: calling a returned function, advancing fake timers, dispatching an event.
 - `t.expect(label, expected, observed)` and `t.expectProbe(name, expected)` compare whole sequences. A failure reports the rule, the input sequence, each mismatch and the full observed log.
 - Derive expected values from SPEC.md. Do not copy them from an implementation's output.
+
+A contract with no React imports `harness/plain.ts` instead of `harness/index.ts`. It has the same `defineContract`, `check`, `implementation`, `t.act`, `t.expect`, `t.expectProbe` and report, with no React and no roots; `t.act` just runs the action. `contracts/debounce` is the example.
 
 Show that a plausible broken implementation fails for the intended reason, and that two independently written implementations pass.
 
@@ -94,6 +96,6 @@ npm run test:local                                            # implementations'
 
 The verifier extracts the contract and harness at the revision into `.liquid/` and runs them with Vitest. It works offline and never writes to the implementation. It reports FAIL when any check fails, is skipped or when no checks ran. `--latest` looks through every branch of this repository for the newest release with the same major as the pin and runs it. A release's revision is the first commit whose SPEC.md carries its `Release:` line. On a pass with a newer release, it prints the two record fields to change. It never edits the record.
 
-`<implementation-dir>` can be anywhere, including another application's checkout. **The checks run on that application's React.** The verifier resolves `react` and `react-dom` from the implementation directory, the way Node would for the application's own code, and sends every React import from the harness and the implementation to that one copy. It prints the version it found, and notes when it differs from the record's `environment.react`. The application needs nothing installed beyond its own dependencies: Vitest and happy-dom come from this repository. If React is not installed, or is older than 19, the run fails as an environment error before any check counts.
+`<implementation-dir>` can be anywhere, including another application's checkout. **The checks run on that application's React.** The verifier resolves `react` and `react-dom` from the implementation directory, the way Node would for the application's own code, and sends every React import from the harness and the implementation to that one copy. It prints the version it found, and notes when it differs from the record's `environment.react`. The application needs nothing installed beyond its own dependencies: Vitest and happy-dom come from this repository. If React is not installed, or is older than 19, the run fails as an environment error before any check counts. A contract whose SPEC says `Requires: nothing` resolves nothing from the application, and a record with `"environment": { "dom": "none" }` runs its checks in Node with no DOM instead of happy-dom.
 
 **With `runner.vitestConfig`, the checks also run on the application's test tooling.** The verifier starts the application's own Vitest with the application's config: its plugins, `resolve.alias` path aliases such as `@/`, its DOM environment (jsdom or happy-dom) and its setup files. It replaces only the root, the included files and the implementation alias, and sends React and Vitest imports from the harness to the application's copies. Use it when the implementation imports through a path alias or relies on the application's test setup. Failure reports name the DOM that ran. Aliases written as relative paths in the application's config are not rewritten; use absolute ones (`resolve(__dirname, ...)`), as Vite recommends.

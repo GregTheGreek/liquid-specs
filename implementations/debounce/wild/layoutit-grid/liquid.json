@@ -1,0 +1,41 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/utils.js",
+    "export": "debounce",
+    "adapter": null
+  },
+  "environment": {
+    "dom": "none"
+  },
+  "origin": {
+    "repository": "https://github.com/layoutit/layoutit-grid",
+    "path": "src/utils.js",
+    "commit": "bac9964b1d23a361f3ef9e67b0fdd2d990b48a1a",
+    "license": "MIT",
+    "stars": 1743,
+    "patches": [
+      {
+        "from": "import { getGridRegion, gridAreaToGridLimits } from './utils/grid.js'",
+        "to": "// import { getGridRegion, gridAreaToGridLimits } from './utils/grid.js'  (removed by Liquid Specs: not used by debounce, and not installed here)",
+        "why": "not used by debounce, and not installed here"
+      },
+      {
+        "from": "import { generateNamedTemplate } from './store/area.js'",
+        "to": "// import { generateNamedTemplate } from './store/area.js'  (removed by Liquid Specs: not used by debounce, and not installed here)",
+        "why": "not used by debounce, and not installed here"
+      },
+      {
+        "from": "import { customAlphabet } from 'nanoid'",
+        "to": "const customAlphabet = () => () => ''  // Liquid Specs: stands in for nanoid, which the file calls at import time and debounce never uses",
+        "why": "nanoid is called at import time; debounce never uses it"
+      }
+    ]
+  }
+}

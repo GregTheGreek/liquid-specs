@@ -1,0 +1,25 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/util.js",
+    "export": "debounce",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "dom": "none"
+  },
+  "origin": {
+    "repository": "https://github.com/tangdaohai/vue-happy-scroll",
+    "path": "src/util.js",
+    "commit": "ab2a96aae44e94371e0cde325cbaf4dfa4bd550f",
+    "license": "MIT",
+    "stars": 326,
+    "patches": []
+  }
+}

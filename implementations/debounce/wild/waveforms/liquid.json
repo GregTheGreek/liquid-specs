@@ -1,0 +1,26 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/index.js",
+    "export": "debounce",
+    "adapter": null
+  },
+  "environment": {
+    "dom": "happy-dom"
+  },
+  "origin": {
+    "repository": "https://github.com/joshwcomeau/waveforms",
+    "path": "src/utils/index.js",
+    "commit": "bc57bf89916bb074c000388a296c44de1311fd71",
+    "license": "MIT",
+    "stars": 1485,
+    "patches": [],
+    "note": "Calls window.clearTimeout, so it runs in happy-dom"
+  }
+}

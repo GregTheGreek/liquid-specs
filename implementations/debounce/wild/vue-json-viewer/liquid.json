@@ -1,0 +1,25 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/utils.js",
+    "export": "debounce",
+    "adapter": null
+  },
+  "environment": {
+    "dom": "none"
+  },
+  "origin": {
+    "repository": "https://github.com/chenfengjw163/vue-json-viewer",
+    "path": "lib/utils.js",
+    "commit": "de3eeecdefba4712dc92e5357da095dec0ce209f",
+    "license": "MIT",
+    "stars": 578,
+    "patches": []
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/utils.ts",
+    "export": "debounce",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "dom": "none"
+  },
+  "origin": {
+    "repository": "https://github.com/kutlugsahin/smooth-dnd",
+    "path": "src/utils.ts",
+    "commit": "a496ad7fbdb80b6c4ab12b2a4fe1d497b6020d32",
+    "license": "MIT",
+    "stars": 650,
+    "patches": [
+      {
+        "from": "import { Rect, Axis, ElementX, ScrollAxis, IContainer } from './interfaces';",
+        "to": "import type { Rect, Axis, ElementX, ScrollAxis, IContainer } from './interfaces';",
+        "why": "type-only import; marked as such so the transpiler drops it"
+      },
+      {
+        "from": "import { containerInstance } from './constants';",
+        "to": "// import { containerInstance } from './constants';  (removed by Liquid Specs: not used by debounce, and not installed here)",
+        "why": "not used by debounce, and not installed here"
+      }
+    ]
+  }
+}

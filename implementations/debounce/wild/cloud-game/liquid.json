@@ -1,0 +1,25 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/utils.js",
+    "export": "debounce",
+    "adapter": null
+  },
+  "environment": {
+    "dom": "none"
+  },
+  "origin": {
+    "repository": "https://github.com/giongto35/cloud-game",
+    "path": "web/js/utils.js",
+    "commit": "dd4debc553d4872b062a5c10ace37932a5bb8a90",
+    "license": "Apache-2.0",
+    "stars": 2483,
+    "patches": []
+  }
+}

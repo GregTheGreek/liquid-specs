@@ -1,0 +1,19 @@
+{
+  "name": "liquid-debounce-published-packages",
+  "private": true,
+  "description": "Published debounce packages run against the debounce contract. Installed separately so the repository root gains no dependencies.",
+  "dependencies": {
+    "@github/mini-throttle": "2.2.1",
+    "debounce": "4.0.0",
+    "debounce-fn": "7.0.0",
+    "es-toolkit": "1.54.0",
+    "just-debounce-it": "3.2.0",
+    "lodash": "4.18.1",
+    "lodash.debounce": "4.0.8",
+    "radash": "12.1.1",
+    "react-scrollable-anchor": "0.6.1",
+    "throttle-debounce": "5.0.2",
+    "ts-debounce": "5.0.1",
+    "underscore": "1.13.9"
+  }
+}

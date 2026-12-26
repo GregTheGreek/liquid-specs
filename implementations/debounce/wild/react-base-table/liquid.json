@@ -1,0 +1,25 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/utils.ts",
+    "export": "debounce",
+    "adapter": null
+  },
+  "environment": {
+    "dom": "none"
+  },
+  "origin": {
+    "repository": "https://github.com/Autodesk/react-base-table",
+    "path": "src/utils.ts",
+    "commit": "adfdf1b597b814770218fa143b9af4d73f77b5db",
+    "license": "MIT",
+    "stars": 1541,
+    "patches": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/func.js",
+    "export": "debounce",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "dom": "none"
+  },
+  "origin": {
+    "repository": "https://github.com/gabergg/react-scrollable-anchor",
+    "path": "src/utils/func.js",
+    "commit": "56994b13c08b6c04500cdcfb3806e1815b4fc94e",
+    "license": "MIT",
+    "stars": 287,
+    "patches": []
+  }
+}
