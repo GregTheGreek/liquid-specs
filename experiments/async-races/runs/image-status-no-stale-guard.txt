@@ -1,0 +1,126 @@
+Contract:       image-status 1.0.0 (cbc981bc6770)
+Pinned:         1.0.0 (cbc981bc6770)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/image-status/no-stale-guard/index.ts export useImageStatus
+
+
+ RUN  v5.1.2 .liquid/image-status@cbc981bc6770
+
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-1.a loading until the image loads, then loaded 20ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-1.b loading until the image fails, then failed 3ms
+ × contracts/image-status/tests/image-status.check.ts > IS-2.a an old image that fails after the new one loaded does not change the status 7ms
+   → Contract image-status, rule IS-2, check IS-2.a: an old image that fails after the new one loaded does not change the status
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host src="a.png">
+  2. rerender: <Host src="b.png">
+  3. b.png loads
+  4. a.png fails
+  5. unmount the root
+
+Mismatch in commits after a.png fails:
+  expected: (nothing)
+  observed: b.png: failed
+
+Full observed log:
+  1. a.png: loading
+  2. b.png: loading
+  3. b.png: loaded
+  4. b.png: failed
+ × contracts/image-status/tests/image-status.check.ts > IS-2.b an old image that loads while the new one is pending does not change the status 2ms
+   → Contract image-status, rule IS-2, check IS-2.b: an old image that loads while the new one is pending does not change the status
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host src="a.png">
+  2. rerender: <Host src="b.png">
+  3. a.png loads
+  4. b.png fails
+  5. unmount the root
+
+Mismatch in last committed status after a.png loads:
+  expected: b.png: loading
+  observed: b.png: loaded
+
+Full observed log:
+  1. a.png: loading
+  2. b.png: loading
+  3. b.png: loaded
+  4. b.png: failed
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-2.c an old image whose decode finishes after the src changed does not change the status 2ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-3.a a new src is loading once its render settles, even after the old one loaded 2ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-3.b a new src is loading once its render settles, even after the old one failed 1ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-4.a rerendering with the same src keeps the status and requests nothing 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/image-status/tests/image-status.check.ts > IS-2.a an old image that fails after the new one loaded does not change the status
+ContractFailure: Contract image-status, rule IS-2, check IS-2.a: an old image that fails after the new one loaded does not change the status
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host src="a.png">
+  2. rerender: <Host src="b.png">
+  3. b.png loads
+  4. a.png fails
+  5. unmount the root
+
+Mismatch in commits after a.png fails:
+  expected: (nothing)
+  observed: b.png: failed
+
+Full observed log:
+  1. a.png: loading
+  2. b.png: loading
+  3. b.png: loaded
+  4. b.png: failed
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  contracts/image-status/tests/image-status.check.ts > IS-2.b an old image that loads while the new one is pending does not change the status
+ContractFailure: Contract image-status, rule IS-2, check IS-2.b: an old image that loads while the new one is pending does not change the status
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host src="a.png">
+  2. rerender: <Host src="b.png">
+  3. a.png loads
+  4. b.png fails
+  5. unmount the root
+
+Mismatch in last committed status after a.png loads:
+  expected: b.png: loading
+  observed: b.png: loaded
+
+Full observed log:
+  1. a.png: loading
+  2. b.png: loading
+  3. b.png: loaded
+  4. b.png: failed
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  17:48:58
+   Duration  540ms (environment 59%, transform 19%, import 10%, tests 10%, setup 2%, worker 1%)
+
+JSON report written to .liquid/run-yJ1Wba/result.json
+
+FAIL: image-status 1.0.0 (cbc981bc6770) against implementations/image-status/no-stale-guard: 6/8 checks passed.

@@ -1,0 +1,24 @@
+Contract:       async-result 1.0.0 (cbc981bc6770)
+Pinned:         1.0.0 (cbc981bc6770)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/async-result/wild/metamask-mobile/liquid.adapter.ts (adapter for src/useAsyncResult.ts useAsyncResult)
+
+
+ RUN  v5.1.2 .liquid/async-result@cbc981bc6770
+
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-1.a pending until the request resolves, then its value 23ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-1.b pending until the request rejects, then its error 4ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-2.a an old request that resolves last does not replace the current value 6ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-2.b an old request that resolves while the new one is pending is not reported 4ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-2.c an old request that rejects last does not replace the current value 4ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-3.a new deps are pending once their render settles, even after the old request succeeded 4ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-4.a rerendering with the same deps keeps the result and does not call load 2ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  17:49:06
+   Duration  525ms (environment 56%, transform 21%, tests 12%, import 8%, setup 2%, worker 1%)
+
+JSON report written to .liquid/run-JLWjrF/result.json
+
+PASS: async-result 1.0.0 (cbc981bc6770) against implementations/async-result/wild/metamask-mobile: 7/7 checks passed.

@@ -1,0 +1,8 @@
+{
+  "contract": "element-size",
+  "release": "1.0.0",
+  "source": { "repository": "https://github.com/GregTheGreek/liquid-specs", "directory": ".", "revision": "2d8626411dec80fac34e4b6cdaba129c68518b49" },
+  "implementation": { "file": "src/use-resize-observer.ts", "export": "useElementSize", "adapter": "liquid.adapter.ts" },
+  "environment": { "react": "19.3.1", "strictMode": true },
+  "origin": { "repository": "https://github.com/mantinedev/mantine", "path": "packages/@mantine/hooks/src/use-resize-observer/use-resize-observer.ts", "commit": "25622f303f15f04abc2a9a26f1fcb9dcd6e622ec", "license": "MIT", "stars": 32153, "patches": [] }
+}

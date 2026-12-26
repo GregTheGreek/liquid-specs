@@ -1,0 +1,26 @@
+{
+  "contract": "async-result",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "cbc981bc6770ace8141c350bf1734e7889740f24"
+  },
+  "implementation": {
+    "file": "src/useAsync.ts",
+    "export": "useAsyncResult",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/safe-global/safe-wallet-monorepo",
+    "path": "apps/tx-builder/src/hooks/useAsync.ts",
+    "commit": "e5ca31b738f75b8d5e65521cccad4d88975d8faa",
+    "license": "GPL-3.0",
+    "stars": 606,
+    "patches": []
+  }
+}

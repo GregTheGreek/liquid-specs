@@ -1,0 +1,26 @@
+{
+  "contract": "image-status",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "cbc981bc6770ace8141c350bf1734e7889740f24"
+  },
+  "implementation": {
+    "file": "src/useNftArtworkLoading.ts",
+    "export": "useImageStatus",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/ensdomains/apps-monorepo",
+    "path": "apps/manager/src/features/migration/components/success/useNftArtworkLoading.ts",
+    "commit": "c44d3024cec0d770b836ea2347c159209d48916b",
+    "license": "NOASSERTION (multi-license repository)",
+    "stars": 6,
+    "patches": []
+  }
+}

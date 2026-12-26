@@ -1,0 +1,31 @@
+{
+  "contract": "image-status",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "cbc981bc6770ace8141c350bf1734e7889740f24"
+  },
+  "implementation": {
+    "file": "src/use-image.ts",
+    "export": "useImageStatus",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/chakra-ui/chakra-ui",
+    "path": "packages/components/src/image/use-image.ts",
+    "commit": "a1005f7f129f225058e7616c52e580b6cf8dcfdc",
+    "license": "MIT",
+    "stars": 40840,
+    "patches": [
+      {
+        "from": "import { useSafeLayoutEffect } from \"@chakra-ui/hooks\"",
+        "to": "import { useLayoutEffect as useSafeLayoutEffect } from \"react\""
+      }
+    ]
+  }
+}

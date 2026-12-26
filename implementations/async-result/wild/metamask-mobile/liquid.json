@@ -1,0 +1,26 @@
+{
+  "contract": "async-result",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "cbc981bc6770ace8141c350bf1734e7889740f24"
+  },
+  "implementation": {
+    "file": "src/useAsyncResult.ts",
+    "export": "useAsyncResult",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/MetaMask/metamask-mobile",
+    "path": "app/components/hooks/useAsyncResult.ts",
+    "commit": "f2b2ad28312eaa2076b13f7a6cd120bdf9cebdfa",
+    "license": "Proprietary (ConsenSys, source available)",
+    "stars": 3100,
+    "patches": []
+  }
+}

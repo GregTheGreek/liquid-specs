@@ -1,0 +1,11 @@
+{
+  "name": "liquid-async-races-packages",
+  "private": true,
+  "description": "Published packages checked in experiment async-races. React comes from the repository root; peers are not installed (.npmrc).",
+  "dependencies": {
+    "@restart/hooks": "0.6.2",
+    "react-async-hook": "4.0.0",
+    "react-use": "17.6.1",
+    "use-image": "1.1.4"
+  }
+}
