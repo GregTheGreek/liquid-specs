@@ -1,8 +1,8 @@
 {
-  "name": "liquid-react",
+  "name": "liquid-specs",
   "private": true,
   "type": "module",
-  "description": "Behaviour contracts for small React utilities. Experiment 001: mergeRefs.",
+  "description": "Behaviour contracts for small utilities: readable specs with rule IDs, deterministic checks and changelogs. The first contracts cover React hooks.",
   "scripts": {
     "verify": "node scripts/verify.mjs",
     "test:local": "vitest run --config vitest.local.config.ts",

@@ -1,8 +1,8 @@
-# Liquid React
+# Liquid Specs
 
-Behaviour contracts for small React utilities. A contract is a readable SPEC.md with stable rule IDs, deterministic checks and a CHANGELOG. Teams keep their own source and run the checks against it, so a new check found by one team can expose a defect in another team's code without overwriting it.
+Behaviour contracts for small utilities. A contract is a readable SPEC.md with stable rule IDs, deterministic checks and a CHANGELOG. Teams keep their own source and run the checks against it, so a new check found by one team can expose a defect in another team's code without overwriting it.
 
-This is a standalone, unpublished experiment. It has no remote; decide whether it is worth publishing before adding one.
+This is an experiment. Nothing in the idea is React-specific; the contracts so far cover React hooks because that is where it was tried first, so the harness and verifier are React-only for now.
 
 | Path | Contents |
 | --- | --- |

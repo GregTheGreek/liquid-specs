@@ -3,7 +3,7 @@
 #
 #   bash experiments/005-loop/reproduce.sh [work-dir]
 #
-# Run from the liquid-react repository after `npm ci`. Needs network access for the
+# Run from the liquid-specs repository after `npm ci`. Needs network access for the
 # clone and npm install. Clones mcollina/githuman at the commit the experiment used
 # into <work-dir>/githuman (default: ../loop), adopts media-query 1.0.0 with the
 # record from app/, runs 1.0.0 and 1.1.0 on the app's own Vitest, then repeats both

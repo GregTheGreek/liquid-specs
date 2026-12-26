@@ -1,4 +1,4 @@
-// Shared test harness for Liquid React contracts.
+// Shared test harness for Liquid Specs contracts that check React code.
 //
 // A contract's tests call `defineContract(id)` and then `check(checkId, title, body)`.
 // The body drives React through `t.mount` and records what the implementation did
