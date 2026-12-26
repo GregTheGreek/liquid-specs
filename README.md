@@ -6,7 +6,7 @@ This is a standalone, unpublished experiment. It has no remote; decide whether i
 
 | Path | Contents |
 | --- | --- |
-| `contracts/` | Eight contracts: `merge-refs`, `latest-callback`, `debounced-callback`, `media-query`, `interval`, `local-storage-state`, `element-size`, `is-mounted` |
+| `contracts/` | Nine contracts: `merge-refs`, `latest-callback`, `debounced-callback`, `media-query`, `interval`, `local-storage-state`, `element-size`, `is-mounted`, `previous-render` |
 | `harness/` | Shared test harness: Strict Mode roots, recording probes, failure reports |
 | `scripts/verify.mjs` | Runs a pinned contract against a local implementation, on that application's React |
 | `implementations/` | Demonstration implementations, upstream controls and public code (`wild/`, fetched by `scripts/fetch-wild.mjs`), outside every contract |
