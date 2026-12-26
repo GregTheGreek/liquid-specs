@@ -8,7 +8,7 @@ This is an experiment. Nothing in the idea is React-specific; the contracts so f
 
 | Path | Contents |
 | --- | --- |
-| `contracts/` | Nine contracts: `merge-refs`, `latest-callback`, `debounced-callback`, `media-query`, `interval`, `local-storage-state`, `element-size`, `is-mounted`, `previous-render` |
+| `contracts/` | Ten contracts: `merge-refs`, `latest-callback`, `debounced-callback`, `media-query`, `interval`, `local-storage-state`, `element-size`, `is-mounted`, `previous-render`, `click-outside` |
 | `harness/` | Shared test harness: Strict Mode roots, recording probes, failure reports |
 | `scripts/verify.mjs` | Runs a pinned contract against a local implementation, on that application's React |
 | `implementations/` | Demonstration implementations, upstream controls and public code (`wild/`, fetched by `scripts/fetch-wild.mjs`), outside every contract |
