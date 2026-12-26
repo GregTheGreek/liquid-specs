@@ -1,0 +1,340 @@
+Contract:       debounce 1.0.0 (working tree)
+Pinned:         1.0.0 (UNRELEASED)
+Requires:       nothing from the application
+Implementation: implementations/debounce/wild/react-scrollable-anchor/liquid.adapter.ts (adapter for src/func.js debounce)
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-specs
+
+ × contracts/debounce/tests/debounce.check.ts > DE-1.a a burst calls fn once, wait ms after the last call, with its arguments 7ms
+   → Contract debounce, rule DE-1, check DE-1.a: a burst calls fn once, wait ms after the last call, with its arguments
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-1.b a burst longer than wait still gives one call 1ms
+   → Contract debounce, rule DE-1, check DE-1.b: a burst longer than wait still gives one call
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-1.c fn receives exactly the last call's arguments 1ms
+   → Contract debounce, rule DE-1, check DE-1.c: fn receives exactly the last call's arguments
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("x", 1, {object}) at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-2.a calls more than wait apart call fn once each 0ms
+   → Contract debounce, rule DE-2, check DE-2.a: calls more than wait apart call fn once each
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-3.a a debounced method is called with its object as this 0ms
+   → Contract debounce, rule DE-3, check DE-3.a: a debounced method is called with its object as this
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call view.onResize(640) at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-3.b fn is called with the this of the last call in the burst 1ms
+   → Contract debounce, rule DE-3, check DE-3.b: fn is called with the this of the last call in the burst
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call first.m("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-4.a cancel() discards a pending call, and a later call starts a new burst 0ms
+   → Contract debounce, rule DE-4, check DE-4.a: cancel() discards a pending call, and a later call starts a new burst
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-4.b cancel() with nothing pending does nothing 0ms
+   → Contract debounce, rule DE-4, check DE-4.b: cancel() with nothing pending does nothing
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a.cancel() at 0 ms
+
+The implementation threw:
+  TypeError: debounced.cancel is not a function
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-5.a two debounced functions keep separate bursts 0ms
+   → Contract debounce, rule DE-5, check DE-5.a: two debounced functions keep separate bursts
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-5.b two debounced functions over the same fn: cancelling one leaves the other 0ms
+   → Contract debounce, rule DE-5, check DE-5.b: two debounced functions over the same fn: cancelling one leaves the other
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-1.a a burst calls fn once, wait ms after the last call, with its arguments
+ContractFailure: Contract debounce, rule DE-1, check DE-1.a: a burst calls fn once, wait ms after the last call, with its arguments
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-1.b a burst longer than wait still gives one call
+ContractFailure: Contract debounce, rule DE-1, check DE-1.b: a burst longer than wait still gives one call
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-1.c fn receives exactly the last call's arguments
+ContractFailure: Contract debounce, rule DE-1, check DE-1.c: fn receives exactly the last call's arguments
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("x", 1, {object}) at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-2.a calls more than wait apart call fn once each
+ContractFailure: Contract debounce, rule DE-2, check DE-2.a: calls more than wait apart call fn once each
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-3.a a debounced method is called with its object as this
+ContractFailure: Contract debounce, rule DE-3, check DE-3.a: a debounced method is called with its object as this
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call view.onResize(640) at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-3.b fn is called with the this of the last call in the burst
+ContractFailure: Contract debounce, rule DE-3, check DE-3.b: fn is called with the this of the last call in the burst
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call first.m("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-4.a cancel() discards a pending call, and a later call starts a new burst
+ContractFailure: Contract debounce, rule DE-4, check DE-4.a: cancel() discards a pending call, and a later call starts a new burst
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-4.b cancel() with nothing pending does nothing
+ContractFailure: Contract debounce, rule DE-4, check DE-4.b: cancel() with nothing pending does nothing
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a.cancel() at 0 ms
+
+The implementation threw:
+  TypeError: debounced.cancel is not a function
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-5.a two debounced functions keep separate bursts
+ContractFailure: Contract debounce, rule DE-5, check DE-5.a: two debounced functions keep separate bursts
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-5.b two debounced functions over the same fn: cancelling one leaves the other
+ContractFailure: Contract debounce, rule DE-5, check DE-5.b: two debounced functions over the same fn: cancelling one leaves the other
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+
+The implementation threw:
+  ReferenceError: arguments is not defined
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  17:44:45
+   Duration  225ms (transform 65%, import 12%, tests 12%, setup 6%, worker 4%)
+
+JSON report written to .liquid/run-FqMHIZ/result.json
+
+FAIL: debounce 1.0.0 (working tree) against implementations/debounce/wild/react-scrollable-anchor: 0/10 checks passed.
