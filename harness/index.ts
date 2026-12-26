@@ -8,7 +8,7 @@
 
 import { test } from "vitest";
 import { StrictMode, act, createElement, version, type ReactElement, type RefCallback, type RefObject } from "react";
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import * as implementationModule from "liquid:implementation";
 
 export { createElement };
@@ -43,6 +43,8 @@ export function describeValue(value: unknown): string {
 export class Trace {
   readonly steps: string[] = [];
   readonly events: TraceEvent[] = [];
+  /** The react-dom/client entry points this check used, for the report's environment line. */
+  readonly roots = new Set<"createRoot" | "hydrateRoot">();
   private readonly expectations: Expectation[] = [];
 
   /** Adds a line to the input sequence shown in a failure report. */
@@ -131,16 +133,44 @@ export class Trace {
    */
   async mount(description: string, render: () => ReactElement): Promise<Mounted> {
     this.step(`mount in <StrictMode>: ${description}`);
+    return this.#start("createRoot", render, "");
+  }
+
+  /**
+   * Hydrates `serverMarkup`, the HTML a server render of `render()` would produce,
+   * with hydrateRoot inside <StrictMode>. Each recoverable error React reports, such
+   * as a hydration mismatch, is recorded under the probe "hydration" as
+   * `hydration error: <first line>`, so a check expects `t.expectProbe("hydration", [])`.
+   */
+  async hydrate(description: string, serverMarkup: string, render: () => ReactElement): Promise<Mounted> {
+    this.step(`the server markup is ${serverMarkup}`);
+    this.step(`hydrate in <StrictMode>: ${description}`);
+    return this.#start("hydrateRoot", render, serverMarkup);
+  }
+
+  async #start(kind: "createRoot" | "hydrateRoot", render: () => ReactElement, serverMarkup: string): Promise<Mounted> {
+    this.roots.add(kind);
     const container = document.createElement("div");
     document.body.append(container);
-    const root: Root = createRoot(container);
     let sentinelCalls = 0;
     const sentinel: RefCallback<HTMLElement> = () => {
       sentinelCalls++;
     };
     const tree = (element: ReactElement) =>
       createElement(StrictMode, null, element, createElement("i", { ref: sentinel, key: "liquid-sentinel" }));
-    await act(async () => root.render(tree(render())));
+    let root!: Root;
+    if (kind === "createRoot") {
+      root = createRoot(container);
+      await act(async () => root.render(tree(render())));
+    } else {
+      // The sentinel is part of the tree, so the server markup includes it too.
+      container.innerHTML = `${serverMarkup}<i></i>`;
+      const onRecoverableError = (error: unknown) =>
+        this.record("hydration", `hydration error: ${String((error as Error)?.message ?? error).split("\n")[0]}`);
+      await act(async () => {
+        root = hydrateRoot(container, tree(render()), { onRecoverableError });
+      });
+    }
     if (sentinelCalls !== 3) {
       throw new EnvironmentError(
         `Strict Mode did not double-invoke ref callbacks on mount (sentinel saw ${sentinelCalls} calls, expected 3). ` +
@@ -169,18 +199,18 @@ export class ContractFailure extends Error {
   name = "ContractFailure";
 }
 
-/** The environment line printed in every report. */
-export function environment(): string {
+/** The environment line printed in every report, naming the root entry points the check used. */
+export function environment(roots: ReadonlySet<string> = new Set(["createRoot"])): string {
   const agent = typeof navigator === "undefined" ? "" : navigator.userAgent;
   const dom = /jsdom/i.test(agent) ? "jsdom" : /happydom/i.test(agent) ? "happy-dom" : "unknown";
-  return `React ${version}, react-dom/client createRoot, <StrictMode>, development build, ${dom} DOM in Node ${process.versions.node}`;
+  return `React ${version}, react-dom/client ${[...roots].join(" and ") || "createRoot"}, <StrictMode>, development build, ${dom} DOM in Node ${process.versions.node}`;
 }
 
 function report(contract: string, checkId: string, title: string, trace: Trace, failed: Expectation[], thrown?: unknown): string {
   const rule = checkId.split(".")[0];
   const lines = [
     `Contract ${contract}, rule ${rule}, check ${checkId}: ${title}`,
-    `Environment: ${environment()}`,
+    `Environment: ${environment(trace.roots)}`,
     "",
     "Input sequence:",
     ...trace.steps.map((step, i) => `  ${i + 1}. ${step}`),

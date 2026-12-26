@@ -40,6 +40,7 @@ check("MR-2.a", "an object ref is cleared on detach", async (t) => {
 ```
 
 - `t.mount` renders in a fresh `react-dom/client` root inside `<StrictMode>` and records the step. It throws an environment error, never a pass, when Strict Mode does not double-invoke refs.
+- `t.hydrate(description, serverMarkup, render)` does the same with `hydrateRoot`, starting from `serverMarkup`, the HTML a server render would produce. React's recoverable errors, such as hydration mismatches, are recorded under the probe `hydration`, so a check expects `t.expectProbe("hydration", [])`. Failure reports name the roots a check used.
 - Probes (`objectRef`, `cleanupCallback`, `legacyCallback`) record every assignment and call. Add a probe to the harness when a second contract needs it; until then keep contract-specific probes in the contract's tests.
 - `t.act(description, action)` runs an action on a mounted tree inside React's `act()` and records it as a step: calling a returned function, advancing fake timers, dispatching an event.
 - `t.expect(label, expected, observed)` and `t.expectProbe(name, expected)` compare whole sequences. A failure reports the rule, the input sequence, each mismatch and the full observed log.

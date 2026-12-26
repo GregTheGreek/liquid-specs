@@ -1,6 +1,6 @@
 # isMounted
 
-Release: 1.0.0
+Release: 1.0.1
 
 `useIsMounted()` returns `false` on a component's first render and `true` once it has mounted. Apps use it to hold back markup that differs between the server and the browser, such as a connected wallet's address, until the component is on screen, so hydration does not mismatch.
 

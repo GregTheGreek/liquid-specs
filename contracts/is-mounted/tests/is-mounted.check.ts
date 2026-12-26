@@ -1,7 +1,6 @@
 // Checks for the isMounted contract. Expected values come from SPEC.md.
 
-import { StrictMode, useLayoutEffect } from "react";
-import { hydrateRoot, type Root } from "react-dom/client";
+import { useLayoutEffect } from "react";
 import { createElement, defineContract, implementation, type Trace } from "../../../harness/index.ts";
 
 type UseIsMounted = () => boolean;
@@ -48,21 +47,10 @@ check(
   "IM-1.c",
   "hydrating server markup starts false and does not mismatch",
   async (t) => {
-    const container = document.createElement("div");
-    container.innerHTML = "<span>false</span>";
-    document.body.append(container);
-    const errors: string[] = [];
-    t.step("the server markup is <span>false</span>");
-    let root!: Root;
-    await t.act("hydrateRoot in <StrictMode>: <Host name=A>", () => {
-      root = hydrateRoot(container, createElement(StrictMode, null, createElement(Host, { name: "A", t })), {
-        onRecoverableError: (error) => errors.push(String((error as Error)?.message ?? error).split("\n")[0]),
-      });
-    });
+    const mounted = await t.hydrate("<Host name=A>", "<span>false</span>", one(t));
     t.expect("A's first committed value", ["A: false"], first(t, "A"));
-    t.expect("hydration errors", ["none"], errors.length ? errors : ["none"]);
-    await t.act("unmount the root", () => root.unmount());
-    container.remove();
+    t.expectProbe("hydration", []);
+    await mounted.unmount();
   },
 );
 
