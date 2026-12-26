@@ -1,0 +1,21 @@
+Contract:       element-size 1.0.0 (2d8626411dec)
+Pinned:         1.0.0 (2d8626411dec)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/element-size/wild/mantine/liquid.adapter.ts (adapter for src/use-resize-observer.ts useElementSize)
+
+
+ RUN  v5.1.2 .liquid/element-size@2d8626411dec
+
+ ✓ contracts/element-size/tests/element-size.check.ts > ES-1.a the reported size is returned 28ms
+ ✓ contracts/element-size/tests/element-size.check.ts > ES-2.a a later size replaces the earlier one 3ms
+ ✓ contracts/element-size/tests/element-size.check.ts > ES-3.a the size follows the ref to a new element 4ms
+ ✓ contracts/element-size/tests/element-size.check.ts > ES-4.a nothing stays observed after unmount 2ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  17:49:12
+   Duration  487ms (environment 68%, import 12%, tests 11%, transform 5%, setup 2%, worker 1%)
+
+JSON report written to .liquid/run-hFGhHJ/result.json
+
+PASS: element-size 1.0.0 (2d8626411dec) against implementations/element-size/wild/mantine: 4/4 checks passed.

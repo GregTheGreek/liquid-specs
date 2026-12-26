@@ -1,0 +1,11 @@
+stdout | metamask-first-time-alert.test.ts > extension: A's late answer removes the first-time alert for B
+extension: after B's answer "0xB: first-time alert shown", after A's late answer "0xB: no alert"
+ ✓ metamask-first-time-alert.test.ts > extension: A's late answer removes the first-time alert for B 526ms
+stdout | metamask-first-time-alert.test.ts > control: the mobile copy keeps the alert
+mobile: after B's answer "0xB: first-time alert shown", after A's late answer "0xB: first-time alert shown"
+ ✓ metamask-first-time-alert.test.ts > control: the mobile copy keeps the alert 515ms
+stdout | konva-use-image.test.ts > an earlier image that finishes decoding last replaces the current one for good
+renders: A: loading -, B: loading -, B: loaded 2×1, B: loaded 1×1
+ ✓ konva-use-image.test.ts > an earlier image that finishes decoding last replaces the current one for good 420ms
+ Test Files  2 passed (2)
+      Tests  3 passed (3)

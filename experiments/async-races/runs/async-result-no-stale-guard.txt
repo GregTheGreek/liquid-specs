@@ -1,0 +1,174 @@
+Contract:       async-result 1.0.0 (cbc981bc6770)
+Pinned:         1.0.0 (cbc981bc6770)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/async-result/no-stale-guard/index.ts export useAsyncResult
+
+
+ RUN  v5.1.2 .liquid/async-result@cbc981bc6770
+
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-1.a pending until the request resolves, then its value 20ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-1.b pending until the request rejects, then its error 4ms
+ × contracts/async-result/tests/async-result.check.ts > AR-2.a an old request that resolves last does not replace the current value 9ms
+   → Contract async-result, rule AR-2, check AR-2.a: an old request that resolves last does not replace the current value
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host token=ETH>
+  2. rerender: <Host token=USDC>
+  3. the USDC request resolves with 1.00
+  4. the ETH request resolves with 3200
+  5. unmount the root
+
+Mismatch in commits after the ETH request resolves:
+  expected: (nothing)
+  observed: USDC: success 3200
+
+Full observed log:
+  1. ETH: pending
+  2. USDC: pending
+  3. USDC: success 1.00
+  4. USDC: success 3200
+ × contracts/async-result/tests/async-result.check.ts > AR-2.b an old request that resolves while the new one is pending is not reported 5ms
+   → Contract async-result, rule AR-2, check AR-2.b: an old request that resolves while the new one is pending is not reported
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host token=ETH>
+  2. rerender: <Host token=USDC>
+  3. the ETH request resolves with 3200
+  4. the USDC request resolves with 1.00
+  5. unmount the root
+
+Mismatch in last committed result after ETH resolves:
+  expected: USDC: pending
+  observed: USDC: success 3200
+
+Full observed log:
+  1. ETH: pending
+  2. USDC: pending
+  3. USDC: success 3200
+  4. USDC: success 1.00
+ × contracts/async-result/tests/async-result.check.ts > AR-2.c an old request that rejects last does not replace the current value 3ms
+   → Contract async-result, rule AR-2, check AR-2.c: an old request that rejects last does not replace the current value
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host token=ETH>
+  2. rerender: <Host token=USDC>
+  3. the USDC request resolves with 1.00
+  4. the ETH request rejects with "offline"
+  5. unmount the root
+
+Mismatch in commits after the ETH request rejects:
+  expected: (nothing)
+  observed: USDC: error offline
+
+Full observed log:
+  1. ETH: pending
+  2. USDC: pending
+  3. USDC: success 1.00
+  4. USDC: error offline
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-3.a new deps are pending once their render settles, even after the old request succeeded 4ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-4.a rerendering with the same deps keeps the result and does not call load 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/async-result/tests/async-result.check.ts > AR-2.a an old request that resolves last does not replace the current value
+ContractFailure: Contract async-result, rule AR-2, check AR-2.a: an old request that resolves last does not replace the current value
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host token=ETH>
+  2. rerender: <Host token=USDC>
+  3. the USDC request resolves with 1.00
+  4. the ETH request resolves with 3200
+  5. unmount the root
+
+Mismatch in commits after the ETH request resolves:
+  expected: (nothing)
+  observed: USDC: success 3200
+
+Full observed log:
+  1. ETH: pending
+  2. USDC: pending
+  3. USDC: success 1.00
+  4. USDC: success 3200
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  contracts/async-result/tests/async-result.check.ts > AR-2.b an old request that resolves while the new one is pending is not reported
+ContractFailure: Contract async-result, rule AR-2, check AR-2.b: an old request that resolves while the new one is pending is not reported
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host token=ETH>
+  2. rerender: <Host token=USDC>
+  3. the ETH request resolves with 3200
+  4. the USDC request resolves with 1.00
+  5. unmount the root
+
+Mismatch in last committed result after ETH resolves:
+  expected: USDC: pending
+  observed: USDC: success 3200
+
+Full observed log:
+  1. ETH: pending
+  2. USDC: pending
+  3. USDC: success 3200
+  4. USDC: success 1.00
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  contracts/async-result/tests/async-result.check.ts > AR-2.c an old request that rejects last does not replace the current value
+ContractFailure: Contract async-result, rule AR-2, check AR-2.c: an old request that rejects last does not replace the current value
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host token=ETH>
+  2. rerender: <Host token=USDC>
+  3. the USDC request resolves with 1.00
+  4. the ETH request rejects with "offline"
+  5. unmount the root
+
+Mismatch in commits after the ETH request rejects:
+  expected: (nothing)
+  observed: USDC: error offline
+
+Full observed log:
+  1. ETH: pending
+  2. USDC: pending
+  3. USDC: success 1.00
+  4. USDC: error offline
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  17:49:04
+   Duration  519ms (environment 57%, transform 19%, tests 12%, import 9%, setup 2%, worker 1%)
+
+JSON report written to .liquid/run-FxyX8n/result.json
+
+FAIL: async-result 1.0.0 (cbc981bc6770) against implementations/async-result/no-stale-guard: 4/7 checks passed.

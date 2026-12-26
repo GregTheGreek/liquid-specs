@@ -1,0 +1,25 @@
+Contract:       image-status 1.0.0 (cbc981bc6770)
+Pinned:         1.0.0 (cbc981bc6770)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/image-status/wild/rsuite/liquid.adapter.ts (adapter for src/useImage.ts useImageStatus)
+
+
+ RUN  v5.1.2 .liquid/image-status@cbc981bc6770
+
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-1.a loading until the image loads, then loaded 23ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-1.b loading until the image fails, then failed 3ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-2.a an old image that fails after the new one loaded does not change the status 4ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-2.b an old image that loads while the new one is pending does not change the status 2ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-2.c an old image whose decode finishes after the src changed does not change the status 2ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-3.a a new src is loading once its render settles, even after the old one loaded 2ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-3.b a new src is loading once its render settles, even after the old one failed 1ms
+ ✓ contracts/image-status/tests/image-status.check.ts > IS-4.a rerendering with the same src keeps the status and requests nothing 1ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:49:02
+   Duration  523ms (environment 56%, transform 21%, tests 10%, import 9%, setup 3%, worker 1%)
+
+JSON report written to .liquid/run-I9NQho/result.json
+
+PASS: image-status 1.0.0 (cbc981bc6770) against implementations/image-status/wild/rsuite: 8/8 checks passed.

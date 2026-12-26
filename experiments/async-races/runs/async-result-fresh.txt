@@ -1,0 +1,24 @@
+Contract:       async-result 1.0.0 (cbc981bc6770)
+Pinned:         1.0.0 (cbc981bc6770)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/async-result/fresh/index.ts export useAsyncResult
+
+
+ RUN  v5.1.2 .liquid/async-result@cbc981bc6770
+
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-1.a pending until the request resolves, then its value 25ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-1.b pending until the request rejects, then its error 4ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-2.a an old request that resolves last does not replace the current value 7ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-2.b an old request that resolves while the new one is pending is not reported 4ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-2.c an old request that rejects last does not replace the current value 4ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-3.a new deps are pending once their render settles, even after the old request succeeded 3ms
+ ✓ contracts/async-result/tests/async-result.check.ts > AR-4.a rerendering with the same deps keeps the result and does not call load 3ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  17:49:03
+   Duration  586ms (environment 54%, transform 21%, tests 11%, import 9%, setup 3%, worker 2%)
+
+JSON report written to .liquid/run-IIij3t/result.json
+
+PASS: async-result 1.0.0 (cbc981bc6770) against implementations/async-result/fresh: 7/7 checks passed.

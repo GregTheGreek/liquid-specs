@@ -1,0 +1,31 @@
+{
+  "contract": "image-status",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "cbc981bc6770ace8141c350bf1734e7889740f24"
+  },
+  "implementation": {
+    "file": "src/useImage.ts",
+    "export": "useImageStatus",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/rsuite/rsuite",
+    "path": "src/Avatar/useImage.ts",
+    "commit": "0e0d14e358b15c619844ec0a2fbf777bac532f7e",
+    "license": "MIT",
+    "stars": 8702,
+    "patches": [
+      {
+        "from": "import { useEventCallback, useIsomorphicLayoutEffect } from '@/internals/hooks';",
+        "to": "import { useLayoutEffect as useIsomorphicLayoutEffect } from 'react';\n// patched: rsuite's useEventCallback returns a stable function that calls fn if given; the adapter passes no onError, so it is a stable no-op\nconst ignoreError = (..._args: unknown[]) => undefined;\nconst useEventCallback = (_fn?: unknown) => ignoreError;"
+      }
+    ]
+  }
+}
