@@ -4,7 +4,7 @@
   "source": {
     "repository": "https://github.com/GregTheGreek/liquid-specs",
     "directory": ".",
-    "revision": "UNRELEASED"
+    "revision": "16da4a90b21104eca9fc34c5ccbdd989faaf1282"
   },
   "implementation": {
     "file": "src/util.js",

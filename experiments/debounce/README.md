@@ -97,14 +97,14 @@ Nothing else needed to change: rule and check IDs, the release table, `--latest`
 
 ## Reproduce
 
-Nothing here is committed, so records pin `"revision": "UNRELEASED"` and run with `--worktree`. Committing the release means replacing that with the release commit.
+Records pin the release commit of debounce 1.0.0, 16da4a9.
 
 ```sh
 npm ci
 (cd implementations/debounce/npm && npm ci --ignore-scripts --legacy-peer-deps)
 node scripts/fetch-wild.mjs debounce/
 for d in implementations/debounce/{fresh,naive-arrow,naive-shared-timer} implementations/debounce/npm/*/ implementations/debounce/wild/*/; do
-  [ -f $d/liquid.json ] && node scripts/verify.mjs $d --worktree 2>&1 | tail -1
+  [ -f $d/liquid.json ] && node scripts/verify.mjs $d 2>&1 | tail -1
 done
 ```
 
