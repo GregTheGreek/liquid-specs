@@ -31,4 +31,4 @@ Pull coverage updates (minor) and conflict fixes (patch) for the contract's curr
 
 ## When authoring a contract here
 
-Follow CONTRIBUTING.md. Derive expected values from SPEC.md, not from an implementation. Run `npm run typecheck` and the verifier with `--worktree` against at least one passing implementation and one plausible broken one before committing a release.
+Follow the steps in NEW-CONTRACT.md and the convention in CONTRIBUTING.md. Derive expected values from SPEC.md, not from an implementation. Run `npm run typecheck` and the verifier with `--worktree` against at least one passing implementation and one plausible broken one before committing a release.

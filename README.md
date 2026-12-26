@@ -4,6 +4,8 @@ Behaviour contracts for small utilities. A contract is a readable SPEC.md with s
 
 This is an experiment. Nothing in the idea is React-specific; the contracts so far cover React hooks because that is where it was tried first, so the harness and verifier are React-only for now.
 
+**Want to spec a utility?** Hand your coding agent the prompt in [NEW-CONTRACT.md](NEW-CONTRACT.md).
+
 | Path | Contents |
 | --- | --- |
 | `contracts/` | Nine contracts: `merge-refs`, `latest-callback`, `debounced-callback`, `media-query`, `interval`, `local-storage-state`, `element-size`, `is-mounted`, `previous-render` |

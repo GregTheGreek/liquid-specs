@@ -13,7 +13,7 @@ contracts/<contract-id>/
 
 Nothing else goes in the directory. Implementations, including examples, live outside it (here under `implementations/<contract-id>/`; public code under `implementations/<contract-id>/wild/`, fetched by `scripts/fetch-wild.mjs`). The verifier runs only the contract named in a tracking record.
 
-**SPEC.md** starts with a `Release: x.y.z` line, which the verifier prints. Then give the purpose, the public operation and its valid inputs, the rules, what you leave open, examples, supported environments and what the checks cover and miss. Write each rule as something a caller can observe. Leave storage, scheduling and internal structure open unless they are the guarantee.
+**SPEC.md** starts with a `# camelCaseName` title (the operation's name without `use`, such as `# previousRender`) and a `Release: x.y.z` line, which the verifier prints. Then give the purpose, the public operation and its valid inputs, the rules, what you leave open, examples, supported environments and what the checks cover and miss. When the same utility name means something else in other code, add a "Not this contract" section naming those meanings. Write each rule as something a caller can observe. Leave storage, scheduling and internal structure open unless they are the guarantee.
 
 **Rule IDs** are a short contract prefix and a number, such as `MR-3`. Never reuse or renumber an ID. A retired rule keeps its row and says it is retired.
 
@@ -58,6 +58,7 @@ A team adopts a contract for the behaviour it wanted at the time, and that does 
 | --- | --- | --- |
 | New check for an existing rule, or clearer wording | Minor (1.0.0 → 1.1.0), a **coverage update** | Pull it. Run it against unchanged source; a failure is a defect the old checks missed |
 | Check fixed to match SPEC text after a contract conflict | Patch | Pull it. Rerun; a failure that disappears was a false failure |
+| SPEC text fixed to match what the checks already observe, after a contract conflict | Patch | Pull it. Nothing changes in outcomes |
 | Harness fix that changes no outcome | Patch | Pull it when convenient; nothing to do |
 | New rule, or a different outcome for a valid input | Major, an **obligation change** | Ignore it. Adopt it only as a deliberate choice, like a new contract |
 
@@ -79,7 +80,7 @@ A team commits `liquid.json` next to its implementation:
 }
 ```
 
-Paths are relative to the record. Add `"runner": { "vitestConfig": "<path to the app's vitest config>" }` to run the checks with the application's own Vitest and config instead of this repository's (see below). Set `adapter` to a file that exports the contract's operation when the local code uses another name or argument shape. An adapter only translates names and arguments. It cannot add behaviour, catch errors or skip checks.
+Paths are relative to the record. Public copies under `wild/` also carry an `origin` block (repository, path, commit, license, stars, patches) and always use a `liquid.adapter.ts`, even a plain re-export, so the downloaded file stays unmodified. `scripts/fetch-wild.mjs [filter]` downloads them; the filter matches any part of the folder path (such as `interval/`), and `implementation.file` must keep the upstream file name. `source.repository` is the contract repository's URL; records in this repository say `local, no remote` because they pin commits of the same checkout. Add `"runner": { "vitestConfig": "<path to the app's vitest config>" }` to run the checks with the application's own Vitest and config instead of this repository's (see below). Set `adapter` to a file that exports the contract's operation when the local code uses another name or argument shape. An adapter only translates names and arguments. It cannot add behaviour, catch errors or skip checks.
 
 ## Running checks
 
