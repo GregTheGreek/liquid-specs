@@ -21,6 +21,7 @@ This is an experiment. Nothing in the idea is React-specific; the contracts so f
 | `experiments/006-crypto/` | [Crypto frontends: a polling leak in Uniswap's web app and a storage overwrite in Solana wallet-adapter](experiments/006-crypto/README.md) |
 | `experiments/007-is-mounted/` | [useIsMounted in RainbowKit, ConnectKit and Uniswap: all pass; same-named hooks answer different questions](experiments/007-is-mounted/README.md) |
 | `experiments/008-use-previous/` | [usePrevious in ConnectKit, Uniswap and CoW Swap: two meanings, and a latent render-time write in ConnectKit](experiments/008-use-previous/README.md) |
+| `experiments/009-click-outside/` | [useOnClickOutside in seven public copies: Primer calls twice per tap, and three copies call with no element attached](experiments/009-click-outside/README.md) |
 | `CONTRIBUTING.md`, `AGENTS.md` | The contract convention and plain instructions for coding agents |
 
 ```sh

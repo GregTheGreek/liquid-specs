@@ -1,0 +1,26 @@
+{
+  "contract": "click-outside",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "7ee6220a9b087f27cd546b9b863aa81156cdd555"
+  },
+  "implementation": {
+    "file": "src/useOnClickOutside.ts",
+    "export": "useOnClickOutside",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/primer/brand",
+    "path": "packages/react/src/hooks/useOnClickOutside.ts",
+    "commit": "d00ead5b08f6c54c9f47df8a4b1059f8bbfa9ff4",
+    "license": "MIT",
+    "stars": 151,
+    "patches": []
+  }
+}

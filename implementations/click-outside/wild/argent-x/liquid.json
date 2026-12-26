@@ -1,0 +1,26 @@
+{
+  "contract": "click-outside",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "7ee6220a9b087f27cd546b9b863aa81156cdd555"
+  },
+  "implementation": {
+    "file": "src/useOnClickOutside.ts",
+    "export": "useOnClickOutside",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/argentlabs/argent-x",
+    "path": "packages/extension/src/ui/services/useOnClickOutside.ts",
+    "commit": "e3545daa417d6b60332b6112816d5e3b13c34358",
+    "license": "NOASSERTION",
+    "stars": 640,
+    "patches": []
+  }
+}

@@ -1,0 +1,36 @@
+
+ RUN  v5.1.2 /tmp/cold/experiments/009-click-outside/verify
+
+stdout | no-element.test.ts > sushiswap: two presses while the modal renders nothing call onClose 2 times
+sushiswap: 2 calls
+
+stdout | no-element.test.ts > argent-x: two presses while the modal renders nothing call onClose 2 times
+argent-x: 2 calls
+
+stdout | no-element.test.ts > uniswap-utilities: two presses while the modal renders nothing call onClose 2 times
+uniswap-utilities: 2 calls
+
+stdout | no-element.test.ts > metabase (control): two presses while the modal renders nothing call onClose 0 times
+metabase (control): 0 calls
+
+ ✓ no-element.test.ts > sushiswap: two presses while the modal renders nothing call onClose 2 times 18ms
+ ✓ no-element.test.ts > argent-x: two presses while the modal renders nothing call onClose 2 times 4ms
+ ✓ no-element.test.ts > uniswap-utilities: two presses while the modal renders nothing call onClose 2 times 3ms
+ ✓ no-element.test.ts > metabase (control): two presses while the modal renders nothing call onClose 0 times 3ms
+stdout | tap-twice.test.ts > Primer Brand: one tap outside calls the handler twice
+primer-brand: 2 calls for one tap
+
+stdout | tap-twice.test.ts > control: usehooks-ts calls the handler once for the same tap
+usehooks-ts: 1 calls for one tap
+
+ ✓ tap-twice.test.ts > Primer Brand: one tap outside calls the handler twice 19ms
+ ✓ tap-twice.test.ts > control: usehooks-ts calls the handler once for the same tap 3ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  17:31:29
+   Duration  1.08s (environment 68%, transform 13%, import 11%, tests 6%, worker 1%)
+
+    Isolate  2 workers spawned · ~396ms startup each (spawn + environment, per file)
+             at least ~396ms faster with isolate: false — reuses workers across files instead of one per file
+

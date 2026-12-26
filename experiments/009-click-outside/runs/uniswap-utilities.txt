@@ -1,0 +1,118 @@
+Contract:       click-outside 1.0.0 (7ee6220a9b08)
+Pinned:         1.0.0 (7ee6220a9b08)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/click-outside/wild/uniswap-utilities/liquid.adapter.ts (adapter for src/hooks.ts useOnClickOutside)
+
+
+ RUN  v5.1.2 /tmp/cold/.liquid/click-outside@7ee6220a9b08
+
+ ✓ contracts/click-outside/tests/click-outside.check.ts > OC-1.a each mouse press outside calls the handler once 21ms
+ ✓ contracts/click-outside/tests/click-outside.check.ts > OC-1.b a tap outside calls the handler once 3ms
+ ✓ contracts/click-outside/tests/click-outside.check.ts > OC-2.a mouse presses on the element and its descendant do not call the handler 6ms
+ ✓ contracts/click-outside/tests/click-outside.check.ts > OC-2.b a tap on a descendant does not call the handler 3ms
+ ✓ contracts/click-outside/tests/click-outside.check.ts > OC-3.a a press after a new handler commits calls the new handler 5ms
+ ✓ contracts/click-outside/tests/click-outside.check.ts > OC-4.a presses after unmount do not call the handler 2ms
+ ✓ contracts/click-outside/tests/click-outside.check.ts > OC-5.a a press is judged against the element the ref holds after it moves 3ms
+ ✓ contracts/click-outside/tests/click-outside.check.ts > OC-5.b a press is judged against an element attached after mount 3ms
+ × contracts/click-outside/tests/click-outside.check.ts > OC-6.a presses before any element is attached do not call the handler 7ms
+   → Contract click-outside, rule OC-6, check OC-6.a: presses before any element is attached do not call the handler
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host handler=A>
+  2. press 1: a mouse press on #page
+  3. press 2: a tap on #page
+  4. unmount the root
+
+Mismatch in calls:
+  expected: (nothing)
+  observed: handler A during press 1, handler A during press 2
+
+Full observed log:
+  1. handler A during press 1
+  2. handler A during press 2
+ × contracts/click-outside/tests/click-outside.check.ts > OC-6.b presses after the element is removed do not call the handler 4ms
+   → Contract click-outside, rule OC-6, check OC-6.b: presses after the element is removed do not call the handler
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host handler=A><div id="menu" ref><span id="menu-item"/></div>
+  2. rerender: <Host handler=A>
+  3. press 1: a mouse press on #page
+  4. press 2: a tap on #page
+  5. unmount the root
+
+Mismatch in calls:
+  expected: (nothing)
+  observed: handler A during press 1, handler A during press 2
+
+Full observed log:
+  1. handler A during press 1
+  2. handler A during press 2
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/click-outside/tests/click-outside.check.ts > OC-6.a presses before any element is attached do not call the handler
+ContractFailure: Contract click-outside, rule OC-6, check OC-6.a: presses before any element is attached do not call the handler
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host handler=A>
+  2. press 1: a mouse press on #page
+  3. press 2: a tap on #page
+  4. unmount the root
+
+Mismatch in calls:
+  expected: (nothing)
+  observed: handler A during press 1, handler A during press 2
+
+Full observed log:
+  1. handler A during press 1
+  2. handler A during press 2
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  contracts/click-outside/tests/click-outside.check.ts > OC-6.b presses after the element is removed do not call the handler
+ContractFailure: Contract click-outside, rule OC-6, check OC-6.b: presses after the element is removed do not call the handler
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host handler=A><div id="menu" ref><span id="menu-item"/></div>
+  2. rerender: <Host handler=A>
+  3. press 1: a mouse press on #page
+  4. press 2: a tap on #page
+  5. unmount the root
+
+Mismatch in calls:
+  expected: (nothing)
+  observed: handler A during press 1, handler A during press 2
+
+Full observed log:
+  1. handler A during press 1
+  2. handler A during press 2
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  17:32:34
+   Duration  497ms (environment 65%, tests 17%, import 11%, transform 4%, setup 2%, worker 1%)
+
+JSON report written to /tmp/cold/.liquid/run-BM1ZY7/result.json
+
+FAIL: click-outside 1.0.0 (7ee6220a9b08) against implementations/click-outside/wild/uniswap-utilities: 8/10 checks passed.
