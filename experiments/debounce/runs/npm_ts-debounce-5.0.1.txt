@@ -1,0 +1,27 @@
+Contract:       debounce 1.0.0 (working tree)
+Pinned:         1.0.0 (UNRELEASED)
+Requires:       nothing from the application
+Implementation: implementations/debounce/npm/ts-debounce-5.0.1/index.ts export debounce
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-specs
+
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-1.a a burst calls fn once, wait ms after the last call, with its arguments 3ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-1.b a burst longer than wait still gives one call 0ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-1.c fn receives exactly the last call's arguments 0ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-2.a calls more than wait apart call fn once each 0ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-3.a a debounced method is called with its object as this 0ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-3.b fn is called with the this of the last call in the burst 0ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-4.a cancel() discards a pending call, and a later call starts a new burst 0ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-4.b cancel() with nothing pending does nothing 0ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-5.a two debounced functions keep separate bursts 1ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-5.b two debounced functions over the same fn: cancelling one leaves the other 0ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  17:44:38
+   Duration  231ms (transform 61%, import 23%, tests 7%, setup 6%, worker 3%)
+
+JSON report written to .liquid/run-QpWhf4/result.json
+
+PASS: debounce 1.0.0 (working tree) against implementations/debounce/npm/ts-debounce-5.0.1: 10/10 checks passed.

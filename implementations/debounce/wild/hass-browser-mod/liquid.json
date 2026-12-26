@@ -1,0 +1,32 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/helpers.ts",
+    "export": "debounce",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "dom": "happy-dom"
+  },
+  "origin": {
+    "repository": "https://github.com/thomasloven/hass-browser_mod",
+    "path": "js/helpers.ts",
+    "commit": "7bb1f68085fbd7b456fd57f69e01b5fffe67b46e",
+    "license": "MIT",
+    "stars": 1870,
+    "patches": [
+      {
+        "from": "import { Unpromise } from \"@watchable/unpromise\";",
+        "to": "// import { Unpromise } from \"@watchable/unpromise\";  (removed by Liquid Specs: not used by debounce, and not installed here)",
+        "why": "not used by debounce, and not installed here"
+      }
+    ],
+    "note": "Calls window.setTimeout, so it runs in happy-dom"
+  }
+}

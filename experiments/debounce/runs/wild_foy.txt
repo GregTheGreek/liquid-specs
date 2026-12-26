@@ -1,0 +1,341 @@
+Contract:       debounce 1.0.0 (working tree)
+Pinned:         1.0.0 (UNRELEASED)
+Requires:       nothing from the application
+Implementation: implementations/debounce/wild/foy/src/utils.ts export debounce
+
+
+ RUN  v5.1.2 /home/user/workspace/liquid-specs
+
+ × contracts/debounce/tests/debounce.check.ts > DE-1.a a burst calls fn once, wait ms after the last call, with its arguments 6ms
+   → Contract debounce, rule DE-1, check DE-1.a: a burst calls fn once, wait ms after the last call, with its arguments
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+  2. advance timers by 50 ms
+  3. call a("b") at 50 ms
+  4. advance timers by 50 ms
+  5. call a("c") at 100 ms
+  6. advance timers by 99 ms
+  7. advance timers by 1 ms
+  8. advance timers by 500 ms
+
+Mismatch in calls by 199 ms:
+  expected: (nothing)
+  observed: fn("a") at 100 ms, fn("b") at 150 ms
+
+Mismatch in calls:
+  expected: fn("c") at 200 ms
+  observed: fn("a") at 100 ms, fn("b") at 150 ms, fn("c") at 200 ms
+
+Full observed log:
+  1. fn("a") at 100 ms
+  2. fn("b") at 150 ms
+  3. fn("c") at 200 ms
+ × contracts/debounce/tests/debounce.check.ts > DE-1.b a burst longer than wait still gives one call 1ms
+   → Contract debounce, rule DE-1, check DE-1.b: a burst longer than wait still gives one call
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+  2. advance timers by 90 ms
+  3. call a("b") at 90 ms
+  4. advance timers by 90 ms
+  5. call a("c") at 180 ms
+  6. advance timers by 90 ms
+  7. call a("d") at 270 ms
+  8. advance timers by 99 ms
+  9. advance timers by 501 ms
+
+Mismatch in calls by 369 ms:
+  expected: (nothing)
+  observed: fn("a") at 100 ms, fn("b") at 190 ms, fn("c") at 280 ms
+
+Mismatch in calls:
+  expected: fn("d") at 370 ms
+  observed: fn("a") at 100 ms, fn("b") at 190 ms, fn("c") at 280 ms, fn("d") at 370 ms
+
+Full observed log:
+  1. fn("a") at 100 ms
+  2. fn("b") at 190 ms
+  3. fn("c") at 280 ms
+  4. fn("d") at 370 ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-1.c fn receives exactly the last call's arguments 0ms
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-2.a calls more than wait apart call fn once each 0ms
+ × contracts/debounce/tests/debounce.check.ts > DE-3.a a debounced method is called with its object as this 1ms
+   → Contract debounce, rule DE-3, check DE-3.a: a debounced method is called with its object as this
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call view.onResize(640) at 0 ms
+  2. advance timers by 600 ms
+
+Mismatch in calls:
+  expected: fn(640) with this = view at 100 ms
+  observed: fn(640) with this = object at 100 ms
+
+Full observed log:
+  1. fn(640) with this = object at 100 ms
+ × contracts/debounce/tests/debounce.check.ts > DE-3.b fn is called with the this of the last call in the burst 1ms
+   → Contract debounce, rule DE-3, check DE-3.b: fn is called with the this of the last call in the burst
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call first.m("a") at 0 ms
+  2. advance timers by 50 ms
+  3. call second.m("b") at 50 ms
+  4. advance timers by 600 ms
+
+Mismatch in calls:
+  expected: fn("b") with this = second at 150 ms
+  observed: fn("a") with this = object at 100 ms, fn("b") with this = object at 150 ms
+
+Full observed log:
+  1. fn("a") with this = object at 100 ms
+  2. fn("b") with this = object at 150 ms
+ × contracts/debounce/tests/debounce.check.ts > DE-4.a cancel() discards a pending call, and a later call starts a new burst 0ms
+   → Contract debounce, rule DE-4, check DE-4.a: cancel() discards a pending call, and a later call starts a new burst
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+  2. advance timers by 50 ms
+  3. call a.cancel() at 50 ms
+
+The implementation threw:
+  TypeError: debounced.cancel is not a function
+
+Full observed log:
+ × contracts/debounce/tests/debounce.check.ts > DE-4.b cancel() with nothing pending does nothing 0ms
+   → Contract debounce, rule DE-4, check DE-4.b: cancel() with nothing pending does nothing
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a.cancel() at 0 ms
+
+The implementation threw:
+  TypeError: debounced.cancel is not a function
+
+Full observed log:
+ ✓ contracts/debounce/tests/debounce.check.ts > DE-5.a two debounced functions keep separate bursts 0ms
+ × contracts/debounce/tests/debounce.check.ts > DE-5.b two debounced functions over the same fn: cancelling one leaves the other 1ms
+   → Contract debounce, rule DE-5, check DE-5.b: two debounced functions over the same fn: cancelling one leaves the other
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+  2. advance timers by 50 ms
+  3. call b("b") at 50 ms
+  4. advance timers by 10 ms
+  5. call a.cancel() at 60 ms
+
+The implementation threw:
+  TypeError: debounced.cancel is not a function
+
+Full observed log:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-1.a a burst calls fn once, wait ms after the last call, with its arguments
+ContractFailure: Contract debounce, rule DE-1, check DE-1.a: a burst calls fn once, wait ms after the last call, with its arguments
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+  2. advance timers by 50 ms
+  3. call a("b") at 50 ms
+  4. advance timers by 50 ms
+  5. call a("c") at 100 ms
+  6. advance timers by 99 ms
+  7. advance timers by 1 ms
+  8. advance timers by 500 ms
+
+Mismatch in calls by 199 ms:
+  expected: (nothing)
+  observed: fn("a") at 100 ms, fn("b") at 150 ms
+
+Mismatch in calls:
+  expected: fn("c") at 200 ms
+  observed: fn("a") at 100 ms, fn("b") at 150 ms, fn("c") at 200 ms
+
+Full observed log:
+  1. fn("a") at 100 ms
+  2. fn("b") at 150 ms
+  3. fn("c") at 200 ms
+ ❯ harness/plain.ts:138:36
+    136|       }
+    137|       const failed = trace.failures();
+    138|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    139|     });
+    140|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-1.b a burst longer than wait still gives one call
+ContractFailure: Contract debounce, rule DE-1, check DE-1.b: a burst longer than wait still gives one call
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+  2. advance timers by 90 ms
+  3. call a("b") at 90 ms
+  4. advance timers by 90 ms
+  5. call a("c") at 180 ms
+  6. advance timers by 90 ms
+  7. call a("d") at 270 ms
+  8. advance timers by 99 ms
+  9. advance timers by 501 ms
+
+Mismatch in calls by 369 ms:
+  expected: (nothing)
+  observed: fn("a") at 100 ms, fn("b") at 190 ms, fn("c") at 280 ms
+
+Mismatch in calls:
+  expected: fn("d") at 370 ms
+  observed: fn("a") at 100 ms, fn("b") at 190 ms, fn("c") at 280 ms, fn("d") at 370 ms
+
+Full observed log:
+  1. fn("a") at 100 ms
+  2. fn("b") at 190 ms
+  3. fn("c") at 280 ms
+  4. fn("d") at 370 ms
+ ❯ harness/plain.ts:138:36
+    136|       }
+    137|       const failed = trace.failures();
+    138|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    139|     });
+    140|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-3.a a debounced method is called with its object as this
+ContractFailure: Contract debounce, rule DE-3, check DE-3.a: a debounced method is called with its object as this
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call view.onResize(640) at 0 ms
+  2. advance timers by 600 ms
+
+Mismatch in calls:
+  expected: fn(640) with this = view at 100 ms
+  observed: fn(640) with this = object at 100 ms
+
+Full observed log:
+  1. fn(640) with this = object at 100 ms
+ ❯ harness/plain.ts:138:36
+    136|       }
+    137|       const failed = trace.failures();
+    138|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    139|     });
+    140|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-3.b fn is called with the this of the last call in the burst
+ContractFailure: Contract debounce, rule DE-3, check DE-3.b: fn is called with the this of the last call in the burst
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call first.m("a") at 0 ms
+  2. advance timers by 50 ms
+  3. call second.m("b") at 50 ms
+  4. advance timers by 600 ms
+
+Mismatch in calls:
+  expected: fn("b") with this = second at 150 ms
+  observed: fn("a") with this = object at 100 ms, fn("b") with this = object at 150 ms
+
+Full observed log:
+  1. fn("a") with this = object at 100 ms
+  2. fn("b") with this = object at 150 ms
+ ❯ harness/plain.ts:138:36
+    136|       }
+    137|       const failed = trace.failures();
+    138|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    139|     });
+    140|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-4.a cancel() discards a pending call, and a later call starts a new burst
+ContractFailure: Contract debounce, rule DE-4, check DE-4.a: cancel() discards a pending call, and a later call starts a new burst
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+  2. advance timers by 50 ms
+  3. call a.cancel() at 50 ms
+
+The implementation threw:
+  TypeError: debounced.cancel is not a function
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-4.b cancel() with nothing pending does nothing
+ContractFailure: Contract debounce, rule DE-4, check DE-4.b: cancel() with nothing pending does nothing
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a.cancel() at 0 ms
+
+The implementation threw:
+  TypeError: debounced.cancel is not a function
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  contracts/debounce/tests/debounce.check.ts > DE-5.b two debounced functions over the same fn: cancelling one leaves the other
+ContractFailure: Contract debounce, rule DE-5, check DE-5.b: two debounced functions over the same fn: cancelling one leaves the other
+Environment: Node 26.15.1, no DOM, no React
+
+Input sequence:
+  1. call a("a") at 0 ms
+  2. advance timers by 50 ms
+  3. call b("b") at 50 ms
+  4. advance timers by 10 ms
+  5. call a.cancel() at 60 ms
+
+The implementation threw:
+  TypeError: debounced.cancel is not a function
+
+Full observed log:
+ ❯ harness/plain.ts:135:15
+    133|       } catch (error) {
+    134|         if (error instanceof EnvironmentError) throw error;
+    135|         throw new ContractFailure(report(contract, checkId, title, tra…
+       |               ^
+    136|       }
+    137|       const failed = trace.failures();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 3 passed (10)
+   Start at  17:44:40
+   Duration  204ms (transform 64%, tests 13%, import 12%, setup 7%, worker 4%)
+
+JSON report written to .liquid/run-kFLTUT/result.json
+
+FAIL: debounce 1.0.0 (working tree) against implementations/debounce/wild/foy: 3/10 checks passed.

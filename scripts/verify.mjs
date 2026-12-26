@@ -11,10 +11,12 @@
 // so later edits to either cannot change what a pin means. It works offline and never
 // writes to the implementation directory.
 //
-// The checks run on the application's own React: the verifier resolves react and
-// react-dom from the implementation directory the way Node would for the app's code,
-// and sends every react and react-dom import, from the harness and the implementation
-// alike, to that one copy. The verifier brings only Vitest and a DOM (happy-dom).
+// The checks run on the application's own copies of the packages the SPEC's `Requires:`
+// line names (react and react-dom when it has none, as every React contract does): the
+// verifier resolves them from the implementation directory the way Node would for the
+// app's code, and sends every import of them, from the harness and the implementation
+// alike, to that one copy. A contract that requires nothing needs nothing installed.
+// The verifier brings only Vitest and a DOM (happy-dom).
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -97,7 +99,14 @@ if (worktree) {
   revisionLabel = sha.slice(0, 12);
 }
 
-// Resolve React the way the application's own code would, starting at the implementation.
+const spec = readFileSync(join(snapshot, "contracts", contract, "SPEC.md"), "utf8");
+const release = spec.match(/^Release: (\S+)/m)?.[1] ?? "unknown";
+// The packages the application must supply, from the SPEC's `Requires:` line. Contracts
+// written before that line existed are React contracts.
+const requiresLine = spec.match(/^Requires: (.+)$/m)?.[1].trim() ?? "react, react-dom";
+const required = requiresLine === "nothing" ? [] : requiresLine.split(",").map((name) => name.trim());
+
+// Resolve each required package the way the application's own code would, starting at the implementation.
 const appRequire = createRequire(join(implDir, "liquid-resolve.js"));
 const appPackage = (name) => {
   try {
@@ -107,20 +116,23 @@ const appPackage = (name) => {
     return undefined;
   }
 };
-const appReact = appPackage("react");
-const appReactDom = appPackage("react-dom");
-if (!appReact || !appReactDom) {
+const appPackages = Object.fromEntries(required.map((name) => [name, appPackage(name)]));
+const missing = required.find((name) => !appPackages[name]);
+if (missing) {
   console.error(
-    `FAIL: environment: ${!appReact ? "react" : "react-dom"} is not installed where ${relative(liquidRoot, implDir) || "."} can import it. ` +
-      "Install the application's dependencies first; the checks run on the application's React and never bring their own.",
+    `FAIL: environment: ${missing} is not installed where ${relative(liquidRoot, implDir) || "."} can import it. ` +
+      `Install the application's dependencies first; the checks run on the application's ${missing} and never bring their own.`,
   );
   process.exit(1);
 }
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const sharedPattern = (extra) => {
+  const names = [...required, ...extra].map(escapeRegExp);
+  return names.length ? `^(${names.join("|")})(\\/.*)?$` : undefined;
+};
 
-const spec = readFileSync(join(snapshot, "contracts", contract, "SPEC.md"), "utf8");
-const release = spec.match(/^Release: (\S+)/m)?.[1] ?? "unknown";
-
-// A per-run config wraps the pinned harness config, so older pins also run on the app's React.
+// A per-run config wraps the pinned harness config, so older pins also run on the app's React
+// (or whatever packages the SPEC requires).
 // It lives under .liquid/ so its own imports resolve from this repository.
 mkdirSync(join(liquidRoot, ".liquid"), { recursive: true });
 const out = mkdtempSync(join(liquidRoot, ".liquid", "run-"));
@@ -163,7 +175,7 @@ export default {
       name: "liquid-app-imports",
       enforce: "pre",
       async resolveId(id, importer) {
-        if (!/^(react|react-dom|vitest)(\\/.*)?$/.test(id)) return;
+        if (!new RegExp(${JSON.stringify(sharedPattern(["vitest"]))}).test(id)) return;
         if (importer && !importer.startsWith(${JSON.stringify(snapshot + "/")})) return;
         // Not this.resolve for react: the app's React plugin dedupes it from the root, which is the contract snapshot here.
         if (!id.startsWith("vitest")) return appRequire.resolve(id);
@@ -193,14 +205,19 @@ const appRequire = createRequire(${JSON.stringify(join(implDir, "liquid-resolve.
 
 export default {
   ...base,
-  test: { ...base.test, include: [${JSON.stringify(`contracts/${contract}/tests/**/*.check.ts`)}] },
+  test: {
+    ...base.test,
+    include: [${JSON.stringify(`contracts/${contract}/tests/**/*.check.ts`)}],
+    // A record whose environment.dom is "none" runs the checks in Node with no DOM.
+    ${record.environment?.dom === "none" ? 'environment: "node",' : ""}
+  },
   plugins: [
     ...(base.plugins ?? []),
     {
       name: "liquid-app-react",
       enforce: "pre",
       resolveId(id) {
-        if (/^react(-dom)?(\\/.*)?$/.test(id)) return appRequire.resolve(id);
+        if (new RegExp(${JSON.stringify(sharedPattern([]) ?? "(?!)")}).test(id)) return appRequire.resolve(id);
       },
     },
   ],
@@ -221,10 +238,16 @@ if (latestRelease) {
   );
 }
 const recorded = record.environment?.react;
-console.log(
-  `React:          ${appReact.version}, react-dom ${appReactDom.version} (${relative(liquidRoot, appReact.dir)})` +
-    (recorded && recorded !== appReact.version ? `; the record says ${recorded}` : ""),
-);
+const { react: appReact, "react-dom": appReactDom } = appPackages;
+if (appReact && appReactDom) {
+  console.log(
+    `React:          ${appReact.version}, react-dom ${appReactDom.version} (${relative(liquidRoot, appReact.dir)})` +
+      (recorded && recorded !== appReact.version ? `; the record says ${recorded}` : ""),
+  );
+}
+const others = required.filter((name) => name !== "react" && name !== "react-dom");
+if (!required.length) console.log("Requires:       nothing from the application");
+else if (others.length) console.log(`Requires:       ${others.map((name) => `${name} ${appPackages[name].version}`).join(", ")}`);
 console.log(`Implementation: ${relative(liquidRoot, target)}${impl.adapter ? ` (adapter for ${impl.file} ${impl.export})` : ` export ${impl.export}`}`);
 console.log("");
 

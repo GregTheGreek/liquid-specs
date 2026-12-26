@@ -1,0 +1,25 @@
+{
+  "contract": "debounce",
+  "release": "1.0.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "UNRELEASED"
+  },
+  "implementation": {
+    "file": "src/utils.ts",
+    "export": "debounce",
+    "adapter": null
+  },
+  "environment": {
+    "dom": "none"
+  },
+  "origin": {
+    "repository": "https://github.com/mariusandra/pigeon-maps",
+    "path": "src/utils.ts",
+    "commit": "3da030e2966fa27e563c0f4db3efb9dfd1356719",
+    "license": "MIT",
+    "stars": 3517,
+    "patches": []
+  }
+}
