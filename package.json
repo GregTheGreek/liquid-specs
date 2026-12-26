@@ -32,5 +32,6 @@
       "react": "$react",
       "react-dom": "$react-dom"
     }
-  }
+  },
+  "license": "MIT"
 }

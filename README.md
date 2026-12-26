@@ -25,3 +25,7 @@ This is an experiment. Nothing in the idea is React-specific; the contracts so f
 npm ci
 node scripts/verify.mjs implementations/fresh
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE). This covers the contracts, harness, scripts and the code written here. Public implementations under `implementations/**/wild/` are not included: `scripts/fetch-wild.mjs` downloads them at pinned commits, and each stays under the license named in its `liquid.json`.
