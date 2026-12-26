@@ -1,6 +1,6 @@
 # clickOutside
 
-Release: 1.0.0
+Release: 1.0.1
 
 `useOnClickOutside(ref, handler)` calls `handler` when the user presses a mouse button or touches the screen anywhere outside the element that `ref` holds. Menus, popovers, inline editors and dialogs use it to close themselves, as in `useOnClickOutside(menuRef, () => setOpen(false))`. A missed call leaves a menu open. An extra call can close a menu the user is working in, cancel an edit, or, when the handler toggles something, undo the press.
 
@@ -26,14 +26,14 @@ Your code may use another name, an options object, extra refs to ignore or an `e
 
 | ID | Rule |
 | --- | --- |
-| OC-1 | Each press outside the element calls `handler` exactly once, before the press's last event has been dispatched. This holds for mouse presses and for taps. |
+| OC-1 | Each press outside the element calls `handler` exactly once, after the press starts and before the next press starts. This holds for mouse presses and for taps. |
 | OC-2 | A press on the element or on any of its descendants never calls `handler`. |
 | OC-3 | Each call uses the `handler` from the latest committed render. |
 | OC-4 | Once the component unmounts, no press ever calls `handler`. |
 | OC-5 | Each press is judged against the element `ref` holds when the press happens, including an element that was attached, replaced or moved after the hook mounted. |
 | OC-6 | While `ref` holds no element, no press calls `handler`. This holds before an element is first attached and after it is removed. |
 
-Left open on purpose: which event of a press triggers the call (`pointerdown`, `mousedown`, `touchstart`, `mouseup` or `click`); whether `handler` receives the event; whether the hook listens in the capture or the bubble phase, and so whether a press whose propagation an element stops still counts; presses inside a React portal rendered from the element; presses whose target is removed from the document during the press; right and middle mouse buttons; focus moving outside by keyboard (`focusin`); presses in other documents and iframes; and whether the listener is attached in a passive or a layout effect, as long as it is in place once the mount has committed.
+Left open on purpose: which event of a press triggers the call (`pointerdown`, `mousedown`, `touchstart`, `mouseup` or `click`), and whether the call happens inside that event's listener or in a microtask after it; whether `handler` receives the event; whether the hook listens in the capture or the bubble phase, and so whether a press whose propagation an element stops still counts; presses inside a React portal rendered from the element; presses whose target is removed from the document during the press; right and middle mouse buttons; focus moving outside by keyboard (`focusin`); presses in other documents and iframes; and whether the listener is attached in a passive or a layout effect, as long as it is in place once the mount has committed.
 
 ## Not this contract
 
