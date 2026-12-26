@@ -1,6 +1,6 @@
 # Experiment 007: useIsMounted in RainbowKit, ConnectKit and Uniswap
 
-**All four real copies pass is-mounted 1.0.0 (5/5), and so does the contract's hydration check.** The contract earns its keep by telling apart hooks that share a name. Three plausible wrong versions each fail a different rule, and RainbowKit's hook turns out to answer a different question from the usehooks-ts hook of the same name.
+**All four real copies pass is-mounted 1.0.0 and 1.0.1 (5/5), and so does the contract's hydration check.** The contract earns its keep by telling apart hooks that share a name. Three plausible wrong versions each fail a different rule, and RainbowKit's hook turns out to answer a different question from the usehooks-ts hook of the same name.
 
 Experiment 006 found that `useIsMounted` means different things in different crypto repos. This experiment wrote one contract for the meaning those three repos rely on: false on the first render so hydration matches the server, then true. It checks whether each repo's copy keeps that promise.
 
@@ -36,7 +36,7 @@ This is not a RainbowKit bug: all four of its callers call the getter during ren
 ## What the convention taught
 
 - **The adapter for RainbowKit calls the getter.** That goes past "only translate names and arguments", but it calls the getter exactly as RainbowKit's own callers do. A rule for adapters should probably say "may call the result the way the code's callers do".
-- **The harness only mounts with `createRoot`,** so the hydration check builds its own `hydrateRoot` and reuses `act` through `t.act`. Its failure report still prints the harness's `react-dom/client createRoot` environment line, which is wrong for that check. A second contract that hydrates would justify a `t.hydrate` in the harness.
+- **The harness could only mount with `createRoot`.** In 1.0.0 the hydration check built its own `hydrateRoot`, and its failure report printed `createRoot`. The harness now has `t.hydrate`, and reports name the root a check used. is-mounted 1.0.1 uses it, with the same outcomes, and the four real copies are pinned to 1.0.1.
 - **The hydration check assumes the server markup** instead of rendering it with `react-dom/server`. That keeps it independent of server rendering, which the SPEC does not cover.
 
 ## Reproduce

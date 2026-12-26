@@ -1,10 +1,10 @@
 {
   "contract": "is-mounted",
-  "release": "1.0.0",
+  "release": "1.0.1",
   "source": {
     "repository": "local, no remote",
     "directory": ".",
-    "revision": "a27e2f5c4cc2f8020f4238b5c806d252cfb88124"
+    "revision": "d7f2d829b746907c069fcd6f24214118e116d20d"
   },
   "implementation": {
     "file": "src/useIsMounted.ts",
