@@ -1,0 +1,19 @@
+Contract:       is-mounted 1.0.0 (a27e2f5c4cc2)
+Pinned:         1.0.0 (a27e2f5c4cc2)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/is-mounted/wild/rainbowkit/liquid.adapter.ts (adapter for src/useIsMounted.ts useIsMounted)
+
+
+ RUN  v5.1.2 liquid-react/.liquid/is-mounted@a27e2f5c4cc2
+
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-1.a the first render returns false 23ms
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-1.b a component mounted later also starts false 5ms
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-1.c hydrating server markup starts false and does not mismatch 4ms
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-2.a the component rerenders with true after mounting 2ms
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-3.a later renders stay true 2ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+
+
+PASS: is-mounted 1.0.0 (a27e2f5c4cc2) against implementations/is-mounted/wild/rainbowkit: 5/5 checks passed.

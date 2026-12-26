@@ -1,0 +1,26 @@
+{
+  "contract": "is-mounted",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "a27e2f5c4cc2f8020f4238b5c806d252cfb88124"
+  },
+  "implementation": {
+    "file": "src/useIsMounted.tsx",
+    "export": "useIsMounted",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/family/connectkit",
+    "path": "packages/connectkit/src/hooks/useIsMounted.tsx",
+    "commit": "f429347c6dac45656b05be1cd2561ff2da333653",
+    "license": "BSD-2-Clause",
+    "stars": 1076,
+    "patches": []
+  }
+}

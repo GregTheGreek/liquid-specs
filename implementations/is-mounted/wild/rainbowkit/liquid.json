@@ -1,0 +1,26 @@
+{
+  "contract": "is-mounted",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "a27e2f5c4cc2f8020f4238b5c806d252cfb88124"
+  },
+  "implementation": {
+    "file": "src/useIsMounted.ts",
+    "export": "useIsMounted",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/rainbow-me/rainbowkit",
+    "path": "packages/rainbowkit/src/hooks/useIsMounted.ts",
+    "commit": "03360ee924cfa6af13ff1d623b356bf5a170348e",
+    "license": "MIT",
+    "stars": 2838,
+    "patches": []
+  }
+}

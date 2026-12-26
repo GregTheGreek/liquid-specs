@@ -1,0 +1,7 @@
+{
+  "contract": "is-mounted",
+  "release": "1.0.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "a27e2f5c4cc2f8020f4238b5c806d252cfb88124" },
+  "implementation": { "file": "index.ts", "export": "useIsMounted", "adapter": null },
+  "environment": { "react": "19.3.1", "strictMode": true }
+}

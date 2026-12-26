@@ -1,0 +1,59 @@
+Contract:       is-mounted 1.0.0 (a27e2f5c4cc2)
+Pinned:         1.0.0 (a27e2f5c4cc2)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/is-mounted/usehooks-ts-3.1.1/index.ts export useIsMounted
+
+
+ RUN  v5.1.2 liquid-react/.liquid/is-mounted@a27e2f5c4cc2
+
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-1.a the first render returns false 20ms
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-1.b a component mounted later also starts false 5ms
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-1.c hydrating server markup starts false and does not mismatch 5ms
+ × contracts/is-mounted/tests/is-mounted.check.ts > IM-2.a the component rerenders with true after mounting 6ms
+   → Contract is-mounted, rule IM-2, check IM-2.a: the component rerenders with true after mounting
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host name=A>
+  2. unmount the root
+
+Mismatch in A:
+  expected: A: false, A: true
+  observed: A: false
+
+Full observed log:
+  1. A: false
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-3.a later renders stay true 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/is-mounted/tests/is-mounted.check.ts > IM-2.a the component rerenders with true after mounting
+ContractFailure: Contract is-mounted, rule IM-2, check IM-2.a: the component rerenders with true after mounting
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host name=A>
+  2. unmount the root
+
+Mismatch in A:
+  expected: A: false, A: true
+  observed: A: false
+
+Full observed log:
+  1. A: false
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+
+
+FAIL: is-mounted 1.0.0 (a27e2f5c4cc2) against implementations/is-mounted/usehooks-ts-3.1.1: 4/5 checks passed.

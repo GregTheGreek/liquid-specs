@@ -1,0 +1,184 @@
+Contract:       is-mounted 1.0.0 (a27e2f5c4cc2)
+Pinned:         1.0.0 (a27e2f5c4cc2)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/is-mounted/naive-typeof-window/index.ts export useIsMounted
+
+
+ RUN  v5.1.2 liquid-react/.liquid/is-mounted@a27e2f5c4cc2
+
+ × contracts/is-mounted/tests/is-mounted.check.ts > IM-1.a the first render returns false 25ms
+   → Contract is-mounted, rule IM-1, check IM-1.a: the first render returns false
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host name=A>
+  2. unmount the root
+
+Mismatch in A's first committed value:
+  expected: A: false
+  observed: A: true
+
+Full observed log:
+  1. A: true
+ × contracts/is-mounted/tests/is-mounted.check.ts > IM-1.b a component mounted later also starts false 5ms
+   → Contract is-mounted, rule IM-1, check IM-1.b: a component mounted later also starts false
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host name=A>
+  2. rerender: add <Host name=B> beside A
+  3. unmount the root
+
+Mismatch in B's first committed value:
+  expected: B: false
+  observed: B: true
+
+Full observed log:
+  1. A: true
+  2. B: true
+ × contracts/is-mounted/tests/is-mounted.check.ts > IM-1.c hydrating server markup starts false and does not mismatch 9ms
+   → Contract is-mounted, rule IM-1, check IM-1.c: hydrating server markup starts false and does not mismatch
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. the server markup is <span>false</span>
+  2. hydrateRoot in <StrictMode>: <Host name=A>
+  3. unmount the root
+
+Mismatch in A's first committed value:
+  expected: A: false
+  observed: A: true
+
+Mismatch in hydration errors:
+  expected: none
+  observed: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+Full observed log:
+  1. A: true
+ × contracts/is-mounted/tests/is-mounted.check.ts > IM-2.a the component rerenders with true after mounting 2ms
+   → Contract is-mounted, rule IM-2, check IM-2.a: the component rerenders with true after mounting
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host name=A>
+  2. unmount the root
+
+Mismatch in A:
+  expected: A: false, A: true
+  observed: A: true
+
+Full observed log:
+  1. A: true
+ ✓ contracts/is-mounted/tests/is-mounted.check.ts > IM-3.a later renders stay true 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/is-mounted/tests/is-mounted.check.ts > IM-1.a the first render returns false
+ContractFailure: Contract is-mounted, rule IM-1, check IM-1.a: the first render returns false
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host name=A>
+  2. unmount the root
+
+Mismatch in A's first committed value:
+  expected: A: false
+  observed: A: true
+
+Full observed log:
+  1. A: true
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  contracts/is-mounted/tests/is-mounted.check.ts > IM-1.b a component mounted later also starts false
+ContractFailure: Contract is-mounted, rule IM-1, check IM-1.b: a component mounted later also starts false
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host name=A>
+  2. rerender: add <Host name=B> beside A
+  3. unmount the root
+
+Mismatch in B's first committed value:
+  expected: B: false
+  observed: B: true
+
+Full observed log:
+  1. A: true
+  2. B: true
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  contracts/is-mounted/tests/is-mounted.check.ts > IM-1.c hydrating server markup starts false and does not mismatch
+ContractFailure: Contract is-mounted, rule IM-1, check IM-1.c: hydrating server markup starts false and does not mismatch
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. the server markup is <span>false</span>
+  2. hydrateRoot in <StrictMode>: <Host name=A>
+  3. unmount the root
+
+Mismatch in A's first committed value:
+  expected: A: false
+  observed: A: true
+
+Mismatch in hydration errors:
+  expected: none
+  observed: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+Full observed log:
+  1. A: true
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  contracts/is-mounted/tests/is-mounted.check.ts > IM-2.a the component rerenders with true after mounting
+ContractFailure: Contract is-mounted, rule IM-2, check IM-2.a: the component rerenders with true after mounting
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host name=A>
+  2. unmount the root
+
+Mismatch in A:
+  expected: A: false, A: true
+  observed: A: true
+
+Full observed log:
+  1. A: true
+ ❯ harness/index.ts:236:36
+    234|       }
+    235|       const failed = trace.failures();
+    236|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    237|     });
+    238|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+
+
+FAIL: is-mounted 1.0.0 (a27e2f5c4cc2) against implementations/is-mounted/naive-typeof-window: 1/5 checks passed.

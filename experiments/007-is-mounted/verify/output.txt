@@ -1,0 +1,2 @@
+rainbowkit: mounted true, after unmount true; usehooks-ts: mounted true, after unmount false
+      Tests  1 passed (1)
