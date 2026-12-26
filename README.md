@@ -24,6 +24,7 @@ This is an experiment. Nothing in the idea is React-specific. Most contracts cov
 | `experiments/009-click-outside/` | [useOnClickOutside in seven public copies: Primer calls twice per tap, and three copies call with no element attached](experiments/009-click-outside/README.md) |
 | `experiments/async-races/` | [Async races: a stale-response bug in MetaMask extension's useAsyncResult and a stale-image bug in konva's use-image](experiments/async-races/README.md) |
 | `experiments/debounce/` | [debounce without React: the convention carried over; a wrapper-arguments bug in react-scrollable-anchor, and two meanings of cancel()](experiments/debounce/README.md) |
+| `experiments/repair-loop/` | [The repair branch on real code: Slip and zenstory fail media-query 1.1.0, are repaired with their customizations and tests intact, and take the pin](experiments/repair-loop/README.md) |
 | `CONTRIBUTING.md`, `AGENTS.md` | The contract convention and plain instructions for coding agents |
 
 ```sh

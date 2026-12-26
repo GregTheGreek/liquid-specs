@@ -1,0 +1,99 @@
+{
+  "slip": {
+    "repository": "https://github.com/Laginho/Slip",
+    "commit": "22b3724ef1d936b5df8197fdf7f1e29e6ed132fb",
+    "license": "MIT",
+    "app": ".",
+    "hook": "src/useMediaQuery.ts",
+    "ownTests": [
+      "npx",
+      "vitest",
+      "run"
+    ],
+    "lint": [
+      "npx",
+      "eslint",
+      "src",
+      "--max-warnings=0"
+    ],
+    "typecheck": [
+      "npx",
+      "tsc",
+      "-b"
+    ],
+    "repair": [
+      {
+        "from": "    const mq = window.matchMedia(query);\n",
+        "to": "    const mq = window.matchMedia(query);\n    setMatches(mq.matches);\n"
+      }
+    ],
+    "variants": []
+  },
+  "zenstory": {
+    "repository": "https://github.com/zenstory-ai/zenstory",
+    "commit": "fe3e60496da41c5dd660f759309b69d1eaff9705",
+    "license": "AGPL-3.0",
+    "app": "apps/web",
+    "hook": "src/hooks/useMediaQuery.ts",
+    "ownTests": [
+      "npx",
+      "vitest",
+      "run",
+      "src/hooks/__tests__/useMediaQuery.test.ts"
+    ],
+    "lint": [
+      "npx",
+      "eslint",
+      "src/hooks/useMediaQuery.ts"
+    ],
+    "typecheck": [
+      "npx",
+      "tsc",
+      "-p",
+      "tsconfig.app.json",
+      "--noEmit"
+    ],
+    "repair": [
+      {
+        "from": "    const mediaQuery = window.matchMedia(query);\n",
+        "to": "    const mediaQuery = window.matchMedia(query);\n    // eslint-disable-next-line react-hooks/set-state-in-effect -- a new query may already match; no change event will say so.\n    setMatches(mediaQuery.matches);\n"
+      }
+    ],
+    "variants": [
+      {
+        "name": "changelog-repair",
+        "why": "The CHANGELOG's usual repair as written: passes the contract, fails zenstory's lint rule react-hooks/set-state-in-effect.",
+        "patches": [
+          {
+            "from": "    const mediaQuery = window.matchMedia(query);\n",
+            "to": "    const mediaQuery = window.matchMedia(query);\n    setMatches(mediaQuery.matches);\n"
+          }
+        ]
+      },
+      {
+        "name": "use-sync-external-store",
+        "why": "The lint-clean rewrite on useSyncExternalStore: passes the contract and lint, but drops zenstory's trust in event.matches, so 6 of its 19 hook tests fail.",
+        "patches": [
+          {
+            "from": "import { useState, useEffect } from \"react\";",
+            "to": "import { useCallback, useEffect, useState, useSyncExternalStore } from \"react\";"
+          },
+          {
+            "from": "export function useMediaQuery(query: string): boolean {\n",
+            "to": "export function useMediaQuery(query: string): boolean {\n  const subscribe = useCallback(\n    (onChange: () => void) => {\n      const mediaQuery = window.matchMedia(query);\n      mediaQuery.addEventListener(\"change\", onChange);\n      return () => mediaQuery.removeEventListener(\"change\", onChange);\n    },\n    [query],\n  );\n  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);\n}\n\n/** The original hook, renamed so the file still compiles; nothing calls it. */\nexport function useMediaQueryBeforeRewrite(query: string): boolean {\n"
+          }
+        ]
+      },
+      {
+        "name": "adjust-during-render",
+        "why": "React's adjust-state-during-render pattern: passes the contract, the hook tests and lint with no suppression, in five lines.",
+        "patches": [
+          {
+            "from": "  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);\n",
+            "to": "  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);\n  const [current, setCurrent] = useState(query);\n  if (current !== query) {\n    setCurrent(query);\n    setMatches(window.matchMedia(query).matches);\n  }\n"
+          }
+        ]
+      }
+    ]
+  }
+}

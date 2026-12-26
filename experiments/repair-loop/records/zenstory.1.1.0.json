@@ -1,0 +1,21 @@
+{
+  "contract": "media-query",
+  "release": "1.1.0",
+  "source": {
+    "repository": "https://github.com/GregTheGreek/liquid-specs",
+    "directory": ".",
+    "revision": "5ad873c2bff2830c5def280f07b0fa5f64a9e29e"
+  },
+  "implementation": {
+    "file": "../../src/hooks/useMediaQuery.ts",
+    "export": "useMediaQuery",
+    "adapter": null
+  },
+  "environment": {
+    "react": "19.2.8",
+    "strictMode": true
+  },
+  "runner": {
+    "vitestConfig": "../../vitest.config.ts"
+  }
+}

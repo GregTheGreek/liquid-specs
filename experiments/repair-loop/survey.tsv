@@ -1,0 +1,294 @@
+repository	path	result_1.1.0	failing_checks
+0x496C6B696E/0x496C6B696E.pages.dev	src/lib/useMediaQuery.ts	7/7	
+aaquibdilkash/ScholarBase	src/hooks/useMediaQuery.ts	not run: no named media export	
+Accenture/mercury-composable	system/minigraph-playground-engine/webapp/src/modules/playground/hooks/useMediaQuery.ts	6/7	MQ-5.b
+Acorn-Team-404/Staylog_Frontend	staylog-frontend/src/global/hooks/useMediaQuery.ts	not run: no named media export	
+ahmedfahim21/FilDOS	src/renderer/src/hooks/useMediaQuery.ts	7/7	
+AjayiMike/fauceth	src/hooks/useMediaQuery.ts	not run: imports a sibling module	
+al-xpro/ethanolson	lib/useMediaQuery.ts	7/7	
+AlejandroSZIOSA/super-todo-app-ts	src/hooks/useMediaQuery.ts	not run: no named media export	
+AlexGusew/lctodo	src/lib/useMediaQuery.ts	not run: no named media export	
+AlexNemtsev/it-cards	src/shared/hooks/useMediaQuery.ts	6/7	MQ-5.b
+alexrosrgz/OpenPass	src/lib/useMediaQuery.ts	7/7	
+aliasvault/aliasvault	apps/web/src/hooks/useMediaQuery.ts	7/7	
+aliciusschroeder/localgen-ui	src/hooks/useMediaQuery.ts	7/7	
+AndreiDurlea/TimetableUPB	src/hooks/misc/useMediaQuery.ts	not run: no named media export	
+andrewhmir/nailong-planner	lib/ui/useMediaQuery.ts	7/7	
+AndreyHunter/exclusive	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+aon082910/AoNarr	web/src/hooks/useMediaQuery.ts	7/7	
+apomarinov/workio	app/src/hooks/useMediaQuery.ts	7/7	
+arisada/astrolol	ui/src/hooks/useMediaQuery.ts	7/7	
+armandoziflaj/Architecture-FrontEnd	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+ashveebee/streamforge	src/hooks/useMediaQuery.ts	7/7	
+aws-geospatial/amazon-location-features-demo-web	src/hooks/useMediaQuery.ts	not run: no named media export	
+aws-samples/sample-collaborative-ai-dlc	frontend/src/hooks/useMediaQuery.ts	7/7	
+axiomofchoice-hjt/redstone	src/ui/useMediaQuery.ts	7/7	
+BenElferink/mern-template	client/src/hooks/useMediaQuery.Ts	not run: imports a sibling module	
+Bhushan2318/sih-main	frontend/src/hooks/useMediaQuery.ts	7/7	
+BinaryTape/LittlePress	playground/web/src/shared/useMediaQuery.ts	7/7	
+Blaybus-MoMen/FE	apps/mentor/src/shared/hooks/useMediaQuery.ts	not run: no named media export	
+bofadesium/Walkitecture	frontend/src/viewer/useMediaQuery.ts	7/7	
+Bqss/ShareMe-X-sanity-CMS	frontend/src/hooks/useMediaQuery.ts	not run: imports a sibling module	
+bridgitkanini/colabs	src/hooks/use-media-query.ts	6/7	MQ-5.b
+brucehsu/codelegate	apps/desktop/src/hooks/useMediaQuery.ts	7/7	
+burtek/dtrw-app-z15a	packages/frontend/src/components/data-view/use-media-query.ts	4/7	MQ-2.a MQ-3.a MQ-5.b
+ca-x/lark	frontend/src/hooks/useMediaQuery.ts	7/7	
+cbukenya/healthier	src/hooks/useMediaQuery.ts	7/7	
+cedekpoole/portfolio-website	hooks/useMediaQuery.ts	not run: no named media export	
+Chads-Programming/collaby-app	src/lib/hooks/use-media-query.ts	not run: no named media export	
+ChinHongTan/reversed-front-map	frontend/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+ChromiaProject/chromia-cli-tools	chromia-build-tools/src/main/resources/com/chromia/build/tools/template/asset-management/src/hooks/use-media-query.ts	6/7	MQ-5.b
+chuck00lin/canvai	packages/web/src/useMediaQuery.ts	7/7	
+coze-dev/coze-studio	frontend/packages/arch/responsive-kit/src/hooks/media-query.ts	not run: imports a sibling module	
+Craneyboy222/6-best-niche-communities-apps-in-2025-for-like-minded	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+Craneyboy222/budibase-build-internal-tools-in-minutes-the-easy-way-175610	src/hooks/useMediaQuery.ts	not run: no named media export	
+Craneyboy222/raken-construction-management-software-1756111375288	src/hooks/useMediaQuery.ts	not run: no named media export	
+Craneyboy222/raken-construction-management-software-1756281572959	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+cristiangramada/Planitary	hooks/useMediaQuery.ts	6/7	MQ-5.b
+cristianvsirbu/project-mars	src/hooks/useMediaQuery.ts	not run: no named media export	
+cse442-at-ub/sp25-repo-playboys	frontend/src/useMediaQuery.ts	not run: no named media export	
+CubityFirst/opsec	src/web/lib/useMediaQuery.ts	7/7	
+cusaldmsr/uni-complaints-frontend	src/hooks/useMediaQuery.ts	7/7	
+cxreiff/cxreiff.github.io	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+dabster108/Dikshanta-Protfolio	src/hooks/useMediaQuery.ts	7/7	
+dantheuber/clipless	src/renderer/src/hooks/useMediaQuery.ts	7/7	
+Dark-Brain07/rocket-shooter	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+Dark-Brain07/Stacks-Runner	Stacks-Runner/frontend/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+darrenmlouw/bondi-vite	src/hooks/useMediaQuery.ts	not run: no named media export	
+David-Balaian/fibernet	client/src/utils/hooks/useMediaQuery.ts	not run: imports a sibling module	
+DDG29/Eidos_OpenAI	src/lib/useMediaQuery.ts	7/7	
+DEADover/DzenAnalytics	src/hooks/useMediaQuery.ts	7/7	
+delta10/signalen-frontend-wcag	src/hooks/useMediaQuery.ts	not run: no named media export	
+DemidAntipin/review_web_platform	frontend/src/shared/lib/hooks/useMediaQuery.ts	7/7	
+Dennis-Diehl/PortfolioWebsite	src/lib/useMediaQuery.ts	7/7	
+dev-faisal-ahmed/MyEvents	src/lib/hooks.ts	7/7	
+Dicklesworthstone/cmaes_explainer	app/hooks/useMediaQuery.ts	7/7	
+dipesh1903/lifafa	src/utils/hooks/useMediaQuery.ts	not run: imports a sibling module	
+disingn/cliptalk	web/cliptalk/src/hooks/useMediaQuery.ts	not run: no named media export	
+domkking/analisi-spese-webapp	src/ui/useMediaQuery.ts	7/7	
+Dr-Ai-0018/chatgpt-session-forge	src/lib/useMediaQuery.ts	7/7	
+ducthanhdev/supportchinelanguage	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+edison16a/notable	src/lib/useMediaQuery.ts	7/7	
+eduardobellini/cyber-web-front	vite-project/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+eduardtomas1/inertia	src/renderer/src/hooks/useMediaQuery.ts	7/7	
+eharris733/PatternChess	src/hooks/useMediaQuery.ts	7/7	
+Eicbro3ding/pi-write	web/src/useMediaQuery.ts	7/7	
+electrolux-oss/infrakitchen	ui/src/ui/useMediaQuery.ts	7/7	
+Eronred/handy-arrows	hooks/useMediaQuery.ts	7/7	
+eugenebuhor/virtualized-masonry-grid	src/hooks/useMediaQuery.ts	not run: no named media export	
+evyatarMad007/emd-ui	src/hooks/useMediaQuery.ts	not run: no named media export	
+Ewin24/ReaderSS	src/app/useMediaQuery.ts	not run: imports a sibling module	
+FatherMarz/image-lab	src/lib/useMediaQuery.ts	7/7	
+FathiQ/marsad	web/src/lib/useMediaQuery.ts	7/7	
+filiksyos/To-do-app-web	src/hooks/use-media-query.ts	6/7	MQ-5.b
+Fotogjengen/hilfling-frontend	src/hooks/useMediaQuery.ts	7/7	
+FPSJ0BS/FPS_User	src/Hooks/useMediaQuery.ts	not run: no named media export	
+FrkAk/piyaz	hooks/useMediaQuery.ts	7/7	
+FRONT-END-BOOTCAMP-PLUS-4/git-go	hooks/useMediaQuery.ts	6/7	MQ-5.b
+geografa/supmap	src/hooks/useMediaQuery.ts	7/7	
+gitmaan/stellaris-companion	electron/renderer/hooks/useMediaQuery.ts	7/7	
+glink25/Parti	apps/web/src/hooks/useMediaQuery.ts	7/7	
+gnacho/netgrip	app/src/hooks/useMediaQuery.ts	7/7	
+graphbookai/graphbook	web_beta/src/hooks/useMediaQuery.ts	7/7	
+gusyaraaa/roci-swap	src/shared/hooks/useMediaQuery.ts	7/7	
+gynyourneed-pixel/growyourneed	src/hooks/useMediaQuery.ts	not run: no named media export	
+Hakimsabkhi/configurateur-store2000	src/components/steps/useMediaQuery.ts	not run: no named media export	
+hangyedan/assignment_test	10-UseMediaQuery/sanginjeong/useMediaQuery.ts	did not load	
+Haroun-Trabelsi/IDARA	client/src/hooks/useMediaQuery.Ts	not run: imports a sibling module	
+Haroun-Trabelsi/IDARA	ComplexityPipeline/client/src/hooks/useMediaQuery.Ts	not run: imports a sibling module	
+Haxlsy/capstone826	hooks/useMediaQuery.ts	7/7	
+henrykaus/card-productivity	src/hooks/useMediaQuery.ts	not run: no named media export	
+Heroic-Games-Launcher/HeroicGamesLauncher	src/frontend/hooks/useMediaQuery.ts	did not load	
+hhtttttiger/AgentLabKit	frontend/admin/src/shared/hooks/useMediaQuery.ts	6/7	MQ-5.b
+hujingwen1025/Williams-Calendar	client/useMediaQuery.ts	7/7	
+i-shivamsoni/figure-skating-explained	lib/useMediaQuery.ts	7/7	
+IbnuSabilGitHub/animenote	src/utils/useMediaQuery.ts	did not load	
+IcebearHound/TimeScheduler	src/utils/useMediaQuery.ts	7/7	
+IEEEUCSC/codequest-24	hooks/useMediaQuery.ts	7/7	
+Igaodoscompiuter/FocusFrog	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+Igorbraziel/my-portfolio	src/hooks/useMediaQuery.ts	did not load	
+indico/indico-checkin-pwa	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+Inebrio/Routerly	packages/dashboard/src/hooks/useMediaQuery.ts	7/7	
+inputpub/inputpub	frontend/src/lib/useMediaQuery.ts	7/7	
+interfacerproject/interfacer-gui	hooks/useMediaQuery.ts	did not load	
+istellartech/OpenTsiolkovsky	frontend/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+it-at-m/mucgpt	mucgpt-frontend/src/hooks/useMediaQuery.ts	7/7	
+ita-social-projects/VictoryCenter-Client	src/hooks/common/use-media-query/useMediaQuery.ts	7/7	
+itsyaba/todo-front	src/hooks/useMediaQuery.Ts	not run: imports a sibling module	
+iveryasov/react-learning	src/components/hooks/useMediaQuery.ts	6/7	MQ-5.b
+jacokyle01/chessrepeat	frontend/src/hooks/useMediaQuery.ts	7/7	
+JanaSundar/reify	src/hooks/useMediaQuery.ts	7/7	
+janlin002/react-use-ez	package/hooks/useMediaQuery.ts	not run: no named media export	
+janlin002/react-use-ez	src/hooks/useMediaQuery.ts	not run: no named media export	
+jarems421/jami	hooks/useMediaQuery.ts	7/7	
+jeffreyhallett/job-tracking-portal	src/lib/useMediaQuery.ts	7/7	
+jeot/thisweek-web	src/lib/useMediaQuery.ts	6/7	MQ-5.b
+jeremy0x/personal-website	utils/useMediaQuery.ts	7/7	
+jerrita/vva	frontend/src/hooks/useMediaQuery.ts	7/7	
+JingRonggg/Hack4Good	client/src/hooks/useMediaQuery.Ts	not run: imports a sibling module	
+Joako-G/DBz-API	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+jonwiggins/claude-code-visualizer	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+joscaz/note-joscaz	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+josecodonyer/ArtViewer	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+joshhunt/destiny-dialogue-player	src/lib/useMediaQuery.ts	not run: no named media export	
+jozen168/ServerDesk	src/hooks/useMediaQuery.ts	7/7	
+jpcranford/sonneck	frontend/src/hooks/useMediaQuery.ts	7/7	
+juliaomartins/juliaomartins	hooks/useMediaQuery.ts	7/7	
+Juniorwethu/prismaops	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+JUPASCal/JUPASCal.github.io	src/lib/useMediaQuery.ts	7/7	
+kadirselki/case-01	src/hooks/useMediaQuery.ts	not run: no named media export	
+kalexis1994/rackforge	web/src/hooks/useMediaQuery.ts	7/7	
+KarimASoliman3/Tasks-Management	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+karnkalyan/evergreen-frontend	hooks/useMediaQuery.ts	6/7	MQ-5.b
+Karthik-MP/CADAM	src/hooks/useMediaQuery.ts	7/7	
+Kayange123/La-musique	hooks/useMediaQuery.ts	not run: no named media export	
+khulnasoft-bot/control-panel	design-system/src/utils/media-query.ts	not run: no named media export	
+Kian-McG/bdac	src/lib/hooks/useMediaQuery.ts	did not load	
+kiettt23/vibe-editor	hooks/useMediaQuery.ts	not run: no named media export	
+kimanhou/the-culinary-passport	src/hooks/useIsMobile.ts	7/7	
+kion-dgl/psz-godot	web/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+kkratterf/fratmscript	packages/playground/src/hooks/useMediaQuery.ts	7/7	
+klarstrup/io	hooks/useMediaQuery.ts	not run: imports a sibling module	
+koyeb/control-panel	src/hooks/media-query.ts	6/7	MQ-5.b
+koyeb/design-system	src/utils/media-query.ts	not run: no named media export	
+krishna0605/Harnish-kapoor-portfolio-	src/lib/useMediaQuery.ts	7/7	
+kriss-u/py-ast	playground/src/lib/useMediaQuery.ts	7/7	
+kunori-kiku/yet-another-overlay-generator	frontend/src/lib/useMediaQuery.ts	6/7	MQ-5.b
+KyroHub/CopticCompass	src/lib/useMediaQuery.ts	7/7	
+Lanscarlos/HyperCraft	web/src/useMediaQuery.ts	7/7	
+latent-spaces/minions	apps/web/src/useMediaQuery.ts	7/7	
+laudesmassamba1-ai/DEVNET	hooks/useMediaQuery.ts	7/7	
+lawpeter/portfolio	lib/useMediaQuery.ts	7/7	
+learner-enthusiast/servicesApp	client/src/hooks/useMediaQuery.Ts	not run: imports a sibling module	
+LedgerProject/sensix-power-map-frontend	packages/web/src/hooks/ui/useMediaQuery.ts	7/7	
+leny62/personal-arcade-portfolio	lib/useMediaQuery.ts	7/7	
+leoisadev1/napkin	src/ui/useMediaQuery.ts	7/7	
+LeslieLeung/glean	frontend/apps/web/src/hooks/useMediaQuery.ts	7/7	
+LinaToBot/gerundio-test	src/hooks/useMediaQuery.ts	not run: no named media export	
+linedesk/linedesk	apps/web/src/ui/useMediaQuery.ts	7/7	
+Lmmmmmm-bb/react-repl	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+lucasheriques/de-bh-pro-mundo	src/live/useMediaQuery.ts	7/7	
+macnaggec/cv	src/shared/hooks/useMediaQuery.ts	6/7	MQ-5.b
+MagnusSamuelsson/web2	labb4/client/src/hooks/mediaQuery.ts	6/7	MQ-5.b
+MaidLover69/Anix	src/hooks/useMediaQuery.ts	not run: imports a sibling module	
+maimounadiallo4/StackArchitect	src/lib/useMediaQuery.ts	7/7	
+MAPSuio/peoply-frontend	hooks/useMediaQuery.ts	7/7	
+marcusmaia29/TurmaBoard	src/shared/useMediaQuery.ts	7/7	
+Margit-The-Fell-Omen/liveDndList	frontend/src/hooks/useMediaQuery.ts	7/7	
+markmysler/pokedex-next	hooks/useMediaQuery.ts	7/7	
+maximilienGilet/react-hooked	src/hooks/useMediaQuery.ts	did not load	
+mengbin92/micro-one-api	web/src/hooks/useMediaQuery.ts	7/7	
+MenuuTUX/Portfolio-Compass	hooks/useMediaQuery.ts	7/7	
+milescrawford/joseki	apps/web/src/board/useMediaQuery.ts	7/7	
+MiltonSandoval/Componet-E-commerce	ProyectoFront/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+minordm/yeahub-questions	src/shared/lib/hooks/useMediaQuery.ts	not run: no named media export	
+mohamedsadiqaguenaou/Safaa	components/common/useMediaQuery.ts	did not load	
+MohammadDaleen/cs50w	Project5Capstone/capstone/authoring_tool/frontend/my-app/src/hooks/useMediaQuery.ts	2/7	MQ-1.a MQ-2.a MQ-3.a MQ-5.a MQ-5.b
+MolCrafts/index	src/lib/useMediaQuery.ts	7/7	
+MomenSherif/job-seach-app	src/hooks/useMediaQuery.ts	did not load	
+momoi-labs/pgconfig	web/src/lib/useMediaQuery.ts	7/7	
+MoShrank/spacey-frontend	src/hooks/useMediaQuery.ts	not run: no named media export	
+mperezfo/Gamelog	frontend/src/hooks/useMediaQuery.ts	7/7	
+MrDoe/OpenCodeRAG	src/web/ui/src/hooks/useMediaQuery.ts	not run: imports a sibling module	
+myhomegames/myhomegames-web	src/hooks/useMediaQuery.ts	7/7	
+nancyorgan/vis-components	src/lib/useMediaQuery.ts	3/7	MQ-2.a MQ-3.a MQ-5.a MQ-5.b
+NatLee/morphkit	src/lib/useMediaQuery.ts	7/7	
+neeraj-kumar-94/neeraj-kumar-portfolio	lib/useMediaQuery.ts	7/7	
+Neerhem7/livingevidence	src/hooks/useMediaQuery.ts	not run: no named media export	
+nico-iaco/nexabudget-fe	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+nikolamihailov/React-Projects	sipspot/src/hooks/useMediaQuery.ts	7/7	
+nilscox/exploria	client/src/hooks/use-media-query.ts	6/7	MQ-5.b
+nishal21/NekoBeat	src/lib/useMediaQuery.ts	7/7	
+OcotilloAI/Kestrel	ui/web/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+ofurkancoban/AEDS_ECTS_Tracker	src/lib/useMediaQuery.ts	7/7	
+olano-ai/olano	olano/dashboard_2.0/src/core/useMediaQuery.ts	7/7	
+OpenSaxMouthpiece/open-mouthpiece	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+orestSharak/property-app	src/hooks/helpers/useMediaQuery.ts	6/7	MQ-5.b
+ownpilot/OwnPilot	packages/ui/src/hooks/useMediaQuery.ts	not run: no named media export	
+PabloBeRui/gymnomads	frontend/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+pamnard/collector	src/hooks/useMediaQuery.ts	7/7	
+Pantho-Haque/hittable	hooks/useMediaQuery.ts	did not load	
+pearpages/flashcards	src/hooks/useMediaQuery.ts	7/7	
+pedrohaveloso/fogo	src/web/useMediaQuery.ts	7/7	
+Pooria82/ParsRAG	frontend/src/hooks/useMediaQuery.ts	7/7	
+prime0x2/readme-studio	src/lib/useMediaQuery.ts	7/7	
+prisp09/my-portfolio	src/lib/useMediaQuery.ts	7/7	
+prnvvv/RL-Studio	frontend/src/hooks/useMediaQuery.ts	7/7	
+ProtonMail/WebClients	applications/meet/src/app/hooks/useMediaQuery.ts	7/7	
+pschonev/biBooks	web/src/useMediaQuery.ts	7/7	
+qaz5823091/made-font	src/lib/useMediaQuery.ts	7/7	
+qearlyao/familiar	web/src/lib/useMediaQuery.ts	6/7	MQ-5.b
+qeinstein/fluxxdraw	src/hooks/useMediaQuery.ts	7/7	
+qixing-jk/all-api-hub	src/hooks/useMediaQuery.ts	7/7	
+QVMConsole/QVMConsole	web/src/hooks/useMediaQuery.ts	7/7	
+R-zine/stackr	src/useMediaQuery.ts	7/7	
+radiantly/spendy2	src/hooks/useMediaQuery.ts	7/7	
+RateMyHusky/RateMyHusky	frontend/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+rayborg/kryptos-k4-dashboard	src/hooks/useMediaQuery.ts	7/7	
+reactuals/reactuals	hooks/useMediaQuery.ts	6/7	MQ-5.b
+reiterstahl/videocat	apps/web/src/hooks/useMediaQuery.ts	7/7	
+rice-awa/MCBE-AI-Agent	tools/audit/web/src/hooks/useMediaQuery.ts	7/7	
+rmitchellscott/reManager	frontend/src/hooks/useMediaQuery.ts	7/7	
+rujin2003/shipshape-orders	src/hooks/useMediaQuery.ts	7/7	
+saadnvd1/agent-os	hooks/useMediaQuery.ts	7/7	
+Salaheddine999/askio	src/hooks/useMediaQuery.ts	7/7	
+segalDoron/WhatMovie	src/useMediaQuery.ts	7/7	
+serhii-tyshchenko/news-rover	frontend/src/hooks/use-media-query/use-media-query.ts	not run: no named media export	
+shopgate/pwa	libraries/engage/styles/theme/hooks/useMediaQuery.ts	not run: imports a sibling module	
+simuuh/hopper-downloader	web/src/hooks/useMediaQuery.ts	7/7	
+SkandaKumarPV/JourneyBot-	src/hooks/index.ts	not run: imports a sibling module	
+smafnan/quran-rag	web/src/useMediaQuery.ts	7/7	
+smallwat3r/rpi-gardener	rpi/server/frontend/src/hooks/useMediaQuery.ts	not run: imports a sibling module	
+soapbox-pub/ditto	src/hooks/useMediaQuery.ts	7/7	
+SpaceyaTech/CoLabs-Frontend	src/hooks/use-media-query.ts	6/7	MQ-5.b
+SquareMediaGroup/destinychurch	lib/useMediaQuery.ts	7/7	
+SreekarAditya/drisora	hooks/useMediaQuery.ts	7/7	
+sriram320/WEBSITE-SPARC-DEFENCE	src/lib/useMediaQuery.ts	7/7	
+SrujanRudrapati/label-lens	lib/useMediaQuery.ts	7/7	
+Steinbeck-Lab/cheminformatics-microservice	frontend/src/hooks/useMediaQuery.ts	7/7	
+Suzu1Dev/BELL-Personal	src/lib/useMediaQuery.ts	7/7	
+synapse/orc	src/renderer/hooks/useMediaQuery.ts	7/7	
+talentprotocol/s2-web	utils/useMediaQuery.ts	6/7	MQ-5.b
+Tcode-Motion/weather-dashboard	src/hooks/useMediaQuery.ts	7/7	
+terahlunah/monke	src/app/useMediaQuery.ts	7/7	
+The-Enigma-Casino/The-Enigma-Casino	frontend/the-enigma-casino-client/src/utils/useMediaQuery.ts	6/7	MQ-5.b
+The-HopelessGamer/steamwishlistcalculator	frontend/src/utils.ts	7/7	
+TheAmitChandra/Profilio	lib/useMediaQuery.ts	7/7	
+TheEcho/EcoUI	src/utils/_hooks/useMediaQuery.ts	not run: imports a sibling module	
+thewronghand/portfolio-thewronghand	src/utils/hooks/useMediaQuery.ts	7/7	
+THZoria/SigHya	src/hooks/useMediaQuery.ts	7/7	
+tigawanna/crafted	packages/ui/src/hooks/common/use-media-query.ts	6/7	MQ-5.b
+tigawanna/frens	client/src/hooks/use-media-query.ts	6/7	MQ-5.b
+tigawanna/inventory-management	apps/frontend/src/hooks/use-media-query.ts	6/7	MQ-5.b
+tigawanna/inventory-management	apps/frontend/src/utils/hooks/use-media-query.ts	6/7	MQ-5.b
+tigawanna/my-property-manager	src/utils/hooks/use-media-query.ts	6/7	MQ-5.b
+tonygorb/Scenri	apps/studio/src/useMediaQuery.ts	7/7	
+TriliumNext/Trilium	apps/client/src/widgets/react/hooks/dom.ts	not run: imports a sibling module	
+tunile943/unboxd	app/useMediaQuery.ts	7/7	
+turtlecrab/GBSprite	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+TusharDestrier/POS-app	src/hooks/useMediaQuery.ts	7/7	
+United-University-Professions/super-argus	app/src/hooks/useMediaQuery.ts	7/7	
+Vaone/portfolio	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+varad-more/serving-explained	src/viz/useMediaQuery.ts	7/7	
+victorfu/ollie-reader	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+viperadnan-git/doodstream-web	hooks/useMediaQuery.ts	7/7	
+vllm-project/semantic-router	dashboard/frontend/src/components/usePlaygroundPanes.ts	not run: no named media export	
+Vorest3679/Arcadegent	apps/web/src/hooks/useMediaQuery.ts	7/7	
+votingworks/arlo	client/src/utils/responsiveness.ts	7/7	
+vr-patel/editmypdf	src/useMediaQuery.ts	7/7	
+wacim-abdellli/workedin-tn	src/hooks/useMediaQuery.ts	7/7	
+wahhheee/aint	web/src/lib/useMediaQuery.ts	7/7	
+wham/kaja	ui/src/useMediaQuery.ts	7/7	
+XimilalaXiang/markdown-poster	src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+ybanji/coin-tracker	src/hooks/useMediaQuery.ts	7/7	
+yexca/kikoto	frontend/src/hooks/useMediaQuery.ts	7/7	
+yhyub/coze-studio2	coze-studio-0.5.0/frontend/packages/arch/responsive-kit/src/hooks/media-query.ts	not run: imports a sibling module	
+z-Zihan/Evir	src/app/useMediaQuery.ts	7/7	
+zaccesss/isaacadjei.me	hooks/useMediaQuery.ts	7/7	
+zagarskih/KTS-hw-project	src/hooks/useIsMobile.ts	not run: no named media export	
+ZaparooProject/zaparoo-app	src/hooks/useMediaQuery.ts	7/7	
+Zekiog/Web-ID	src/lib/useMediaQuery.ts	7/7	
+zenstory-ai/zenstory	apps/web/src/hooks/useMediaQuery.ts	6/7	MQ-5.b
+zhangchi0104/zhangchi0104.github.io	src/hooks.ts	not run: imports a sibling module	
+zhao-lei007/coze_diy	frontend/packages/arch/responsive-kit/src/hooks/media-query.ts	not run: imports a sibling module	
+zhukunpenglinyutong/desktop-cc-gui	src/hooks/use-media-query.ts	7/7	

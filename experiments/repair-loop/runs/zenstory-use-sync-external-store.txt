@@ -1,0 +1,28 @@
+Contract:       media-query 1.1.0 (5ad873c2bff2)
+Pinned:         1.0.0 (855d131ca383)
+Latest:         1.1.0 is the newest 1.x release
+React:          19.2.8, react-dom 19.2.8 (../repro/zenstory/apps/web/node_modules/react)
+Implementation: ../repro/zenstory/apps/web/src/hooks/useMediaQuery.ts export useMediaQuery
+
+Runner:         the application's Vitest 4.1.12 with ../repro/zenstory/apps/web/vitest.config.ts
+
+
+ RUN  v4.1.12 liquid-specs/.liquid/media-query@5ad873c2bff2
+
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.a a query that matches before mount reads true 20ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.b a query that does not match before mount reads false 4ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-2.a the component rerenders when the match changes 4ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-3.a unmounting one consumer does not stop another 6ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-4.a no listener remains after unmount 2ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-5.a a new query string replaces the old one 2ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-5.b switching to a query that already matches reads true without a change event 2ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  18:04:45
+   Duration  974ms (transform 108ms, setup 276ms, import 106ms, tests 42ms, environment 340ms)
+
+JSON report written to liquid-specs/.liquid/run-5yNkOQ/result.json
+
+PASS: media-query 1.1.0 (5ad873c2bff2) against ../repro/zenstory/apps/web/liquid/media-query: 7/7 checks passed.
+To take it, set "release": "1.1.0" and "source.revision": "5ad873c2bff2830c5def280f07b0fa5f64a9e29e" in liquid.json.

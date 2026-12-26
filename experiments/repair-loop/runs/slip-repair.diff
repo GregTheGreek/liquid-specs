@@ -1,0 +1,12 @@
+diff --git a/src/useMediaQuery.ts b/src/useMediaQuery.ts
+index 5157443..c412d57 100644
+--- a/src/useMediaQuery.ts
++++ b/src/useMediaQuery.ts
+@@ -18,6 +18,7 @@ export function useMediaQuery(query: string): boolean {
+   useEffect(() => {
+     if (typeof window.matchMedia !== "function") return;
+     const mq = window.matchMedia(query);
++    setMatches(mq.matches);
+     const onChange = (event: MediaQueryListEvent) => setMatches(event.matches);
+     mq.addEventListener("change", onChange);
+     return () => mq.removeEventListener("change", onChange);

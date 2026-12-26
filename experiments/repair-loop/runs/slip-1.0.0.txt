@@ -1,0 +1,25 @@
+Contract:       media-query 1.0.0 (855d131ca383)
+Pinned:         1.0.0 (855d131ca383)
+React:          19.2.8, react-dom 19.2.8 (../repro/slip/node_modules/react)
+Implementation: ../repro/slip/src/useMediaQuery.ts export useMediaQuery
+
+Runner:         the application's Vitest 4.1.11 with ../repro/slip/vite.config.ts
+
+
+ RUN  v4.1.11 liquid-specs/.liquid/media-query@855d131ca383
+
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.a a query that matches before mount reads true 25ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-1.b a query that does not match before mount reads false 4ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-2.a the component rerenders when the match changes 5ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-3.a unmounting one consumer does not stop another 6ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-4.a no listener remains after unmount 2ms
+ ✓ contracts/media-query/tests/media-query.check.ts > MQ-5.a a new query string replaces the old one 3ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  18:01:16
+   Duration  1.16s (transform 91ms, setup 24ms, import 157ms, tests 47ms, environment 767ms)
+
+JSON report written to liquid-specs/.liquid/run-Juw4N3/result.json
+
+PASS: media-query 1.0.0 (855d131ca383) against ../repro/slip/liquid/media-query: 6/6 checks passed.
