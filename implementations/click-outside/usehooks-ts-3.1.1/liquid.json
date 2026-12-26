@@ -1,0 +1,7 @@
+{
+  "contract": "click-outside",
+  "release": "1.0.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "7ee6220a9b087f27cd546b9b863aa81156cdd555" },
+  "implementation": { "file": "index.ts", "export": "useOnClickOutside", "adapter": null },
+  "environment": { "react": "19.3.1", "strictMode": true }
+}
