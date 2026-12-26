@@ -186,6 +186,7 @@ export default {
   test: {
     ...appTest,
     root: ${JSON.stringify(snapshot)},
+    dir: ${JSON.stringify(snapshot)},
     include: [${JSON.stringify(`contracts/${contract}/tests/**/*.check.ts`)}],
     exclude: [],
     setupFiles: [...setupFiles, ${JSON.stringify(join(snapshot, "harness", "setup.ts"))}],
