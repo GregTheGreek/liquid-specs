@@ -1,0 +1,112 @@
+Contract:       previous-render 1.0.0 (d7b9fdc88e09)
+Pinned:         1.0.0 (d7b9fdc88e09)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/previous-render/wild/connectkit/liquid.adapter.ts (adapter for src/usePrevious.tsx usePrevious)
+
+
+ RUN  v5.1.2 liquid-react/.liquid/previous-render@d7b9fdc88e09
+
+ ✓ contracts/previous-render/tests/previous-render.check.ts > PR-1.a a changed value returns the previous committed value 19ms
+ × contracts/previous-render/tests/previous-render.check.ts > PR-2.a an unchanged value returns itself 6ms
+   → Contract previous-render, rule PR-2, check PR-2.a: an unchanged value returns itself
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host value="mainnet">
+  2. rerender: value="base"
+  3. rerender: value="base", another prop changed
+  4. unmount the root
+
+Mismatch in commits after the first:
+  expected: render 2 (value base): previous mainnet, render 3 (value base): previous base
+  observed: render 2 (value base): previous mainnet, render 3 (value base): previous mainnet
+
+Full observed log:
+  1. render 1 (value mainnet): previous mainnet
+  2. render 2 (value base): previous mainnet
+  3. render 3 (value base): previous mainnet
+ × contracts/previous-render/tests/previous-render.check.ts > PR-3.a a render that suspends does not count 6ms
+   → Contract previous-render, rule PR-3, check PR-3.a: a render that suspends does not count
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host value="mainnet">
+  2. rerender: value="base"
+  3. rerender: value="arbitrum", and the render suspends
+  4. rerender: value="base", no longer suspending
+  5. unmount the root
+
+Mismatch in the last commit:
+  expected: render 4 (value base): previous base
+  observed: render 4 (value base): previous arbitrum
+
+Full observed log:
+  1. render 1 (value mainnet): previous mainnet
+  2. render 2 (value base): previous mainnet
+  3. render 4 (value base): previous arbitrum
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts/previous-render/tests/previous-render.check.ts > PR-2.a an unchanged value returns itself
+ContractFailure: Contract previous-render, rule PR-2, check PR-2.a: an unchanged value returns itself
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host value="mainnet">
+  2. rerender: value="base"
+  3. rerender: value="base", another prop changed
+  4. unmount the root
+
+Mismatch in commits after the first:
+  expected: render 2 (value base): previous mainnet, render 3 (value base): previous base
+  observed: render 2 (value base): previous mainnet, render 3 (value base): previous mainnet
+
+Full observed log:
+  1. render 1 (value mainnet): previous mainnet
+  2. render 2 (value base): previous mainnet
+  3. render 3 (value base): previous mainnet
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  contracts/previous-render/tests/previous-render.check.ts > PR-3.a a render that suspends does not count
+ContractFailure: Contract previous-render, rule PR-3, check PR-3.a: a render that suspends does not count
+Environment: React 19.3.1, react-dom/client createRoot, <StrictMode>, development build, happy-dom DOM in Node 26.15.1
+
+Input sequence:
+  1. mount in <StrictMode>: <Host value="mainnet">
+  2. rerender: value="base"
+  3. rerender: value="arbitrum", and the render suspends
+  4. rerender: value="base", no longer suspending
+  5. unmount the root
+
+Mismatch in the last commit:
+  expected: render 4 (value base): previous base
+  observed: render 4 (value base): previous arbitrum
+
+Full observed log:
+  1. render 1 (value mainnet): previous mainnet
+  2. render 2 (value base): previous mainnet
+  3. render 4 (value base): previous arbitrum
+ ❯ harness/index.ts:266:36
+    264|       }
+    265|       const failed = trace.failures();
+    266|       if (failed.length > 0) throw new ContractFailure(report(contract…
+       |                                    ^
+    267|     });
+    268|   };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+
+
+FAIL: previous-render 1.0.0 (d7b9fdc88e09) against implementations/previous-render/wild/connectkit: 1/3 checks passed.

@@ -1,0 +1,17 @@
+Contract:       previous-render 1.0.0 (d7b9fdc88e09)
+Pinned:         1.0.0 (d7b9fdc88e09)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/previous-render/wild/cowswap/liquid.adapter.ts (adapter for src/usePrevious.ts usePrevious)
+
+
+ RUN  v5.1.2 liquid-react/.liquid/previous-render@d7b9fdc88e09
+
+ ✓ contracts/previous-render/tests/previous-render.check.ts > PR-1.a a changed value returns the previous committed value 31ms
+ ✓ contracts/previous-render/tests/previous-render.check.ts > PR-2.a an unchanged value returns itself 4ms
+ ✓ contracts/previous-render/tests/previous-render.check.ts > PR-3.a a render that suspends does not count 10ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+
+PASS: previous-render 1.0.0 (d7b9fdc88e09) against implementations/previous-render/wild/cowswap: 3/3 checks passed.

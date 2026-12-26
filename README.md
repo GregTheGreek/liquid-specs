@@ -18,6 +18,7 @@ This is a standalone, unpublished experiment. It has no remote; decide whether i
 | `experiments/005-loop/` | [The full loop on a real app: githuman adopts media-query, then takes 1.1.0 from a defect found in iTwin and Slip](experiments/005-loop/README.md) |
 | `experiments/006-crypto/` | [Crypto frontends: a polling leak in Uniswap's web app and a storage overwrite in Solana wallet-adapter](experiments/006-crypto/README.md) |
 | `experiments/007-is-mounted/` | [useIsMounted in RainbowKit, ConnectKit and Uniswap: all pass; same-named hooks answer different questions](experiments/007-is-mounted/README.md) |
+| `experiments/008-use-previous/` | [usePrevious in ConnectKit, Uniswap and CoW Swap: two meanings, and a latent render-time write in ConnectKit](experiments/008-use-previous/README.md) |
 | `CONTRIBUTING.md`, `AGENTS.md` | The contract convention and plain instructions for coding agents |
 
 ```sh

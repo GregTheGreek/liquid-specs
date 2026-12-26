@@ -1,0 +1,7 @@
+{
+  "contract": "previous-render",
+  "release": "1.0.0",
+  "source": { "repository": "local, no remote", "directory": ".", "revision": "d7b9fdc88e0988f0e35ce9c65dd8e31d96cff87d" },
+  "implementation": { "file": "index.ts", "export": "usePrevious", "adapter": null },
+  "environment": { "react": "19.3.1", "strictMode": true }
+}

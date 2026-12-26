@@ -1,0 +1,17 @@
+Contract:       previous-render 1.0.0 (d7b9fdc88e09)
+Pinned:         1.0.0 (d7b9fdc88e09)
+React:          19.3.1, react-dom 19.3.1 (node_modules/react)
+Implementation: implementations/previous-render/wild/uniswap-layout-effect/liquid.adapter.ts (adapter for src/usePreviousWithLayoutEffect.ts usePrevious)
+
+
+ RUN  v5.1.2 liquid-react/.liquid/previous-render@d7b9fdc88e09
+
+ ✓ contracts/previous-render/tests/previous-render.check.ts > PR-1.a a changed value returns the previous committed value 19ms
+ ✓ contracts/previous-render/tests/previous-render.check.ts > PR-2.a an unchanged value returns itself 2ms
+ ✓ contracts/previous-render/tests/previous-render.check.ts > PR-3.a a render that suspends does not count 5ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+
+PASS: previous-render 1.0.0 (d7b9fdc88e09) against implementations/previous-render/wild/uniswap-layout-effect: 3/3 checks passed.

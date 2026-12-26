@@ -1,0 +1,26 @@
+{
+  "contract": "previous-render",
+  "release": "1.0.0",
+  "source": {
+    "repository": "local, no remote",
+    "directory": ".",
+    "revision": "d7b9fdc88e0988f0e35ce9c65dd8e31d96cff87d"
+  },
+  "implementation": {
+    "file": "src/usePreviousWithLayoutEffect.ts",
+    "export": "usePrevious",
+    "adapter": "liquid.adapter.ts"
+  },
+  "environment": {
+    "react": "19.3.1",
+    "strictMode": true
+  },
+  "origin": {
+    "repository": "https://github.com/Uniswap/interface",
+    "path": "packages/utilities/src/react/usePreviousWithLayoutEffect.ts",
+    "commit": "675b2c959406a7b92ba025888fe19bd09c9b7dfe",
+    "license": "GPL-3.0",
+    "stars": 5539,
+    "patches": []
+  }
+}
